@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>小米汽车 · 协议验证台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <noscript>协议验证台需要启用浏览器 JavaScript。服务仅在本机运行。</noscript>
+  <a class="skip-link" href="#workspace">跳到验证区</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">⌁</span><div><strong>协议验证台</strong><span>XIAOMI EV · LOCAL LAB</span></div></div>
+    <div class="header-tools"><a href="/music" class="badge">音乐播放器</a><span class="badge" id="mode-badge">本地工具</span><span class="badge" id="connection-badge">未连接</span><button id="export-report" type="button" class="quiet">导出脱敏报告 ↗</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="连接配置">
+      <div class="section-heading"><span class="eyebrow">CONNECTION</span><h1 id="connection-title">先建立连接</h1><p>电脑连接车机热点，在这里完成发现与鉴权。</p></div>
+      <form id="connect-form" action="/api/connect" method="post" aria-labelledby="connection-title">
+        <fieldset class="mode-options"><legend>验证环境</legend>
+          <div><input type="radio" id="mode-demo" name="mode" value="demo" checked><label for="mode-demo">模拟车机</label></div>
+          <div><input type="radio" id="mode-vehicle" name="mode" value="vehicle"><label for="mode-vehicle">实车连接</label></div>
+        </fieldset>
+        <p id="mode-help" class="hint">先试跑完整流程。模拟数据不会用于实车。</p>
+        <fieldset id="vehicle-fields" disabled><legend>车机与客户端</legend>
+          <button type="button" class="full secondary" id="discover">扫描局域网车机</button>
+          <div id="discovery-results" class="discovery-results" role="status"></div>
+          <div class="field"><label for="host">车机 IP <span class="required">必填</span></label><input id="host" name="host" required placeholder="例如 192.168.43.1" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="host-help"><span id="host-help" class="hint">只填写地址，不带 http://。也可从扫描结果选择。</span></div>
+          <div class="field"><label for="port">代理端口</label><input id="port" name="port" type="number" min="1" max="65535" value="46666" required></div>
+          <div class="field"><label for="package-name">客户端包名 <span class="required">必填</span></label><input id="package-name" name="packageName" value="com.mi.car.padapp" required autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+          <div class="field"><label for="signature">客户端签名指纹 <span class="required">必填</span></label><textarea id="signature" name="signature" rows="3" required autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="signature-help"></textarea><span class="hint" id="signature-help">SHA-256，冒号分隔的32组十六进制。</span></div>
+          <details class="tls-details"><summary>TLS 证书设置</summary>
+            <div class="field"><label for="server-fingerprint">车机 TLS 证书指纹</label><textarea id="server-fingerprint" name="serverFingerprint" rows="3" autocorrect="off" autocapitalize="none" spellcheck="false"></textarea></div>
+            <button type="button" id="probe" class="secondary full">读取证书并填入指纹</button>
+            <p class="hint" id="probe-result">只建立 TLS 连接，暂不发送应用鉴权。</p>
+            <div class="check-line"><input id="skip-verify" name="insecureSkipVerify" type="checkbox"><label for="skip-verify">本次跳过 TLS 证书校验</label></div>
+          </details>
+        </fieldset>
+        <button type="submit" class="primary full" id="connect-button">启动模拟车机</button>
+        <button type="button" class="secondary full" id="disconnect">断开连接</button>
+      </form>
+      <div class="session-note"><span class="eyebrow">SAMPLE 1.8.1</span><p>默认只读。断开后自动关闭写入模式；不会自动重放请求。</p></div>
+    </aside>
+
+    <main id="workspace">
+      <section class="overview" aria-labelledby="workspace-title">
+        <div><span class="eyebrow">ON-VEHICLE VERIFICATION</span><h2 id="workspace-title">从连接，到看见真实数据。</h2><p id="phase">启动模拟车机，或切换到实车连接。</p></div>
+        <div class="overview-stats"><div><strong id="stat-devices">—</strong><span>在线设备</span></div><div><strong id="stat-ddf">—</strong><span>DDF 定义</span></div><div><strong id="stat-version">—</strong><span>代理版本</span></div></div>
+      </section>
+      <div id="demo-strip" class="demo-strip" hidden>模拟环境 · 所有属性和响应均由本地模拟车机生成。</div>
+      <div id="notice" role="status" aria-live="polite" class="notice">工具已就绪。连接前不会访问车辆网络。</div>
+
+      <section class="panel device-panel" aria-labelledby="device-title">
+        <div class="panel-heading"><div><span class="step">01</span><h2 id="device-title">设备与能力</h2></div><span id="ddf-state" class="badge">等待设备</span></div>
+        <div class="auto-panel">
+          <div class="panel-heading"><div><h3 id="auto-title">自动发现与订阅</h3><span id="auto-badge" class="badge ready">默认开启</span></div><div class="auto-actions"><button type="button" id="rescan" class="secondary">重新扫描全部</button><button type="button" id="toggle-auto" class="quiet">暂停自动订阅</button></div></div>
+          <p id="auto-status" role="status" class="hint">连接后自动同步所有在线设备的能力，读取属性并订阅属性与事件，无需勾选。</p>
+          <label for="auto-progress" class="visually-hidden">设备扫描进度</label><progress id="auto-progress" max="1" value="0" hidden></progress>
+          <div id="auto-devices" class="auto-devices"></div>
+          <p class="hint">自动处理仅发送读取与订阅；写入和动作仍需逐条确认。上报到达后自动更新。</p>
+        </div>
+        <div class="device-controls"><div class="field grow"><label for="device">目标设备</label><select id="device" name="device"><option value="">连接后选择设备</option></select></div><button type="button" id="sync-ddf" class="secondary">同步 DDF</button><button type="button" id="download-ddf" class="quiet">下载 DDF</button></div>
+        <details class="manual-device"><summary>手动 DID / 导入已有 DDF</summary>
+          <div class="device-controls"><div class="field grow"><label for="manual-did">手动目标 DID</label><input id="manual-did" name="manualDid" placeholder="设备尚未上报时可手动输入" autocorrect="off" autocapitalize="none" spellcheck="false"></div><button type="button" id="use-did" class="secondary">使用此 DID</button></div>
+          <div class="field"><label for="ddf-file">导入 JSON 能力文件</label><input type="file" id="ddf-file" name="ddfFile" accept="application/json,.json"><span class="hint">文件只传给本机服务；导入记录与车机同步记录分别标记。</span></div>
+        </details>
+        <p class="hint" id="device-detail">设备上报后显示型号与在线状态。内置 IID 映射不等同于实车能力。</p>
+      </section>
+
+      <section class="panel" aria-labelledby="capabilities-title">
+        <div class="panel-heading"><div><span class="step">02</span><h2 id="capabilities-title">功能与实时状态</h2></div><span class="subtle" id="row-count">253项内置映射</span></div>
+        <search class="filters" aria-label="筛选能力">
+          <div class="field grow"><label for="search">搜索功能或 IID</label><input type="search" id="search" name="q" placeholder="温度、座椅、temperature、7.2.3…" autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+          <div class="field"><label for="kind">类型</label><select id="kind" name="kind"><option value="all">全部类型</option><option value="property">属性</option><option value="action">动作</option><option value="event">事件</option></select></div>
+          <div class="check-line"><input type="checkbox" id="ddf-only" name="ddfOnly" checked><label for="ddf-only">仅 DDF 已声明</label></div>
+        </search>
+        <div class="selection-bar"><span id="selected-count">已选0项属性</span><div><button type="button" id="read-selected" class="primary">读取所选</button><button type="button" id="subscribe-selected" class="secondary">订阅所选</button><button type="button" id="unsubscribe-selected" class="quiet">取消订阅</button></div></div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="capabilities-title">
+          <table><caption class="visually-hidden">功能、IID、观测值、DDF来源及操作。可横向滚动。</caption><thead><tr><th scope="col">选择</th><th scope="col">功能 / IID</th><th scope="col">最近观测值</th><th scope="col">能力来源</th><th scope="col">操作</th></tr></thead><tbody id="capability-rows"></tbody></table>
+        </div>
+        <p class="table-footnote">自动读取、订阅无需勾选；勾选仅用于额外手动操作。值来自车端响应或上报，动作只列出。</p>
+      </section>
+
+      <div class="bottom-grid">
+        <section class="panel" aria-labelledby="request-title">
+          <div class="panel-heading"><div><span class="step">03</span><h2 id="request-title">构造验证请求</h2></div><span class="badge" id="read-only-badge">只读模式</span></div>
+          <div class="check-line write-switch"><input type="checkbox" id="enable-write" name="enableWrite"><label for="enable-write">开启本次会话的写入 / 动作</label></div>
+          <form id="request-form" action="/api/preview" method="post" aria-labelledby="request-title">
+            <div class="field"><label for="operation">操作</label><select id="operation" name="operation"><option value="get">读取属性</option><option value="set">写入属性</option><option value="action">执行动作</option></select></div>
+            <div class="field"><label for="request-iid">IID <span class="required">必填</span></label><input id="request-iid" name="iid" value="7.2.3" required pattern="[0-9]+\.[0-9]+\.[0-9]+" autocorrect="off" autocapitalize="none" spellcheck="false"></div>
+            <input id="request-key" name="key" type="hidden">
+            <div class="field" id="value-field" hidden><label for="request-value">属性值（JSON）</label><textarea id="request-value" name="value" rows="2" spellcheck="false">24</textarea><span class="hint">例如 24、true、"文本"。以 DDF 中的类型和取值为准。</span></div>
+            <div class="field" id="inputs-field" hidden><label for="request-inputs">动作输入（JSON 数组）</label><textarea id="request-inputs" name="inputs" rows="3" spellcheck="false">[]</textarea><span id="action-help" class="hint">按参数顺序输入，例如 [24]。</span></div>
+            <p id="definition-hint" class="hint">可在上方能力表中选择“配置”带入 IID。</p>
+            <button type="submit" class="secondary full">预览报文</button>
+          </form>
+          <h3>最近请求结果</h3><pre id="result" class="code result-code" tabindex="0">尚未发送请求。</pre>
+        </section>
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <div class="panel-heading"><div><span class="step">04</span><h2 id="log-title">通信记录</h2></div><span id="log-count" class="subtle">0条</span></div>
+          <p class="hint">展开查看报文。AUTH 与 caller 值自动隐藏；报告默认去标识。</p>
+          <div class="field"><label for="log-filter">显示记录</label><select id="log-filter" name="logFilter"><option value="all">全部记录</option><option value="out">发出请求</option><option value="in">收到报文</option><option value="system">状态与结果</option></select></div>
+          <div id="logs" class="logs"><p class="empty">连接后，这里会显示完整交互顺序。</p></div>
+        </section>
+      </div>
+      <footer>本地运行 · 不使用云服务 · APK 样本 1.8.1 / 26110201 <span id="tool-version"></span></footer>
+    </main>
+  </div>
+  <dialog id="preview-dialog" aria-labelledby="preview-title" aria-describedby="preview-description">
+    <div class="panel-heading"><h1 id="preview-title">确认本次请求</h1><span id="preview-mode" class="badge"></span></div>
+    <p id="preview-description"></p><pre id="preview-json" class="code" tabindex="0"></pre>
+    <p class="hint">预览60秒有效；每次确认只发送一次。取消不会向设备发送该请求。</p>
+    <div class="dialog-actions"><form method="dialog"><button type="submit" class="secondary" autofocus>取消</button></form><button type="button" id="execute" class="primary">发送本次请求</button></div>
+  </dialog>
+</body>
+</html>

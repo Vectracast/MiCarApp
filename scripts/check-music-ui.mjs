@@ -1,0 +1,44 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE??'playwright');
+const base=process.env.LAB_URL??'http://127.0.0.1:17819';
+// This script is intentionally restricted to a separately launched local demo server.
+if(!['http://127.0.0.1:17819','http://localhost:17819'].includes(base))throw new Error('Use isolated demo port 17819 for control tests');
+const boot=await(await fetch(base+'/api/bootstrap')).json();
+if(boot.state.mode==='vehicle'&&boot.state.connection==='ready')throw new Error('Refusing to replace a real vehicle connection');
+await fetch(base+'/api/disconnect',{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Token':boot.token},body:'{}'});
+const output=fileURLToPath(new URL('../analysis/music-ui/',import.meta.url));await mkdir(output,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const errors=[],external=[];
+try{
+  const page=await browser.newPage({viewport:{width:1440,height:1100}});
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push({message:m.text(),url:m.location().url});});
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))external.push(r.url());});
+  await page.goto(base+'/music');await page.getByRole('button',{name:'体验模拟播放器',exact:true}).click();
+  await page.waitForFunction(()=>document.getElementById('song-title').textContent==='沿途有光'&&document.getElementById('cover').naturalWidth>0&&document.querySelectorAll('#lyrics li').length===5);
+  if(!await page.locator('#demo-notice').isVisible())throw new Error('Demo label missing');
+  await page.getByRole('button',{name:'暂停',exact:true}).click();
+  await page.waitForFunction(()=>document.getElementById('play-state').textContent==='车机已暂停');
+  const paused=await page.locator('#elapsed').textContent();await page.waitForTimeout(1150);
+  if(await page.locator('#elapsed').textContent()!==paused)throw new Error('Paused progress continues advancing');
+  const cover=await page.locator('#cover').getAttribute('src');
+  await page.getByRole('button',{name:'下一首',exact:true}).click();
+  await page.waitForFunction(old=>document.getElementById('song-title').textContent==='城市入夜'&&document.getElementById('cover').src!==old&&document.getElementById('cover').naturalWidth>0&&document.querySelector('#lyrics li')?.textContent==='城市入夜，灯火渐亮',cover);
+  await page.getByRole('button',{name:'上一首',exact:true}).click();
+  await page.waitForFunction(()=>document.getElementById('song-title').textContent==='沿途有光');
+  await page.getByRole('button',{name:'播放',exact:true}).click();await page.waitForFunction(()=>document.getElementById('play-state').textContent==='车机正在播放');
+  await page.getByRole('button',{name:'刷新音乐',exact:true}).click();
+  await page.waitForFunction(()=>!document.getElementById('refresh').disabled&&document.querySelectorAll('#playlist li').length===3);
+  await page.screenshot({path:output+'/desktop.png',fullPage:true,animations:'disabled'});
+  await page.setViewportSize({width:414,height:896});await page.waitForTimeout(350);
+  await page.screenshot({path:output+'/mobile.png',fullPage:true,animations:'disabled'});
+  if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))throw new Error('Mobile overflow');
+  await page.setViewportSize({width:320,height:800});
+  if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))throw new Error('320px overflow');
+  const b=await(await fetch(base+'/api/bootstrap')).json();
+  await fetch(base+'/api/disconnect',{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Token':b.token},body:'{}'});
+  await page.waitForFunction(()=>document.getElementById('toggle').disabled&&document.getElementById('connection').textContent==='未连接车机');
+  if(errors.length||external.length)throw new Error(JSON.stringify({errors,external}));
+  const result={passed:true,browser:'Chrome',viewports:[1440,414,320],checks:['automatic music initialization','cover image decoding','LRC lyrics','pause freezes progress','next updates title/cover/lyrics','previous','resume','playlist','mobile layout','disconnect disables controls'],browserErrors:errors,externalRequests:external};
+  await writeFile(output+'/result.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+}finally{await browser.close();}

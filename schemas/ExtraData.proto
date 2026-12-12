@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package com.xiaomi.mis.device;
+
+option java_package = "com.xiaomi.mis.device";
+option java_outer_classname = "ExtraDataProto";
+
+enum MisDataTypeEnum {
+  START = 0x00;
+
+  MEDIA_IMAGE_BITMAP_BY_ID = 0x01;
+  CAR_MODEL_IMAGE_BITMAP_BY_TYPE = 0x02;
+
+  END = 0xff;
+}
+
+message GetMisDataReq {
+  MisDataTypeEnum type = 1;
+  oneof key {
+    int32 intKey = 2;
+    int64 longKey = 3;
+    float floatKey = 4;
+    double doubleKey = 5;
+    bool boolKey = 6;
+    string stringKey = 7;
+    bytes bytesKey = 8;
+  }
+}
+
+message GetMisDataRsp {
+  int32 code = 1;
+  oneof key {
+    int32 intKey = 2;
+    int64 longKey = 3;
+    float floatKey = 4;
+    double doubleKey = 5;
+    bool boolKey = 6;
+    string stringKey = 7;
+    bytes bytesKey = 8;
+  }
+  bytes data = 9;
+}
+
+enum ChannelType {
+  CHANNEL_TYPE_UNKNOWN = 0x00;
+  CHANNEL_TYPE_NETTY = 0x01;
+}
+
+message CreateChannelReq {
+  ChannelType type = 1;
+  string address = 2;
+}
+
+enum ChannelStatus {
+  CHANNEL_STATUS_UNKNOWN = 0x00;
+  CHANNEL_STATUS_CONNECTED = 0x01;
+  CHANNEL_STATUS_DISCONNECTED = 0x02;
+}
+
+message CreateChannelRsp {
+  ChannelStatus status = 1;
+  string reason = 2;
+  string extraJson = 3;
+}

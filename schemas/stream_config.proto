@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package stream;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "StreamConfig";
+option java_multiple_files = false;
+
+// 流类型枚举
+enum StreamType {
+  STREAM_TYPE_UNKNOWN = 0;
+  STREAM_TYPE_VIDEO = 1;
+  STREAM_TYPE_AUDIO = 2;
+  STREAM_TYPE_SUBTITLE = 3;
+}
+
+// 通用流配置消息
+message StreamConfigMessage {
+  // 流类型
+  StreamType stream_type = 1;
+
+  // 流ID（用于多流场景）
+  int32 stream_id = 2;
+
+  oneof config {
+    bytes video_config = 10;  // VideoStreamConfig 序列化数据
+    bytes audio_config = 11;  // AudioStreamConfig 序列化数据
+    bytes subtitle_config = 12; // 字幕配置
+  }
+
+  // 配置版本
+  string version = 20;
+
+  // 时间戳
+  int64 timestamp = 21;
+
+  // 保留字段
+  map<string, string> extras = 100;
+}
+
+// 多流配置（用于多流传输场景）
+message MultiStreamConfig {
+  repeated StreamConfigMessage configs = 1;
+
+  // 总体配置
+  string session_id = 2;
+  string version = 3;
+  int64 timestamp = 4;
+
+  map<string, string> extras = 100;
+}

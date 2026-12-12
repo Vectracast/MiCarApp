@@ -1,0 +1,4268 @@
+{
+  "device_const.EventConst.ownerVerifyResultReport": {
+    "name": "ownerVerifyResultReport",
+    "class": "EventConst",
+    "iid": "36.2.11",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "36.2.11"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 90,
+    "address": "0x546d88"
+  },
+  "device_const.EventConst.reportWeatherDetail": {
+    "name": "reportWeatherDetail",
+    "class": "EventConst",
+    "iid": "14.5.2",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.5.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 112,
+    "address": "0x5473fc"
+  },
+  "device_const.EventConst.musicLyricReport": {
+    "name": "musicLyricReport",
+    "class": "EventConst",
+    "iid": "14.1.17",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.17"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 134,
+    "address": "0x548130"
+  },
+  "device_const.EventConst.musicCoverBitmapUpdate": {
+    "name": "musicCoverBitmapUpdate",
+    "class": "EventConst",
+    "iid": "14.1.16",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.16"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 156,
+    "address": "0x54815c"
+  },
+  "device_const.EventConst.musicSeekComplete": {
+    "name": "musicSeekComplete",
+    "class": "EventConst",
+    "iid": "14.1.13",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.13"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 178,
+    "address": "0x548188"
+  },
+  "device_const.EventConst.playedMusicDetail": {
+    "name": "playedMusicDetail",
+    "class": "EventConst",
+    "iid": "14.1.7",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 200,
+    "address": "0x5481b4"
+  },
+  "device_const.EventConst.updateMusicPlayList": {
+    "name": "updateMusicPlayList",
+    "class": "EventConst",
+    "iid": "14.1.8",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.8"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 222,
+    "address": "0x5481e0"
+  },
+  "device_const.EventConst.petActionReport": {
+    "name": "petActionReport",
+    "class": "EventConst",
+    "iid": "48.1.4",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "48.1.4"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 244,
+    "address": "0x5678f8"
+  },
+  "device_const.EventConst.mapInNavigation": {
+    "name": "mapInNavigation",
+    "class": "EventConst",
+    "iid": "15.4.2",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "15.4.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 520,
+    "address": "0x5ef938"
+  },
+  "device_const.EventConst.signalAvaStsChange": {
+    "name": "signalAvaStsChange",
+    "class": "EventConst",
+    "iid": "14.11.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.11.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 542,
+    "address": "0x5ef964"
+  },
+  "device_const.EventConst.systemSignalError": {
+    "name": "systemSignalError",
+    "class": "EventConst",
+    "iid": "14.2.8",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.2.8"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 564,
+    "address": "0x5ef990"
+  },
+  "device_const.ActionConst.ownerVerificationDialog": {
+    "name": "ownerVerificationDialog",
+    "class": "ActionConst",
+    "iid": "36.2.9",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "36.2.9"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 639,
+    "address": "0x5469ec"
+  },
+  "device_const.ActionConst.queryMusicLyric": {
+    "name": "queryMusicLyric",
+    "class": "ActionConst",
+    "iid": "14.1.14",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.14"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 661,
+    "address": "0x560e7c"
+  },
+  "device_const.ActionConst.interConnectMusicGetCover": {
+    "name": "interConnectMusicGetCover",
+    "class": "ActionConst",
+    "iid": "26.4.2",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "26.4.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 683,
+    "address": "0x5633f4"
+  },
+  "device_const.ActionConst.queryCurrentMusicState": {
+    "name": "queryCurrentMusicState",
+    "class": "ActionConst",
+    "iid": "14.1.6",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.6"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 705,
+    "address": "0x563d80"
+  },
+  "device_const.ActionConst.queryPlayedMusicDetail": {
+    "name": "queryPlayedMusicDetail",
+    "class": "ActionConst",
+    "iid": "14.1.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 727,
+    "address": "0x564b30"
+  },
+  "device_const.ActionConst.setSeatLayout": {
+    "name": "setSeatLayout",
+    "class": "ActionConst",
+    "iid": "6.7.11",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.11"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 749,
+    "address": "0x5ade94"
+  },
+  "device_const.ActionConst.petGetDownload": {
+    "name": "petGetDownload",
+    "class": "ActionConst",
+    "iid": "48.1.6",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "48.1.6"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 771,
+    "address": "0x5dd888"
+  },
+  "device_const.ActionConst.windSpeedTouchStatusChange": {
+    "name": "windSpeedTouchStatusChange",
+    "class": "ActionConst",
+    "iid": "7.4.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "7.4.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 793,
+    "address": "0x6bf438"
+  },
+  "device_const.ActionConst.temperature": {
+    "name": "temperature",
+    "class": "ActionConst",
+    "iid": "7.2.8",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "7.2.8"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 815,
+    "address": "0x6c0f44"
+  },
+  "device_const.ActionConst.triggerAliveBarPopup": {
+    "name": "triggerAliveBarPopup",
+    "class": "ActionConst",
+    "iid": "14.6.3",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.6.3"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 837,
+    "address": "0x6c1194"
+  },
+  "device_const.ActionConst.liftingRoofAdjust": {
+    "name": "liftingRoofAdjust",
+    "class": "ActionConst",
+    "iid": "2.10.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "2.10.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 858,
+    "address": "0x6f5360"
+  },
+  "device_const.ActionConst.liftingRoofMotionAlarmRisk": {
+    "name": "liftingRoofMotionAlarmRisk",
+    "class": "ActionConst",
+    "iid": "2.10.8",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "2.10.8"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 880,
+    "address": "0x6f6f00"
+  },
+  "device_const.ActionConst.switchMusicById": {
+    "name": "switchMusicById",
+    "class": "ActionConst",
+    "iid": "14.1.10",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.10"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 902,
+    "address": "0x6ff850"
+  },
+  "device_const.ActionConst.switchMusic": {
+    "name": "switchMusic",
+    "class": "ActionConst",
+    "iid": "14.1.9",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.9"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 924,
+    "address": "0x6ff97c"
+  },
+  "device_const.ActionConst.togglePlayback": {
+    "name": "togglePlayback",
+    "class": "ActionConst",
+    "iid": "14.1.3",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.3"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 946,
+    "address": "0x6ffe00"
+  },
+  "device_const.ActionConst.adjustMusicDuration": {
+    "name": "adjustMusicDuration",
+    "class": "ActionConst",
+    "iid": "14.1.11",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.11"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 968,
+    "address": "0x7053e0"
+  },
+  "device_const.ActionConst.rightBackSeatFoldExpand": {
+    "name": "rightBackSeatFoldExpand",
+    "class": "ActionConst",
+    "iid": "6.6.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.6.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 990,
+    "address": "0x712a30"
+  },
+  "device_const.ActionConst.row2RightBackrestPosition": {
+    "name": "row2RightBackrestPosition",
+    "class": "ActionConst",
+    "iid": "6.15.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.15.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1017,
+    "address": "0x712a68"
+  },
+  "device_const.ActionConst.leftBackSeatFoldExpand": {
+    "name": "leftBackSeatFoldExpand",
+    "class": "ActionConst",
+    "iid": "6.4.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.4.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1044,
+    "address": "0x712e04"
+  },
+  "device_const.ActionConst.row2LeftBackrestPosition": {
+    "name": "row2LeftBackrestPosition",
+    "class": "ActionConst",
+    "iid": "6.13.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.13.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1071,
+    "address": "0x712e3c"
+  },
+  "device_const.ActionConst.row2SeatOverallHorizontalAdjust": {
+    "name": "row2SeatOverallHorizontalAdjust",
+    "class": "ActionConst",
+    "iid": "6.7.30",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.30"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1098,
+    "address": "0x713090"
+  },
+  "device_const.ActionConst.seatBackAdjust": {
+    "name": "seatBackAdjust",
+    "class": "ActionConst",
+    "iid": "6.3.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.3.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1125,
+    "address": "0x7135cc"
+  },
+  "device_const.ActionConst.seatHorizontalAdjust": {
+    "name": "seatHorizontalAdjust",
+    "class": "ActionConst",
+    "iid": "6.3.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.3.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1152,
+    "address": "0x713b20"
+  },
+  "device_const.ActionConst.row3RightSeatRecline": {
+    "name": "row3RightSeatRecline",
+    "class": "ActionConst",
+    "iid": "6.10.12",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.10.12"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1174,
+    "address": "0x86be28"
+  },
+  "device_const.ActionConst.row3LeftSeatRecline": {
+    "name": "row3LeftSeatRecline",
+    "class": "ActionConst",
+    "iid": "6.8.12",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.8.12"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1201,
+    "address": "0x86c30c"
+  },
+  "device_const.ActionConst.row3RightSeatUnfold": {
+    "name": "row3RightSeatUnfold",
+    "class": "ActionConst",
+    "iid": "6.10.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.10.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1228,
+    "address": "0x86c344"
+  },
+  "device_const.ActionConst.row3LeftSeatUnfold": {
+    "name": "row3LeftSeatUnfold",
+    "class": "ActionConst",
+    "iid": "6.8.6",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.8.6"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1255,
+    "address": "0x86c6cc"
+  },
+  "device_const.ActionConst.row3RightSeatFold": {
+    "name": "row3RightSeatFold",
+    "class": "ActionConst",
+    "iid": "6.10.6",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.10.6"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1282,
+    "address": "0x86c704"
+  },
+  "device_const.ActionConst.row3LeftSeatFold": {
+    "name": "row3LeftSeatFold",
+    "class": "ActionConst",
+    "iid": "6.8.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.8.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1309,
+    "address": "0x86cb74"
+  },
+  "device_const.ActionConst.row3SeatCushionsFoldExpand": {
+    "name": "row3SeatCushionsFoldExpand",
+    "class": "ActionConst",
+    "iid": "6.7.7",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.7"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1336,
+    "address": "0x86da34"
+  },
+  "device_const.ActionConst.row2RightSeatMemoryPosition": {
+    "name": "row2RightSeatMemoryPosition",
+    "class": "ActionConst",
+    "iid": "6.15.14",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.15.14"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1363,
+    "address": "0x86fa70"
+  },
+  "device_const.ActionConst.row2LeftSeatMemoryPosition": {
+    "name": "row2LeftSeatMemoryPosition",
+    "class": "ActionConst",
+    "iid": "6.13.14",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.13.14"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1390,
+    "address": "0x86ff00"
+  },
+  "device_const.ActionConst.row2RightSeatZeroGravity": {
+    "name": "row2RightSeatZeroGravity",
+    "class": "ActionConst",
+    "iid": "6.15.10",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.15.10"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1417,
+    "address": "0x871bf8"
+  },
+  "device_const.ActionConst.row2LeftSeatZeroGravity": {
+    "name": "row2LeftSeatZeroGravity",
+    "class": "ActionConst",
+    "iid": "6.13.10",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.13.10"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1444,
+    "address": "0x872b78"
+  },
+  "device_const.ActionConst.backSeatPositionReset": {
+    "name": "backSeatPositionReset",
+    "class": "ActionConst",
+    "iid": "6.7.1",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1471,
+    "address": "0x8beb30"
+  },
+  "device_const.ActionConst.armrestPositionSet": {
+    "name": "armrestPositionSet",
+    "class": "ActionConst",
+    "iid": "50.1.2",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "50.1.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1498,
+    "address": "0x8e036c"
+  },
+  "device_const.ActionConst.liftingRoofPasswordVerify": {
+    "name": "liftingRoofPasswordVerify",
+    "class": "ActionConst",
+    "iid": "36.2.5",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "36.2.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1525,
+    "address": "0x8fc430"
+  },
+  "device_const.ActionConst.row3SeatResetAction": {
+    "name": "row3SeatResetAction",
+    "class": "ActionConst",
+    "iid": "6.7.20",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.20"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1547,
+    "address": "0x90da48"
+  },
+  "device_const.ActionConst.row2RightSeatResetAction": {
+    "name": "row2RightSeatResetAction",
+    "class": "ActionConst",
+    "iid": "6.15.38",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.15.38"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1574,
+    "address": "0x90da80"
+  },
+  "device_const.ActionConst.row2LeftSeatResetAction": {
+    "name": "row2LeftSeatResetAction",
+    "class": "ActionConst",
+    "iid": "6.13.38",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.13.38"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1610,
+    "address": "0x90dad0"
+  },
+  "device_const.ActionConst.passengerSeatResetAction": {
+    "name": "passengerSeatResetAction",
+    "class": "ActionConst",
+    "iid": "6.12.32",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.12.32"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1646,
+    "address": "0x90db20"
+  },
+  "device_const.ActionConst.row2SeatOneTouchResetAction": {
+    "name": "row2SeatOneTouchResetAction",
+    "class": "ActionConst",
+    "iid": "6.7.32",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.32"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1673,
+    "address": "0x90db58"
+  },
+  "device_const.ActionConst.controlRearProjectionScreen": {
+    "name": "controlRearProjectionScreen",
+    "class": "ActionConst",
+    "iid": "43.3.2",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "43.3.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1700,
+    "address": "0x910a44"
+  },
+  "device_const.ActionConst.row2SeatNearMode": {
+    "name": "row2SeatNearMode",
+    "class": "ActionConst",
+    "iid": "6.7.10",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "6.7.10"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1722,
+    "address": "0x9273a8"
+  },
+  "device_const.ActionConst.rearScreenPopupAction": {
+    "name": "rearScreenPopupAction",
+    "class": "ActionConst",
+    "iid": "50.1.4",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "50.1.4"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1749,
+    "address": "0xae5c40"
+  },
+  "device_const.ActionConst.queryCurrWeatherDetail": {
+    "name": "queryCurrWeatherDetail",
+    "class": "ActionConst",
+    "iid": "14.5.1",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.5.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1776,
+    "address": "0xbd3110"
+  },
+  "device_const.ActionConst.queryMusicPlayList": {
+    "name": "queryMusicPlayList",
+    "class": "ActionConst",
+    "iid": "14.1.4",
+    "kind": "action",
+    "dartType": "ActionSpecModel",
+    "deviceType": "carDevice",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "14.1.4"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 1798,
+    "address": "0xbd3468"
+  },
+  "device_const.PropsConst.hevcOutsideTemperature": {
+    "name": "hevcOutsideTemperature",
+    "class": "PropsConst",
+    "iid": "7.2.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.2.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2031,
+    "address": "0x4e249c"
+  },
+  "device_const.PropsConst.fridgeErrorMsg": {
+    "name": "fridgeErrorMsg",
+    "class": "PropsConst",
+    "iid": "2.1.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.1.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2067,
+    "address": "0x4e27a0"
+  },
+  "device_const.PropsConst.fridgeDoorNotClosed": {
+    "name": "fridgeDoorNotClosed",
+    "class": "PropsConst",
+    "iid": "2.1.4",
+    "kind": "property",
+    "dartType": "PropStateModel<bool>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.1.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2103,
+    "address": "0x4e27e8"
+  },
+  "device_const.PropsConst.fridgeSwitchStatus": {
+    "name": "fridgeSwitchStatus",
+    "class": "PropsConst",
+    "iid": "2.1.1",
+    "kind": "property",
+    "dartType": "PropStateModel<bool>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.1.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2139,
+    "address": "0x4e6a08"
+  },
+  "device_const.PropsConst.fridgeWorkMode": {
+    "name": "fridgeWorkMode",
+    "class": "PropsConst",
+    "iid": "2.1.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.1.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2175,
+    "address": "0x4e6a50"
+  },
+  "device_const.PropsConst.fridgeHeatTemp": {
+    "name": "fridgeHeatTemp",
+    "class": "PropsConst",
+    "iid": "2.2.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.2.3",
+      "2b": 70,
+      "2f": 100,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2211,
+    "address": "0x4e6a98"
+  },
+  "device_const.PropsConst.fridgeCoolTemp": {
+    "name": "fridgeCoolTemp",
+    "class": "PropsConst",
+    "iid": "2.2.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.2.2",
+      "2b": -12,
+      "2f": 30,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2259,
+    "address": "0x4e6af8"
+  },
+  "device_const.PropsConst.readLampRiDomMid": {
+    "name": "readLampRiDomMid",
+    "class": "PropsConst",
+    "iid": "3.16.15",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.15",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2307,
+    "address": "0x4e7e88"
+  },
+  "device_const.PropsConst.readLampLeDomMid": {
+    "name": "readLampLeDomMid",
+    "class": "PropsConst",
+    "iid": "3.16.14",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.14",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2343,
+    "address": "0x4e7ed0"
+  },
+  "device_const.PropsConst.openTblLamp": {
+    "name": "openTblLamp",
+    "class": "PropsConst",
+    "iid": "3.21.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.21.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2379,
+    "address": "0x4e7f18"
+  },
+  "device_const.PropsConst.nightTblLamp": {
+    "name": "nightTblLamp",
+    "class": "PropsConst",
+    "iid": "3.16.12",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.12",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2415,
+    "address": "0x4e7f60"
+  },
+  "device_const.PropsConst.readLampSFDL": {
+    "name": "readLampSFDL",
+    "class": "PropsConst",
+    "iid": "3.16.13",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.13",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2451,
+    "address": "0x4e7fa8"
+  },
+  "device_const.PropsConst.readLampTR": {
+    "name": "readLampTR",
+    "class": "PropsConst",
+    "iid": "3.16.11",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.11",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2487,
+    "address": "0x4e7ff0"
+  },
+  "device_const.PropsConst.readLampTL": {
+    "name": "readLampTL",
+    "class": "PropsConst",
+    "iid": "3.16.10",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.10",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2523,
+    "address": "0x4e8038"
+  },
+  "device_const.PropsConst.readLampRR": {
+    "name": "readLampRR",
+    "class": "PropsConst",
+    "iid": "3.16.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2559,
+    "address": "0x4e8080"
+  },
+  "device_const.PropsConst.readLampRL": {
+    "name": "readLampRL",
+    "class": "PropsConst",
+    "iid": "3.16.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2595,
+    "address": "0x4e80c8"
+  },
+  "device_const.PropsConst.readLampFR": {
+    "name": "readLampFR",
+    "class": "PropsConst",
+    "iid": "3.16.7",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.7",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2631,
+    "address": "0x4e81c4"
+  },
+  "device_const.PropsConst.readLampFL": {
+    "name": "readLampFL",
+    "class": "PropsConst",
+    "iid": "3.16.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.16.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2667,
+    "address": "0x4e820c"
+  },
+  "device_const.PropsConst.gear": {
+    "name": "gear",
+    "class": "PropsConst",
+    "iid": "13.6.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "13.6.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2703,
+    "address": "0x4e8254"
+  },
+  "device_const.PropsConst.rearProjectorScreenStatus": {
+    "name": "rearProjectorScreenStatus",
+    "class": "PropsConst",
+    "iid": "43.3.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "43.3.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2739,
+    "address": "0x4e86c0"
+  },
+  "device_const.PropsConst.row3SeatHorizontalPosition": {
+    "name": "row3SeatHorizontalPosition",
+    "class": "PropsConst",
+    "iid": "6.7.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2775,
+    "address": "0x4ea544"
+  },
+  "device_const.PropsConst.row3RightSeatBackPosition": {
+    "name": "row3RightSeatBackPosition",
+    "class": "PropsConst",
+    "iid": "6.10.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.10.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2816,
+    "address": "0x4ea964"
+  },
+  "device_const.PropsConst.row3LeftSeatBackPosition": {
+    "name": "row3LeftSeatBackPosition",
+    "class": "PropsConst",
+    "iid": "6.8.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.8.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2857,
+    "address": "0x4ead74"
+  },
+  "device_const.PropsConst.row2RightSeatHorizontalPosition": {
+    "name": "row2RightSeatHorizontalPosition",
+    "class": "PropsConst",
+    "iid": "6.15.11",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.11",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2898,
+    "address": "0x4eb808"
+  },
+  "device_const.PropsConst.row2LeftSeatHorizontalPosition": {
+    "name": "row2LeftSeatHorizontalPosition",
+    "class": "PropsConst",
+    "iid": "6.13.11",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.11",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2939,
+    "address": "0x4ebb68"
+  },
+  "device_const.PropsConst.row2SeatOverallHorizontalPosition": {
+    "name": "row2SeatOverallHorizontalPosition",
+    "class": "PropsConst",
+    "iid": "6.7.29",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.29",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 2980,
+    "address": "0x4ebbbc"
+  },
+  "device_const.PropsConst.rearTvOpenCloseControl": {
+    "name": "rearTvOpenCloseControl",
+    "class": "PropsConst",
+    "iid": "45.1.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "45.1.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3016,
+    "address": "0x4eca88"
+  },
+  "device_const.PropsConst.rearProjectorScreenCloseModeAvailableStatus": {
+    "name": "rearProjectorScreenCloseModeAvailableStatus",
+    "class": "PropsConst",
+    "iid": "43.3.10",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "43.3.10",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3146,
+    "address": "0x4ed12c"
+  },
+  "device_const.PropsConst.rearProjectorScreenProjectionModeAvailableStatus": {
+    "name": "rearProjectorScreenProjectionModeAvailableStatus",
+    "class": "PropsConst",
+    "iid": "43.3.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "43.3.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3182,
+    "address": "0x4ed174"
+  },
+  "device_const.PropsConst.rearProjectorScreenScreenDividerModeAvailableStatus": {
+    "name": "rearProjectorScreenScreenDividerModeAvailableStatus",
+    "class": "PropsConst",
+    "iid": "43.3.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "43.3.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3218,
+    "address": "0x4ed1bc"
+  },
+  "device_const.PropsConst.row2RightSeatBackPosition": {
+    "name": "row2RightSeatBackPosition",
+    "class": "PropsConst",
+    "iid": "6.6.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.6.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3345,
+    "address": "0x4ee0b0"
+  },
+  "device_const.PropsConst.row2LeftSeatBackPosition": {
+    "name": "row2LeftSeatBackPosition",
+    "class": "PropsConst",
+    "iid": "6.4.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.4.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3386,
+    "address": "0x4ee458"
+  },
+  "device_const.PropsConst.row2RightSeatFoldExpandState": {
+    "name": "row2RightSeatFoldExpandState",
+    "class": "PropsConst",
+    "iid": "6.6.7",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.6.7",
+      "3b": true
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3427,
+    "address": "0x4ee4ac"
+  },
+  "device_const.PropsConst.row2LeftSeatFoldExpandState": {
+    "name": "row2LeftSeatFoldExpandState",
+    "class": "PropsConst",
+    "iid": "6.4.7",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.4.7",
+      "3b": true
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3463,
+    "address": "0x4ee4f4"
+  },
+  "device_const.PropsConst.row2RightSeatUnfoldState": {
+    "name": "row2RightSeatUnfoldState",
+    "class": "PropsConst",
+    "iid": "6.15.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3499,
+    "address": "0x4ee53c"
+  },
+  "device_const.PropsConst.row2LeftSeatUnfoldState": {
+    "name": "row2LeftSeatUnfoldState",
+    "class": "PropsConst",
+    "iid": "6.13.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3535,
+    "address": "0x4ee584"
+  },
+  "device_const.PropsConst.row2RightSeatFoldState": {
+    "name": "row2RightSeatFoldState",
+    "class": "PropsConst",
+    "iid": "6.15.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3571,
+    "address": "0x4ee5cc"
+  },
+  "device_const.PropsConst.row2LeftSeatFoldState": {
+    "name": "row2LeftSeatFoldState",
+    "class": "PropsConst",
+    "iid": "6.13.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3607,
+    "address": "0x4ee614"
+  },
+  "device_const.PropsConst.seatBackPositionSPEC2": {
+    "name": "seatBackPositionSPEC2",
+    "class": "PropsConst",
+    "iid": "6.3.40",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.3.40",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3721,
+    "address": "0x4ee7d8"
+  },
+  "device_const.PropsConst.seatBackPositionSPEC1": {
+    "name": "seatBackPositionSPEC1",
+    "class": "PropsConst",
+    "iid": "6.3.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.3.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3762,
+    "address": "0x4ee82c"
+  },
+  "device_const.PropsConst.seatHorizontalPositionSPEC2": {
+    "name": "seatHorizontalPositionSPEC2",
+    "class": "PropsConst",
+    "iid": "6.3.41",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.3.41",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3846,
+    "address": "0x4ee8fc"
+  },
+  "device_const.PropsConst.seatHorizontalPositionSPEC1": {
+    "name": "seatHorizontalPositionSPEC1",
+    "class": "PropsConst",
+    "iid": "6.3.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.3.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3887,
+    "address": "0x4eee60"
+  },
+  "device_const.PropsConst.row2RightSeatMassageArea": {
+    "name": "row2RightSeatMassageArea",
+    "class": "PropsConst",
+    "iid": "6.15.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 3923,
+    "address": "0x4ef488"
+  },
+  "device_const.PropsConst.row2LeftSeatMassageArea": {
+    "name": "row2LeftSeatMassageArea",
+    "class": "PropsConst",
+    "iid": "6.13.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4027,
+    "address": "0x4efb08"
+  },
+  "device_const.PropsConst.row2RightSeatMassageMode": {
+    "name": "row2RightSeatMassageMode",
+    "class": "PropsConst",
+    "iid": "6.15.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4131,
+    "address": "0x4efc14"
+  },
+  "device_const.PropsConst.row2LeftSeatMassageMode": {
+    "name": "row2LeftSeatMassageMode",
+    "class": "PropsConst",
+    "iid": "6.13.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4235,
+    "address": "0x4efd20"
+  },
+  "device_const.PropsConst.row2RightSeatHaunchLegMassageMode": {
+    "name": "row2RightSeatHaunchLegMassageMode",
+    "class": "PropsConst",
+    "iid": "6.15.40",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.40",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4339,
+    "address": "0x4efe2c"
+  },
+  "device_const.PropsConst.row2LeftSeatHaunchLegMassageMode": {
+    "name": "row2LeftSeatHaunchLegMassageMode",
+    "class": "PropsConst",
+    "iid": "6.13.40",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.40",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4443,
+    "address": "0x4eff38"
+  },
+  "device_const.PropsConst.row2RightSeatWaistBackMassageMode": {
+    "name": "row2RightSeatWaistBackMassageMode",
+    "class": "PropsConst",
+    "iid": "6.15.41",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.41",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4547,
+    "address": "0x4f0044"
+  },
+  "device_const.PropsConst.row2LeftSeatWaistBackMassageMode": {
+    "name": "row2LeftSeatWaistBackMassageMode",
+    "class": "PropsConst",
+    "iid": "6.13.41",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.41",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4651,
+    "address": "0x4f0150"
+  },
+  "device_const.PropsConst.row2RightSeatFullBodyMassageMode": {
+    "name": "row2RightSeatFullBodyMassageMode",
+    "class": "PropsConst",
+    "iid": "6.15.42",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.42",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4755,
+    "address": "0x4f025c"
+  },
+  "device_const.PropsConst.row2LeftSeatFullBodyMassageMode": {
+    "name": "row2LeftSeatFullBodyMassageMode",
+    "class": "PropsConst",
+    "iid": "6.13.42",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.42",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 4859,
+    "address": "0x4f0368"
+  },
+  "device_const.PropsConst.row2SeatResetState": {
+    "name": "row2SeatResetState",
+    "class": "PropsConst",
+    "iid": "6.7.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5235,
+    "address": "0x4f4f8c"
+  },
+  "device_const.PropsConst.sunshadeState": {
+    "name": "sunshadeState",
+    "class": "PropsConst",
+    "iid": "5.8.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "5.8.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5271,
+    "address": "0x4f50b8"
+  },
+  "device_const.PropsConst.rearTvMaxObstacleAvoidanceRangePercentage": {
+    "name": "rearTvMaxObstacleAvoidanceRangePercentage",
+    "class": "PropsConst",
+    "iid": "45.1.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "45.1.6",
+      "2f": 200,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5307,
+    "address": "0x4f58dc"
+  },
+  "device_const.PropsConst.rearTvOpenClosedStatus": {
+    "name": "rearTvOpenClosedStatus",
+    "class": "PropsConst",
+    "iid": "45.1.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "45.1.5",
+      "3b": true
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5353,
+    "address": "0x4f5938"
+  },
+  "device_const.PropsConst.rearTvAmplitudePercentage": {
+    "name": "rearTvAmplitudePercentage",
+    "class": "PropsConst",
+    "iid": "45.1.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "45.1.3",
+      "2f": 200,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5389,
+    "address": "0x4f5980"
+  },
+  "device_const.PropsConst.liftingRoofStatus": {
+    "name": "liftingRoofStatus",
+    "class": "PropsConst",
+    "iid": "2.10.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.10.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5440,
+    "address": "0x4f659c"
+  },
+  "device_const.PropsConst.armrestPosition": {
+    "name": "armrestPosition",
+    "class": "PropsConst",
+    "iid": "50.1.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "50.1.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5476,
+    "address": "0x4f65e4"
+  },
+  "device_const.PropsConst.sunshadeControl": {
+    "name": "sunshadeControl",
+    "class": "PropsConst",
+    "iid": "5.8.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "5.8.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5517,
+    "address": "0x4f6a0c"
+  },
+  "device_const.PropsConst.carModelConfigInfo": {
+    "name": "carModelConfigInfo",
+    "class": "PropsConst",
+    "iid": "1.1.11",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "1.1.11",
+      "2f": 510,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5558,
+    "address": "0x4f6d98"
+  },
+  "device_const.PropsConst.fridgePerformanceMode": {
+    "name": "fridgePerformanceMode",
+    "class": "PropsConst",
+    "iid": "2.3.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.3.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5767,
+    "address": "0x4f723c"
+  },
+  "device_const.PropsConst.fridgeCurrentTemp": {
+    "name": "fridgeCurrentTemp",
+    "class": "PropsConst",
+    "iid": "2.2.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "fridge",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.2.1",
+      "2b": -60,
+      "2f": 200,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5803,
+    "address": "0x4f7284"
+  },
+  "device_const.PropsConst.row2RightSeatMassageSwitch": {
+    "name": "row2RightSeatMassageSwitch",
+    "class": "PropsConst",
+    "iid": "6.15.19",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.19",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5851,
+    "address": "0x4f8310"
+  },
+  "device_const.PropsConst.row2LeftSeatMassageSwitch": {
+    "name": "row2LeftSeatMassageSwitch",
+    "class": "PropsConst",
+    "iid": "6.13.19",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.19",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5892,
+    "address": "0x4f8364"
+  },
+  "device_const.PropsConst.row2RightSeatMassageLevel": {
+    "name": "row2RightSeatMassageLevel",
+    "class": "PropsConst",
+    "iid": "6.15.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5933,
+    "address": "0x4f8aa4"
+  },
+  "device_const.PropsConst.row2LeftSeatMassageLevel": {
+    "name": "row2LeftSeatMassageLevel",
+    "class": "PropsConst",
+    "iid": "6.13.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 5974,
+    "address": "0x4f8af8"
+  },
+  "device_const.PropsConst.rearTvOpenCloseAvailableStatus": {
+    "name": "rearTvOpenCloseAvailableStatus",
+    "class": "PropsConst",
+    "iid": "45.1.7",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "45.1.7",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6183,
+    "address": "0x4f9568"
+  },
+  "device_const.PropsConst.liftingRoofSafetyLockAttemptsExceeded": {
+    "name": "liftingRoofSafetyLockAttemptsExceeded",
+    "class": "PropsConst",
+    "iid": "36.2.10",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "36.2.10",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6219,
+    "address": "0x546de0"
+  },
+  "device_const.PropsConst.liftingRoofSafetyLockSwitch": {
+    "name": "liftingRoofSafetyLockSwitch",
+    "class": "PropsConst",
+    "iid": "36.2.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "36.2.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6255,
+    "address": "0x546e28"
+  },
+  "device_const.PropsConst.liftingRoofMotionAlarm": {
+    "name": "liftingRoofMotionAlarm",
+    "class": "PropsConst",
+    "iid": "2.10.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.10.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6291,
+    "address": "0x546e70"
+  },
+  "device_const.PropsConst.liftingRoofDescentAvailableStatus": {
+    "name": "liftingRoofDescentAvailableStatus",
+    "class": "PropsConst",
+    "iid": "2.10.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.10.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6327,
+    "address": "0x546eb8"
+  },
+  "device_const.PropsConst.liftingRoofAscentAvailableStatus": {
+    "name": "liftingRoofAscentAvailableStatus",
+    "class": "PropsConst",
+    "iid": "2.10.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.10.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6363,
+    "address": "0x546f00"
+  },
+  "device_const.PropsConst.liftingRoofPosition": {
+    "name": "liftingRoofPosition",
+    "class": "PropsConst",
+    "iid": "2.10.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "2.10.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6399,
+    "address": "0x546f48"
+  },
+  "device_const.PropsConst.mediaPlayState": {
+    "name": "mediaPlayState",
+    "class": "PropsConst",
+    "iid": "14.1.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "14.1.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6435,
+    "address": "0x563ec0"
+  },
+  "device_const.PropsConst.mediaVolume": {
+    "name": "mediaVolume",
+    "class": "PropsConst",
+    "iid": "14.1.15",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "14.1.15",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6471,
+    "address": "0x575e34"
+  },
+  "device_const.PropsConst.steeringWheelType": {
+    "name": "steeringWheelType",
+    "class": "PropsConst",
+    "iid": "1.3.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "1.3.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6506,
+    "address": "0x58f3f8"
+  },
+  "device_const.PropsConst.passengerSeatZeroGravity": {
+    "name": "passengerSeatZeroGravity",
+    "class": "PropsConst",
+    "iid": "6.12.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.12.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6542,
+    "address": "0x591514"
+  },
+  "device_const.PropsConst.rearScreenPopupState": {
+    "name": "rearScreenPopupState",
+    "class": "PropsConst",
+    "iid": "50.1.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "50.1.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6578,
+    "address": "0x591dcc"
+  },
+  "device_const.PropsConst.weatherInfo": {
+    "name": "weatherInfo",
+    "class": "PropsConst",
+    "iid": "14.5.10",
+    "kind": "property",
+    "dartType": "PropStateModel<Map<String, dynamic>>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "14.5.10",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6619,
+    "address": "0x5a32d0"
+  },
+  "device_const.PropsConst.interiorColor": {
+    "name": "interiorColor",
+    "class": "PropsConst",
+    "iid": "1.3.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "1.3.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6655,
+    "address": "0x5a48ac"
+  },
+  "device_const.PropsConst.seatRow2RightSeatOccupyState": {
+    "name": "seatRow2RightSeatOccupyState",
+    "class": "PropsConst",
+    "iid": "6.6.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.6.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6691,
+    "address": "0x5a48f4"
+  },
+  "device_const.PropsConst.seatRow2MiddleSeatOccupyState": {
+    "name": "seatRow2MiddleSeatOccupyState",
+    "class": "PropsConst",
+    "iid": "6.5.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.5.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6726,
+    "address": "0x5a4938"
+  },
+  "device_const.PropsConst.seatRow2LeftSeatOccupyState": {
+    "name": "seatRow2LeftSeatOccupyState",
+    "class": "PropsConst",
+    "iid": "6.4.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.4.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6761,
+    "address": "0x5a497c"
+  },
+  "device_const.PropsConst.chillStatus": {
+    "name": "chillStatus",
+    "class": "PropsConst",
+    "iid": "21.5.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "21.5.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6796,
+    "address": "0x5a7ee8"
+  },
+  "device_const.PropsConst.karaokeImmersiveSwitch": {
+    "name": "karaokeImmersiveSwitch",
+    "class": "PropsConst",
+    "iid": "43.1.7",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "43.1.7",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6831,
+    "address": "0x5a7f2c"
+  },
+  "device_const.PropsConst.musicCoverBgColor": {
+    "name": "musicCoverBgColor",
+    "class": "PropsConst",
+    "iid": "3.19.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "3.19.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6866,
+    "address": "0x5a81b8"
+  },
+  "device_const.PropsConst.mediaPlayMode": {
+    "name": "mediaPlayMode",
+    "class": "PropsConst",
+    "iid": "14.1.12",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "14.1.12",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6902,
+    "address": "0x5a8200"
+  },
+  "device_const.PropsConst.rearSunroofGrade": {
+    "name": "rearSunroofGrade",
+    "class": "PropsConst",
+    "iid": "5.6.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "5.6.5",
+      "2b": 2,
+      "2f": 4,
+      "3b": true
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6938,
+    "address": "0x5a8664"
+  },
+  "device_const.PropsConst.frontOrWholeSunroofGrade": {
+    "name": "frontOrWholeSunroofGrade",
+    "class": "PropsConst",
+    "iid": "5.6.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "5.6.3",
+      "2b": 2,
+      "2f": 4,
+      "3b": true
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 6989,
+    "address": "0x5a8910"
+  },
+  "device_const.PropsConst.dividedSunroofSyncState": {
+    "name": "dividedSunroofSyncState",
+    "class": "PropsConst",
+    "iid": "5.6.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "5.6.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7040,
+    "address": "0x5a8e70"
+  },
+  "device_const.PropsConst.rearRightWindDirectionCoordinate": {
+    "name": "rearRightWindDirectionCoordinate",
+    "class": "PropsConst",
+    "iid": "7.8.4",
+    "kind": "property",
+    "dartType": "PropStateModel<String>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7076,
+    "address": "0x5a9394"
+  },
+  "device_const.PropsConst.rearLeftWindDirectionCoordinate": {
+    "name": "rearLeftWindDirectionCoordinate",
+    "class": "PropsConst",
+    "iid": "7.8.7",
+    "kind": "property",
+    "dartType": "PropStateModel<String>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.7",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7112,
+    "address": "0x5a93dc"
+  },
+  "device_const.PropsConst.driverSeatZeroGravity": {
+    "name": "driverSeatZeroGravity",
+    "class": "PropsConst",
+    "iid": "6.11.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.11.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7148,
+    "address": "0x5acac8"
+  },
+  "device_const.PropsConst.seatLayoutControlButtonStatus": {
+    "name": "seatLayoutControlButtonStatus",
+    "class": "PropsConst",
+    "iid": "6.7.31",
+    "kind": "property",
+    "dartType": "PropStateModel<dynamic>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.31",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7184,
+    "address": "0x5af0c8"
+  },
+  "device_const.PropsConst.seatLayoutModeAvailableStatus": {
+    "name": "seatLayoutModeAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.7.13",
+    "kind": "property",
+    "dartType": "PropStateModel<dynamic>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.13",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7219,
+    "address": "0x5af10c"
+  },
+  "device_const.PropsConst.seatLayoutAdjustStatus": {
+    "name": "seatLayoutAdjustStatus",
+    "class": "PropsConst",
+    "iid": "6.7.12",
+    "kind": "property",
+    "dartType": "PropStateModel<dynamic>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.12",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7255,
+    "address": "0x5af154"
+  },
+  "device_const.PropsConst.xiaoAiSessionStatus": {
+    "name": "xiaoAiSessionStatus",
+    "class": "PropsConst",
+    "iid": "33.1.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "33.1.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7291,
+    "address": "0x5e10bc"
+  },
+  "device_const.PropsConst.petList": {
+    "name": "petList",
+    "class": "PropsConst",
+    "iid": "48.1.7",
+    "kind": "property",
+    "dartType": "PropStateModel<List<dynamic>>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "48.1.7",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 7327,
+    "address": "0x5e1104"
+  },
+  "device_const.PropsConst.row3SeatResetAvailableStatus": {
+    "name": "row3SeatResetAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.7.38",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.38",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8070,
+    "address": "0x5e6d44"
+  },
+  "device_const.PropsConst.row3SeatResetState": {
+    "name": "row3SeatResetState",
+    "class": "PropsConst",
+    "iid": "6.7.19",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.19",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8111,
+    "address": "0x5e73fc"
+  },
+  "device_const.PropsConst.row2RightSeatResetAvailableStatus": {
+    "name": "row2RightSeatResetAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.15.69",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "13": "6.15.69",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8147,
+    "address": "0x5e7444"
+  },
+  "device_const.PropsConst.row2RightSeatResetState": {
+    "name": "row2RightSeatResetState",
+    "class": "PropsConst",
+    "iid": "6.15.39",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.39",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8227,
+    "address": "0x5e7f58"
+  },
+  "device_const.PropsConst.row2LeftSeatResetAvailableStatus": {
+    "name": "row2LeftSeatResetAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.13.69",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "13": "6.13.69",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8263,
+    "address": "0x5e7fa0"
+  },
+  "device_const.PropsConst.row2LeftSeatResetState": {
+    "name": "row2LeftSeatResetState",
+    "class": "PropsConst",
+    "iid": "6.13.39",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.39",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8314,
+    "address": "0x5e8010"
+  },
+  "device_const.PropsConst.passengerSeatResetAvailableStatus": {
+    "name": "passengerSeatResetAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.12.56",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.12.56",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8350,
+    "address": "0x5e8058"
+  },
+  "device_const.PropsConst.passengerSeatResetState": {
+    "name": "passengerSeatResetState",
+    "class": "PropsConst",
+    "iid": "6.12.33",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.12.33",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8391,
+    "address": "0x5e884c"
+  },
+  "device_const.PropsConst.allRearSeatsResetAvailableStatus": {
+    "name": "allRearSeatsResetAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.7.46",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.46",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8427,
+    "address": "0x5e8894"
+  },
+  "device_const.PropsConst.allRearSeatsResetState": {
+    "name": "allRearSeatsResetState",
+    "class": "PropsConst",
+    "iid": "6.7.47",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.47",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8468,
+    "address": "0x5e88e8"
+  },
+  "device_const.PropsConst.row2SeatNearModeAvailableStatus": {
+    "name": "row2SeatNearModeAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.7.26",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.26",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8569,
+    "address": "0x5e89e0"
+  },
+  "device_const.PropsConst.row2SeatNearModeStatus": {
+    "name": "row2SeatNearModeStatus",
+    "class": "PropsConst",
+    "iid": "6.7.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8605,
+    "address": "0x5e8a28"
+  },
+  "device_const.PropsConst.row2SeatMemoryPositionName": {
+    "name": "row2SeatMemoryPositionName",
+    "class": "PropsConst",
+    "iid": "6.7.25",
+    "kind": "property",
+    "dartType": "PropStateModel<List<dynamic>>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.25",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8732,
+    "address": "0x5e8b78"
+  },
+  "device_const.PropsConst.row3SeatCushionsFoldAvailableStatus": {
+    "name": "row3SeatCushionsFoldAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.7.27",
+    "kind": "property",
+    "dartType": "PropStateModel<dynamic>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.27",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8769,
+    "address": "0x5e8bc4"
+  },
+  "device_const.PropsConst.row3SeatCushionsFoldExpand": {
+    "name": "row3SeatCushionsFoldExpand",
+    "class": "PropsConst",
+    "iid": "6.7.4",
+    "kind": "property",
+    "dartType": "PropStateModel<dynamic>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.7.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8805,
+    "address": "0x5e8c0c"
+  },
+  "device_const.PropsConst.row3RightSeatRecline": {
+    "name": "row3RightSeatRecline",
+    "class": "PropsConst",
+    "iid": "6.10.13",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.10.13",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8932,
+    "address": "0x5e8d5c"
+  },
+  "device_const.PropsConst.row3RightSeatUnfold": {
+    "name": "row3RightSeatUnfold",
+    "class": "PropsConst",
+    "iid": "6.10.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.10.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 8968,
+    "address": "0x5e8da4"
+  },
+  "device_const.PropsConst.row3RightSeatFold": {
+    "name": "row3RightSeatFold",
+    "class": "PropsConst",
+    "iid": "6.10.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.10.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9004,
+    "address": "0x5e8dec"
+  },
+  "device_const.PropsConst.row3LeftSeatRecline": {
+    "name": "row3LeftSeatRecline",
+    "class": "PropsConst",
+    "iid": "6.8.13",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.8.13",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9131,
+    "address": "0x5e8f3c"
+  },
+  "device_const.PropsConst.row3LeftSeatUnfold": {
+    "name": "row3LeftSeatUnfold",
+    "class": "PropsConst",
+    "iid": "6.8.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.8.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9167,
+    "address": "0x5e8f84"
+  },
+  "device_const.PropsConst.row3LeftSeatFold": {
+    "name": "row3LeftSeatFold",
+    "class": "PropsConst",
+    "iid": "6.8.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.8.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9203,
+    "address": "0x5e8fcc"
+  },
+  "device_const.PropsConst.armrestReachedLimit": {
+    "name": "armrestReachedLimit",
+    "class": "PropsConst",
+    "iid": "50.1.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "50.1.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9491,
+    "address": "0x5e9368"
+  },
+  "device_const.PropsConst.armrestStatus": {
+    "name": "armrestStatus",
+    "class": "PropsConst",
+    "iid": "50.1.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "50.1.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9527,
+    "address": "0x5e93b0"
+  },
+  "device_const.PropsConst.floorHeatingLevel": {
+    "name": "floorHeatingLevel",
+    "class": "PropsConst",
+    "iid": "7.12.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.12.2",
+      "2f": 6,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 9563,
+    "address": "0x5e93f8"
+  },
+  "device_const.PropsConst.row2RightSeatVentilationLevel": {
+    "name": "row2RightSeatVentilationLevel",
+    "class": "PropsConst",
+    "iid": "6.15.31",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.31",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10147,
+    "address": "0x5e9f64"
+  },
+  "device_const.PropsConst.row2LeftSeatVentilationLevel": {
+    "name": "row2LeftSeatVentilationLevel",
+    "class": "PropsConst",
+    "iid": "6.13.32",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.32",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10188,
+    "address": "0x5ea428"
+  },
+  "device_const.PropsConst.row2RightSeatLegrestHeatingLinkage": {
+    "name": "row2RightSeatLegrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.15.58",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.58",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10346,
+    "address": "0x5ea5dc"
+  },
+  "device_const.PropsConst.row2RightSeatArmrestHeatingLinkage": {
+    "name": "row2RightSeatArmrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.15.57",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.57",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10387,
+    "address": "0x5ead40"
+  },
+  "device_const.PropsConst.row2RightSeatHeadrestHeatingLinkage": {
+    "name": "row2RightSeatHeadrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.15.56",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.56",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10428,
+    "address": "0x5ead94"
+  },
+  "device_const.PropsConst.row2LeftSeatLegrestHeatingLinkage": {
+    "name": "row2LeftSeatLegrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.13.58",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.58",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10469,
+    "address": "0x5eade8"
+  },
+  "device_const.PropsConst.row2LeftSeatArmrestHeatingLinkage": {
+    "name": "row2LeftSeatArmrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.13.57",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.57",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10510,
+    "address": "0x5eae3c"
+  },
+  "device_const.PropsConst.row2LeftSeatHeadrestHeatingLinkage": {
+    "name": "row2LeftSeatHeadrestHeatingLinkage",
+    "class": "PropsConst",
+    "iid": "6.13.56",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.56",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10551,
+    "address": "0x5eae90"
+  },
+  "device_const.PropsConst.row3RightSeatHeatingLevel": {
+    "name": "row3RightSeatHeatingLevel",
+    "class": "PropsConst",
+    "iid": "6.10.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.10.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10696,
+    "address": "0x5eb018"
+  },
+  "device_const.PropsConst.row3LeftSeatHeatingLevel": {
+    "name": "row3LeftSeatHeatingLevel",
+    "class": "PropsConst",
+    "iid": "6.8.9",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.8.9",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10737,
+    "address": "0x5eb06c"
+  },
+  "device_const.PropsConst.row2MiddleSeatHeatingLevel": {
+    "name": "row2MiddleSeatHeatingLevel",
+    "class": "PropsConst",
+    "iid": "6.5.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.5.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10778,
+    "address": "0x5eb0c0"
+  },
+  "device_const.PropsConst.row2RightSeatHeatingLevel": {
+    "name": "row2RightSeatHeatingLevel",
+    "class": "PropsConst",
+    "iid": "6.6.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.6.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10819,
+    "address": "0x5eb114"
+  },
+  "device_const.PropsConst.row2LeftSeatHeatingLevel": {
+    "name": "row2LeftSeatHeatingLevel",
+    "class": "PropsConst",
+    "iid": "6.4.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.4.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 10860,
+    "address": "0x5eb168"
+  },
+  "device_const.PropsConst.row2RightSeatZeroGravityAvailableStatus": {
+    "name": "row2RightSeatZeroGravityAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.15.48",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.48",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11185,
+    "address": "0x5eb54c"
+  },
+  "device_const.PropsConst.row2RightSeatMemoryPositionAvailableStatus": {
+    "name": "row2RightSeatMemoryPositionAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.15.49",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.49",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11221,
+    "address": "0x5eb594"
+  },
+  "device_const.PropsConst.row2RightSeatMemoryPositionPopup": {
+    "name": "row2RightSeatMemoryPositionPopup",
+    "class": "PropsConst",
+    "iid": "6.15.46",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.46",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11257,
+    "address": "0x5eb5dc"
+  },
+  "device_const.PropsConst.row2RightSeatZeroGravity": {
+    "name": "row2RightSeatZeroGravity",
+    "class": "PropsConst",
+    "iid": "6.15.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11293,
+    "address": "0x5eb624"
+  },
+  "device_const.PropsConst.row2RightSeatMemoryPosition": {
+    "name": "row2RightSeatMemoryPosition",
+    "class": "PropsConst",
+    "iid": "6.15.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.15.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11329,
+    "address": "0x5eb66c"
+  },
+  "device_const.PropsConst.row2LeftSeatZeroGravityAvailableStatus": {
+    "name": "row2LeftSeatZeroGravityAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.13.48",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.48",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11597,
+    "address": "0x5eb9c0"
+  },
+  "device_const.PropsConst.row2LeftSeatMemoryPositionAvailableStatus": {
+    "name": "row2LeftSeatMemoryPositionAvailableStatus",
+    "class": "PropsConst",
+    "iid": "6.13.49",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.49",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11633,
+    "address": "0x5eba08"
+  },
+  "device_const.PropsConst.row2LeftSeatMemoryPositionPopup": {
+    "name": "row2LeftSeatMemoryPositionPopup",
+    "class": "PropsConst",
+    "iid": "6.13.46",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.46",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11669,
+    "address": "0x5eba50"
+  },
+  "device_const.PropsConst.row2LeftSeatZeroGravity": {
+    "name": "row2LeftSeatZeroGravity",
+    "class": "PropsConst",
+    "iid": "6.13.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11705,
+    "address": "0x5eba98"
+  },
+  "device_const.PropsConst.row2LeftSeatMemoryPosition": {
+    "name": "row2LeftSeatMemoryPosition",
+    "class": "PropsConst",
+    "iid": "6.13.3",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "6.13.3",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 11741,
+    "address": "0x5ebae0"
+  },
+  "device_const.PropsConst.rearAcFunctionAvailableStatus": {
+    "name": "rearAcFunctionAvailableStatus",
+    "class": "PropsConst",
+    "iid": "7.8.13",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.13",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12654,
+    "address": "0x5ec680"
+  },
+  "device_const.PropsConst.rearAutoWindSpeed": {
+    "name": "rearAutoWindSpeed",
+    "class": "PropsConst",
+    "iid": "7.8.12",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.12",
+      "2b": 2,
+      "2f": 6,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12690,
+    "address": "0x5ec6c8"
+  },
+  "device_const.PropsConst.rearAutoMode": {
+    "name": "rearAutoMode",
+    "class": "PropsConst",
+    "iid": "7.8.11",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.11",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12736,
+    "address": "0x5ec724"
+  },
+  "device_const.PropsConst.rearManualWindSpeed": {
+    "name": "rearManualWindSpeed",
+    "class": "PropsConst",
+    "iid": "7.8.10",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.10",
+      "2f": 16,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12772,
+    "address": "0x5ec76c"
+  },
+  "device_const.PropsConst.rearRightWindSwitch": {
+    "name": "rearRightWindSwitch",
+    "class": "PropsConst",
+    "iid": "7.8.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12818,
+    "address": "0x5ec7c8"
+  },
+  "device_const.PropsConst.rearLeftWindSwitch": {
+    "name": "rearLeftWindSwitch",
+    "class": "PropsConst",
+    "iid": "7.8.8",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.8",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12854,
+    "address": "0x5ec810"
+  },
+  "device_const.PropsConst.rearWindAnimationDirection": {
+    "name": "rearWindAnimationDirection",
+    "class": "PropsConst",
+    "iid": "7.8.16",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.16",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12890,
+    "address": "0x5ec858"
+  },
+  "device_const.PropsConst.rearWindDirection": {
+    "name": "rearWindDirection",
+    "class": "PropsConst",
+    "iid": "7.8.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12926,
+    "address": "0x5ec8a0"
+  },
+  "device_const.PropsConst.rearWindSpeed": {
+    "name": "rearWindSpeed",
+    "class": "PropsConst",
+    "iid": "7.8.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.8.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 12962,
+    "address": "0x5ec8e8"
+  },
+  "device_const.PropsConst.frontWindowDefogDefrost": {
+    "name": "frontWindowDefogDefrost",
+    "class": "PropsConst",
+    "iid": "7.7.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.7.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13050,
+    "address": "0x5ec9b4"
+  },
+  "device_const.PropsConst.acMode": {
+    "name": "acMode",
+    "class": "PropsConst",
+    "iid": "7.1.5",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.1.5",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13338,
+    "address": "0x5ecd50"
+  },
+  "device_const.PropsConst.autoMode": {
+    "name": "autoMode",
+    "class": "PropsConst",
+    "iid": "7.1.6",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.1.6",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13374,
+    "address": "0x5ecd98"
+  },
+  "device_const.PropsConst.windDirection": {
+    "name": "windDirection",
+    "class": "PropsConst",
+    "iid": "7.4.2",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.4.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13410,
+    "address": "0x5ecde0"
+  },
+  "device_const.PropsConst.frontAutoWindSpeed": {
+    "name": "frontAutoWindSpeed",
+    "class": "PropsConst",
+    "iid": "7.7.4",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.7.4",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13446,
+    "address": "0x5ece28"
+  },
+  "device_const.PropsConst.windSpeed": {
+    "name": "windSpeed",
+    "class": "PropsConst",
+    "iid": "7.4.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.4.1",
+      "2f": 16,
+      "33": 2,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13482,
+    "address": "0x5ece70"
+  },
+  "device_const.PropsConst.frontSwitchState": {
+    "name": "frontSwitchState",
+    "class": "PropsConst",
+    "iid": "7.1.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.1.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13528,
+    "address": "0x5ececc"
+  },
+  "device_const.PropsConst.rearSwitchState": {
+    "name": "rearSwitchState",
+    "class": "PropsConst",
+    "iid": "7.1.10",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.1.10",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13564,
+    "address": "0x5ecf14"
+  },
+  "device_const.PropsConst.rearACTemperature": {
+    "name": "rearACTemperature",
+    "class": "PropsConst",
+    "iid": "7.2.4",
+    "kind": "property",
+    "dartType": "PropStateModel<double>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.2.4",
+      "2b": 18.0,
+      "2f": 32.0,
+      "33": 0.5,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13600,
+    "address": "0x5ecf5c"
+  },
+  "device_const.PropsConst.passengerTemperature": {
+    "name": "passengerTemperature",
+    "class": "PropsConst",
+    "iid": "7.2.5",
+    "kind": "property",
+    "dartType": "PropStateModel<double>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.2.5",
+      "2b": 18.0,
+      "2f": 32.0,
+      "33": 0.5,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13648,
+    "address": "0x5ecfbc"
+  },
+  "device_const.PropsConst.temperature": {
+    "name": "temperature",
+    "class": "PropsConst",
+    "iid": "7.2.3",
+    "kind": "property",
+    "dartType": "PropStateModel<double>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.2.3",
+      "2b": 18.0,
+      "2f": 32.0,
+      "33": 0.5,
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13696,
+    "address": "0x5ed01c"
+  },
+  "device_const.PropsConst.insideTemperature": {
+    "name": "insideTemperature",
+    "class": "PropsConst",
+    "iid": "7.2.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v1_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "7.2.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13744,
+    "address": "0x5ed07c"
+  },
+  "device_const.PropsConst.loginAccountId": {
+    "name": "loginAccountId",
+    "class": "PropsConst",
+    "iid": "29.2.2",
+    "kind": "property",
+    "dartType": "PropStateModel<String>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "29.2.2",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13832,
+    "address": "0x5f1070"
+  },
+  "device_const.PropsConst.rearScreenPopupForbidSwitch": {
+    "name": "rearScreenPopupForbidSwitch",
+    "class": "PropsConst",
+    "iid": "50.2.1",
+    "kind": "property",
+    "dartType": "PropStateModel<int>",
+    "deviceType": "carDevice",
+    "specVersion": "v2_0",
+    "initializerLiteralsByFieldOffset": {
+      "b": 0,
+      "13": "50.2.1",
+      "3b": false
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/device_const.dart",
+    "line": 13868,
+    "address": "0x9cd3f4"
+  },
+  "iot_device_const.TVSettingEventConst.tvBrightnessUpdate": {
+    "name": "tvBrightnessUpdate",
+    "class": "TVSettingEventConst",
+    "iid": "1.6.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "1.6.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 435,
+    "address": "0x56d0fc"
+  },
+  "iot_device_const.TVSettingAction.setTvBrightness": {
+    "name": "setTvBrightness",
+    "class": "TVSettingAction",
+    "iid": "1.2.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "brightness_value",
+      "b": 2,
+      "13": "8978435",
+      "7": "1.2.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 518,
+    "address": "0x8455b4",
+    "ddfId": "8978435",
+    "parameterNames": [
+      "brightness_value"
+    ]
+  },
+  "iot_device_const.TVSettingAction.getTvBrightness": {
+    "name": "getTvBrightness",
+    "class": "TVSettingAction",
+    "iid": "1.5.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "8978435",
+      "7": "1.5.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 576,
+    "address": "0x845638",
+    "ddfId": "8978435",
+    "parameterNames": []
+  },
+  "iot_device_const.TvCarEventConst.tvCarMediaStatusChange": {
+    "name": "tvCarMediaStatusChange",
+    "class": "TvCarEventConst",
+    "iid": "4.1.2",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "4.1.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 617,
+    "address": "0x56d0a4"
+  },
+  "iot_device_const.TvCarEventConst.tvCarPositionChange": {
+    "name": "tvCarPositionChange",
+    "class": "TvCarEventConst",
+    "iid": "4.1.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "4.1.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 639,
+    "address": "0x56d0d0"
+  },
+  "iot_device_const.TvCarActionConst.tvCarFastForwardRewind": {
+    "name": "tvCarFastForwardRewind",
+    "class": "TvCarActionConst",
+    "iid": "1.2.6",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "controller_token",
+      "13": "9388632",
+      "b": 4,
+      "7": "1.2.6"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 739,
+    "address": "0x73816c",
+    "ddfId": "9388632",
+    "parameterNames": [
+      "controller_token",
+      "direction"
+    ]
+  },
+  "iot_device_const.TvCarActionConst.tvCarSetPlayStat": {
+    "name": "tvCarSetPlayStat",
+    "class": "TvCarActionConst",
+    "iid": "1.2.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "controller_token",
+      "13": "9388632",
+      "b": 4,
+      "7": "1.2.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 802,
+    "address": "0x7384d4",
+    "ddfId": "9388632",
+    "parameterNames": [
+      "controller_token",
+      "play_stat"
+    ]
+  },
+  "iot_device_const.TvCarActionConst.tvCarGetPosition": {
+    "name": "tvCarGetPosition",
+    "class": "TvCarActionConst",
+    "iid": "1.2.5",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "controller_token",
+      "b": 2,
+      "13": "9388632",
+      "7": "1.2.5"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 865,
+    "address": "0x739840",
+    "ddfId": "9388632",
+    "parameterNames": [
+      "controller_token"
+    ]
+  },
+  "iot_device_const.TvCarActionConst.tvCarSetPosition": {
+    "name": "tvCarSetPosition",
+    "class": "TvCarActionConst",
+    "iid": "1.2.4",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "controller_token",
+      "13": "9388632",
+      "b": 4,
+      "7": "1.2.4"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 923,
+    "address": "0x739a08",
+    "ddfId": "9388632",
+    "parameterNames": [
+      "controller_token",
+      "position"
+    ]
+  },
+  "iot_device_const.TvCarActionConst.tvCarInputKeyEvent": {
+    "name": "tvCarInputKeyEvent",
+    "class": "TvCarActionConst",
+    "iid": "1.1.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "keycode",
+      "b": 2,
+      "13": "9388632",
+      "7": "1.1.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 986,
+    "address": "0x73cc4c",
+    "ddfId": "9388632",
+    "parameterNames": [
+      "keycode"
+    ]
+  },
+  "iot_device_const.TvCarActionConst.tvCarGetMediaStatus": {
+    "name": "tvCarGetMediaStatus",
+    "class": "TvCarActionConst",
+    "iid": "1.2.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "9388632",
+      "7": "1.2.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1044,
+    "address": "0x883a68",
+    "ddfId": "9388632",
+    "parameterNames": []
+  },
+  "iot_device_const.TvHomeEventConst.tvHomeKidsStatusUpdate": {
+    "name": "tvHomeKidsStatusUpdate",
+    "class": "TvHomeEventConst",
+    "iid": "5.7.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.7.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1089,
+    "address": "0x56d128"
+  },
+  "iot_device_const.TvHomeEventConst.tvHomeKeyboardFocusStatus": {
+    "name": "tvHomeKeyboardFocusStatus",
+    "class": "TvHomeEventConst",
+    "iid": "5.6.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.6.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1111,
+    "address": "0x56d154"
+  },
+  "iot_device_const.TvHomeEventConst.tvHomeAppListChange": {
+    "name": "tvHomeAppListChange",
+    "class": "TvHomeEventConst",
+    "iid": "5.5.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.5.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1133,
+    "address": "0x56d180"
+  },
+  "iot_device_const.TvHomeEventConst.tvHomeBookmarkListReport": {
+    "name": "tvHomeBookmarkListReport",
+    "class": "TvHomeEventConst",
+    "iid": "5.4.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.4.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1155,
+    "address": "0x56d1ac"
+  },
+  "iot_device_const.TvHomeEventConst.tvHomeHistoryListReport": {
+    "name": "tvHomeHistoryListReport",
+    "class": "TvHomeEventConst",
+    "iid": "5.3.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.3.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1177,
+    "address": "0x56d1d8"
+  },
+  "iot_device_const.TvHomeEventConst.tvHomePlayStatusChange": {
+    "name": "tvHomePlayStatusChange",
+    "class": "TvHomeEventConst",
+    "iid": "5.1.1",
+    "kind": "event",
+    "dartType": "EventSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "7": "5.1.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1199,
+    "address": "0x56d204"
+  },
+  "iot_device_const.TvActionConst.tvHomeQueryHistory": {
+    "name": "tvHomeQueryHistory",
+    "class": "TvActionConst",
+    "iid": "1.3.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "9306113",
+      "7": "1.3.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1354,
+    "address": "0x736520",
+    "ddfId": "9306113",
+    "parameterNames": []
+  },
+  "iot_device_const.TvActionConst.tvHomeQueryAppList": {
+    "name": "tvHomeQueryAppList",
+    "class": "TvActionConst",
+    "iid": "1.5.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "9306113",
+      "7": "1.5.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1386,
+    "address": "0x736ea8",
+    "ddfId": "9306113",
+    "parameterNames": []
+  },
+  "iot_device_const.TvActionConst.tvHomePlayHistory": {
+    "name": "tvHomePlayHistory",
+    "class": "TvActionConst",
+    "iid": "1.3.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "media_id",
+      "b": 2,
+      "13": "9306113",
+      "7": "1.3.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1418,
+    "address": "0x73704c",
+    "ddfId": "9306113",
+    "parameterNames": [
+      "media_id"
+    ]
+  },
+  "iot_device_const.TvActionConst.tvHomeSwitchKidsMode": {
+    "name": "tvHomeSwitchKidsMode",
+    "class": "TvActionConst",
+    "iid": "1.7.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "switch",
+      "13": "9306113",
+      "b": 4,
+      "7": "1.7.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1476,
+    "address": "0x883e3c",
+    "ddfId": "9306113",
+    "parameterNames": [
+      "switch",
+      "source"
+    ]
+  },
+  "iot_device_const.TvActionConst.tvHomeQueryKidsStatus": {
+    "name": "tvHomeQueryKidsStatus",
+    "class": "TvActionConst",
+    "iid": "1.7.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "9306113",
+      "7": "1.7.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1538,
+    "address": "0x883ec8",
+    "ddfId": "9306113",
+    "parameterNames": []
+  },
+  "iot_device_const.TvActionConst.tvHomeQueryBookmark": {
+    "name": "tvHomeQueryBookmark",
+    "class": "TvActionConst",
+    "iid": "1.4.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "13": "9306113",
+      "7": "1.4.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1570,
+    "address": "0x884090",
+    "ddfId": "9306113",
+    "parameterNames": []
+  },
+  "iot_device_const.TvActionConst.tvHomeSearchKeyword": {
+    "name": "tvHomeSearchKeyword",
+    "class": "TvActionConst",
+    "iid": "1.6.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "keyword",
+      "b": 2,
+      "13": "9306113",
+      "7": "1.6.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1602,
+    "address": "0x8843b4",
+    "ddfId": "9306113",
+    "parameterNames": [
+      "keyword"
+    ]
+  },
+  "iot_device_const.TvActionConst.tvHomeOpenApp": {
+    "name": "tvHomeOpenApp",
+    "class": "TvActionConst",
+    "iid": "1.5.1",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "app_info",
+      "b": 2,
+      "13": "9306113",
+      "7": "1.5.1"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1660,
+    "address": "0x97e5c0",
+    "ddfId": "9306113",
+    "parameterNames": [
+      "app_info"
+    ]
+  },
+  "iot_device_const.TvActionConst.tvHomePlayBookmark": {
+    "name": "tvHomePlayBookmark",
+    "class": "TvActionConst",
+    "iid": "1.4.2",
+    "kind": "action",
+    "dartType": "AicrActionSpecModel",
+    "deviceType": "tv",
+    "specVersion": null,
+    "initializerLiteralsByFieldOffset": {
+      "f": "media_id",
+      "b": 2,
+      "13": "9306113",
+      "7": "1.4.2"
+    },
+    "path": "analysis/flutter-aot/asm/padapp/const/iot_device_const.dart",
+    "line": 1718,
+    "address": "0x98097c",
+    "ddfId": "9306113",
+    "parameterNames": [
+      "media_id"
+    ]
+  }
+}

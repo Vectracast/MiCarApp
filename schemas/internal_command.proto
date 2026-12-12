@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package internal;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "InternalCommandProtos";
+option java_multiple_files = false;
+
+// 服务层内部信令子协议
+// 通过 ExtendedCommand (command_type = "_INTERNAL") 承载
+//
+// 设计原则（Option C 组件自治）：
+// - Consumer 负责构建完整的 InternalCommand（序列化）
+// - Client 透明转发，不解析 payload
+// - Server 仅解析 type + target_stream_indices 用于路由
+// - Producer 负责解析 oneof payload 并执行业务逻辑（反序列化）
+message InternalCommand {
+  // 内部命令类型
+  enum Type {
+    UNKNOWN = 0;
+    REQUEST_IDR = 1;           // Consumer→Producer: 请求关键帧
+  }
+
+  Type type = 1;
+
+  // 路由提示：目标 streamIndex 列表
+  // 空列表 = 广播所有 Producer；非空 = 按 streamIndex 路由到对应 Producer
+  // Server 仅读取此字段用于路由分发，不解析 payload
+  repeated int32 target_stream_indices = 2;
+
+  // 载荷：由 Consumer 构建，Producer 解析
+  oneof payload {
+    RequestIdr request_idr = 10;
+  }
+}
+
+// 请求关键帧
+message RequestIdr {
+  repeated int32 stream_indices = 1; // 目标 streamIndex 列表，空则广播所有 Producer
+}

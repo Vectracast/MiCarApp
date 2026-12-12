@@ -1,0 +1,233 @@
+syntax = "proto3";
+
+package audiocodec;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "AudioStreamConfig";
+option java_multiple_files = false;
+
+// 音频编码格式
+enum AudioCodec {
+  AUDIO_CODEC_UNKNOWN = 0;
+  AAC = 1;
+  OPUS = 2;
+  MP3 = 3;
+  VORBIS = 4;
+  FLAC = 5;
+  PCM = 6;
+  AC3 = 7;
+  EAC3 = 8;
+  DTS = 9;
+}
+
+// 音频采样率
+enum SampleRate {
+  SAMPLE_RATE_UNKNOWN = 0;
+  SR_8000 = 8000;
+  SR_11025 = 11025;
+  SR_12000 = 12000;
+  SR_16000 = 16000;
+  SR_22050 = 22050;
+  SR_24000 = 24000;
+  SR_32000 = 32000;
+  SR_44100 = 44100;
+  SR_48000 = 48000;
+  SR_64000 = 64000;
+  SR_88200 = 88200;
+  SR_96000 = 96000;
+  SR_176400 = 176400;
+  SR_192000 = 192000;
+}
+
+// 音频声道配置
+enum ChannelConfig {
+  CHANNEL_UNKNOWN = 0;
+  MONO = 1;           // 单声道
+  STEREO = 2;         // 立体声
+  CH_2_1 = 3;         // 2.1声道
+  SURROUND_3_0 = 4;   // 3.0环绕声
+  SURROUND_3_1 = 5;   // 3.1环绕声
+  SURROUND_4_0 = 6;   // 4.0环绕声
+  SURROUND_4_1 = 7;   // 4.1环绕声
+  SURROUND_5_0 = 8;   // 5.0环绕声
+  SURROUND_5_1 = 9;   // 5.1环绕声
+  SURROUND_6_0 = 10;  // 6.0环绕声
+  SURROUND_6_1 = 11;  // 6.1环绕声
+  SURROUND_7_0 = 12;  // 7.0环绕声
+  SURROUND_7_1 = 13;  // 7.1环绕声
+}
+
+// 音频采样格式
+enum SampleFormat {
+  SAMPLE_FORMAT_UNKNOWN = 0;
+  U8 = 1;         // 无符号8位
+  S16 = 2;        // 有符号16位
+  S24 = 3;        // 有符号24位
+  S32 = 4;        // 有符号32位
+  FLOAT = 5;      // 32位浮点
+  DOUBLE = 6;     // 64位浮点
+  U8P = 7;        // 无符号8位(planar)
+  S16P = 8;       // 有符号16位(planar)
+  S32P = 9;       // 有符号32位(planar)
+  FLOATP = 10;    // 32位浮点(planar)
+}
+
+// AAC Profile
+enum AacProfile {
+  AAC_PROFILE_UNKNOWN = 0;
+  AAC_LC = 1;         // Low Complexity
+  AAC_HE = 2;         // High Efficiency
+  AAC_HE_V2 = 3;      // High Efficiency v2
+  AAC_LD = 4;         // Low Delay
+  AAC_ELD = 5;        // Enhanced Low Delay
+}
+
+// OPUS 配置
+enum OpusApplication {
+  OPUS_APPLICATION_UNKNOWN = 0;
+  OPUS_APPLICATION_VOIP = 1;           // 语音通信
+  OPUS_APPLICATION_AUDIO = 2;          // 音乐音频
+  OPUS_APPLICATION_RESTRICTED_LOWDELAY = 3; // 受限低延迟
+}
+
+// 音频质量预设
+enum AudioQualityPreset {
+  AUDIO_QUALITY_UNKNOWN = 0;
+  AUDIO_VERY_LOW = 1;    // 极低质量
+  AUDIO_LOW = 2;         // 低质量
+  AUDIO_MEDIUM = 3;      // 中等质量
+  AUDIO_HIGH = 4;        // 高质量
+  AUDIO_VERY_HIGH = 5;   // 极高质量
+}
+
+// 音频编码参数
+message AudioEncodeParams {
+  AudioCodec codec = 1;                 // 编码格式
+  SampleRate sample_rate = 2;           // 采样率
+  ChannelConfig channels = 3;           // 声道配置
+  SampleFormat format = 4;              // 采样格式
+  int32 bitrate = 5;                    // 码率 (bps)
+
+  // 编码器特定参数
+  oneof codec_specific {
+    AacParams aac_params = 6;
+    OpusParams opus_params = 7;
+    Mp3Params mp3_params = 8;
+  }
+
+  // 通用参数
+  int32 frame_size = 9;                 // 帧大小
+  bool vbr = 10;                        // 是否可变码率
+  AudioQualityPreset quality = 11;      // 质量预设
+  int32 complexity = 12;                // 编码复杂度
+
+  // CSD (Codec Specific Data)
+  bytes csd_0 = 30;                     // CSD数据（如 AAC AudioSpecificConfig）
+  bytes csd_1 = 31;                     // 预留CSD扩展
+
+  map<string, string> extras = 100;     // 扩展参数
+}
+
+// AAC 编码参数
+message AacParams {
+  AacProfile profile = 1;               // AAC Profile
+  int32 bitrate_mode = 2;               // 码率模式
+  bool sbr_enabled = 3;                 // 是否启用SBR
+  bool ps_enabled = 4;                  // 是否启用Parametric Stereo
+  int32 afterburner = 5;                // Afterburner级别
+}
+
+// OPUS 编码参数
+message OpusParams {
+  OpusApplication application = 1;      // 应用类型
+  int32 frame_duration = 2;             // 帧时长(ms)
+  int32 packet_loss_perc = 3;           // 预期丢包率
+  bool fec = 4;                         // 前向纠错
+  bool dtx = 5;                         // 不连续传输
+  int32 complexity = 6;                 // 复杂度 (0-10)
+}
+
+// MP3 编码参数
+message Mp3Params {
+  int32 quality = 1;                    // 质量 (0-9)
+  int32 mode = 2;                       // 声道模式
+  bool copyright = 3;                   // 版权标志
+  bool original = 4;                    // 原始标志
+}
+
+// 音频解码参数
+message AudioDecodeParams {
+  AudioCodec codec = 1;                 // 解码格式
+  SampleRate sample_rate = 2;           // 采样率
+  ChannelConfig channels = 3;           // 声道配置
+  SampleFormat format = 4;              // 采样格式
+  int32 max_bitrate = 5;                // 最大支持码率
+
+  // 解码能力
+  repeated AudioCodec supported_codecs = 6;     // 支持的编码格式
+  repeated SampleRate supported_rates = 7;      // 支持的采样率
+  repeated ChannelConfig supported_channels = 8; // 支持的声道配置
+  repeated SampleFormat supported_formats = 9;  // 支持的采样格式
+
+  // 硬件加速
+  bool hardware_accelerated = 10;       // 是否支持硬件加速
+  repeated string hw_decoders = 11;     // 支持的硬件解码器列表
+
+  // 性能参数
+  int32 max_concurrent_instances = 12;  // 最大并发实例数
+  int32 latency_ms = 13;                // 解码延迟
+
+  map<string, string> extras = 100;     // 扩展参数
+}
+
+// AAC 流信息
+message AacStreamInfo {
+  AacProfile profile = 1;
+  int32 sbr_mode = 2;
+  int32 ps_mode = 3;
+  bytes config_data = 4;  // AudioSpecificConfig
+}
+
+// OPUS 流信息
+message OpusStreamInfo {
+  OpusApplication application = 1;
+  int32 version = 2;
+  int32 pre_skip = 3;
+  int32 output_gain = 4;
+  bytes header_data = 5;  // OpusHead
+}
+
+// MP3 流信息
+message Mp3StreamInfo {
+  int32 layer = 1;
+  int32 version = 2;
+  int32 crc = 3;
+  int32 bitrate_mode = 4;
+}
+
+// 音频配置请求
+message AudioConfigRequest {
+  oneof config_type {
+    AudioEncodeParams encode_params = 1;
+    AudioDecodeParams decode_params = 2;
+  }
+}
+
+// 音频配置响应
+message AudioConfigResponse {
+  int32 error_code = 1;
+  string error_message = 2;
+
+  oneof result {
+    AudioEncodeParams encode_result = 3;
+    AudioDecodeParams decode_result = 4;
+  }
+}
+
+// 统一的音频配置消息
+message AudioConfigMessage {
+  oneof message_type {
+    AudioConfigRequest request = 1;
+    AudioConfigResponse response = 2;
+  }
+}

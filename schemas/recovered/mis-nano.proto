@@ -1,0 +1,1435 @@
+// Reconstructed from embedded map810 generated Java; not an original APK .proto.
+// int enum fields retain writer scalar types. Constants: analysis/recovered-nano-audit.json.
+syntax = "proto3";
+package recovered.mis;
+
+message MiCipherProto {
+  message GenericPublicKey {
+    int32 type = 1;
+    bytes publicKey = 2;
+  }
+  message SupportedCipherSuites {
+    uint32 version = 1;
+    bytes random = 2;
+    uint32 supportedProtocol = 3;
+    uint32 supportedCipherSuite = 4;
+    repeated .recovered.mis.MiCipherProto.GenericPublicKey supportedPublicKey = 5;
+  }
+  message SelectedCipherSuite {
+    uint32 version = 1;
+    bytes random = 2;
+    uint32 selectedProtocol = 3;
+    uint32 selectedCipherSuite = 4;
+    .recovered.mis.MiCipherProto.GenericPublicKey selectedPublicKey = 5;
+  }
+}
+
+message MiCloudProto {
+  message MiCloud {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MiCloudProto.MiCloud.BondPair bondPair = 2;
+      .recovered.mis.MiCloudProto.MiCloud.DigitalKey digitalKey = 3;
+    }
+    message BondPair {
+      int32 type = 1;
+      oneof payload {
+        .recovered.mis.MiCloudProto.MiCloud.BondPair.SyncPubKeyToCloud syncPubkeyToCloud = 2;
+        .recovered.mis.MiCloudProto.MiCloud.BondPair.SyncPubKeyFromCloud syncPubkeyFromCloud = 3;
+        .recovered.mis.MiCloudProto.MiCloud.BondPair.SyncPubKeyFromCloudAck syncPubkeyFromCloudAck = 4;
+      }
+      message DevicePubKeyInfo {
+        string uid = 1;
+        bytes did = 2;
+        bytes pubkey = 3;
+        int64 createTs = 4;
+        int64 expireTs = 5;
+      }
+      message SyncPubKeyToCloud {
+        .recovered.mis.MiCloudProto.MiCloud.BondPair.DevicePubKeyInfo devicePubkey = 1;
+      }
+      message SyncPubKeyFromCloud {
+        int32 code = 1;
+        repeated .recovered.mis.MiCloudProto.MiCloud.BondPair.DevicePubKeyInfo devicePubkeys = 2;
+      }
+      message SyncPubKeyFromCloudAck {
+      }
+    }
+    message DigitalKey {
+      int32 type = 1;
+      oneof payload {
+        .recovered.mis.MiCloudProto.MiCloud.DigitalKey.SyncDkInfoInd syncDkInfoInd = 2;
+        .recovered.mis.MiCloudProto.MiCloud.DigitalKey.SyncDkInfoCnf syncDkInfoCnf = 3;
+        .recovered.mis.MiCloudProto.MiCloud.DigitalKey.DkInfoChangeInd dkInfoChangeInd = 4;
+        .recovered.mis.MiCloudProto.MiCloud.DigitalKey.DkInfoChangeCnf dkInfoChangeCnf = 5;
+      }
+      message DkInfo {
+        string keyId = 1;
+        bytes misKeyValue = 2;
+        int32 protocol = 3;
+      }
+      message SyncDkInfoInd {
+      }
+      message SyncDkInfoCnf {
+        repeated .recovered.mis.MiCloudProto.MiCloud.DigitalKey.DkInfo keyInfos = 1;
+      }
+      message DkInfoChangeInd {
+        repeated .recovered.mis.MiCloudProto.MiCloud.DigitalKey.DkInfo keyInfos = 1;
+      }
+      message DkInfoChangeCnf {
+      }
+    }
+  }
+}
+
+message MiHandShakeProto {
+  message MiHandShake {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MiKeyAgreeProto.MiKeyAgree keyAgree = 2;
+    }
+  }
+}
+
+message MiKeyAgreeProto {
+  message MiKeyAgree {
+    int32 messageType = 1;
+    oneof keyAgree {
+      .recovered.mis.MiKeyAgreeProto.MiKeyAgreeClientNotifyFrame clientNotify = 2;
+      .recovered.mis.MiKeyAgreeProto.MiKeyAgreeServerNotifyFrame serverNotify = 3;
+      .recovered.mis.MiKeyAgreeProto.MiKeyAgreeClientFinishedFrame clientFinished = 4;
+      .recovered.mis.MiKeyAgreeProto.MiKeyAgreeServerFinishedFrame serverFinished = 5;
+    }
+  }
+  message MiKeyAgreeClientNotifyFrame {
+    .recovered.mis.MiCipherProto.SupportedCipherSuites supportedCipherSuites = 1;
+  }
+  message MiKeyAgreeServerNotifyFrame {
+    .recovered.mis.MiCipherProto.SelectedCipherSuite selectedCipherSuite = 1;
+  }
+  message MiKeyAgreeClientFinishedFrame {
+    .recovered.mis.MiCipherProto.GenericPublicKey publicKey = 1;
+    bytes random = 2;
+    bytes privateData = 3;
+  }
+  message MiKeyAgreeServerFinishedFrame {
+    bytes response = 1;
+    bytes privateData = 2;
+  }
+}
+
+message MiShareProto {
+  message MiShare {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MiShareProto.MiShare.PublishServiceList publishServiceList = 2;
+      .recovered.mis.MiShareProto.MiShare.SubscribeServiceList subscribeServiceList = 3;
+      .recovered.mis.MiShareProto.MiShare.MisPacketBytesData misPacketBytesData = 4;
+    }
+    message WifiInfo {
+      bytes ipByteArray = 1;
+    }
+    message HotspotInfo {
+      string ip = 1;
+      int32 port = 2;
+      string ssid = 3;
+      string pwd = 4;
+      bytes ipByteArray = 5;
+      bytes bestBssid = 6;
+    }
+    message LinkInfo {
+      int32 type = 1;
+      oneof info {
+        .recovered.mis.MiShareProto.MiShare.WifiInfo wifiInfo = 2;
+        .recovered.mis.MiShareProto.MiShare.HotspotInfo hotspotInfo = 3;
+      }
+    }
+    message ServiceOobInfo {
+      string deviceId = 1;
+      string serviceName = 2;
+      string protocol = 4;
+      repeated .recovered.mis.MiShareProto.MiShare.LinkInfo linkInfos = 5;
+    }
+    message SyncDeviceInfo {
+      string deviceId = 1;
+    }
+    message ServiceItem {
+      string serviceName = 1;
+    }
+    message PublishServiceList {
+      bool needResponse = 1;
+      repeated .recovered.mis.MiShareProto.MiShare.ServiceItem serviceList = 2;
+    }
+    message SubscribeServiceList {
+      bool needResponse = 1;
+      repeated .recovered.mis.MiShareProto.MiShare.ServiceItem serviceList = 2;
+    }
+    message MisPacketTag {
+      string serviceName = 1;
+      bool isPublisher = 2;
+      bytes tag = 3;
+    }
+    message MisPacketBytesData {
+      .recovered.mis.MiShareProto.MiShare.MisPacketTag tag = 1;
+      bytes data = 2;
+    }
+  }
+}
+
+message MiTransProto {
+  message MiTrans {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MiTransProto.MiTrans.BytesData bytesData = 2;
+      .recovered.mis.MiTransProto.MiTrans.StreamEvent streamEvent = 3;
+      .recovered.mis.MiTransProto.MiTrans.StreamData streamData = 4;
+    }
+    message BytesData {
+      bytes data = 1;
+      bytes tag = 2;
+    }
+    message StreamEvent {
+      uint32 packetId = 1;
+      int32 event = 2;
+      oneof info {
+        .recovered.mis.MiTransProto.MiTrans.StreamEvent.StreamInfo streamInfo = 3;
+        .recovered.mis.MiTransProto.MiTrans.StreamEvent.ReasonInfo reasonInfo = 4;
+        .recovered.mis.MiTransProto.MiTrans.StreamEvent.ProgressInfo progressInfo = 5;
+      }
+      message StreamInfo {
+        uint64 length = 1;
+        string mimeType = 2;
+        string fileName = 3;
+        bytes tag = 4;
+      }
+      message ReasonInfo {
+        int32 code = 1;
+        string description = 2;
+      }
+      message ProgressInfo {
+        uint64 transferLength = 1;
+        uint64 totalLength = 2;
+      }
+    }
+    message StreamData {
+      uint32 packetId = 1;
+      uint64 offset = 2;
+      uint32 length = 3;
+      bytes payload = 4;
+    }
+  }
+}
+
+message MipAuthProto {
+  message MipAuth {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MipAuthProto.MipAuth.UnsafeSessionReq unsafeSessionReq = 2;
+      .recovered.mis.MipAuthProto.MipAuth.UnsafeSessionRsp unsafeSessionRsp = 3;
+      .recovered.mis.MipAuthProto.MipAuth.HandShakeData handShakeData = 4;
+      .recovered.mis.MipAuthProto.MipAuth.ReuseSessionKey reuseSessionKey = 5;
+      .recovered.mis.MipAuthProto.MipAuth.BondAuth bondAuth = 6;
+      .recovered.mis.MipAuthProto.MipAuth.MisIdAuth misidAuth = 7;
+      .recovered.mis.MipAuthProto.MipAuth.EveryoneAuth everyoneAuth = 8;
+      .recovered.mis.MipAuthProto.MipAuth.DkInfoAuth dkInfoAuth = 9;
+    }
+    message UnsafeSessionReq {
+      bytes sessionId = 1;
+      bytes privateData = 2;
+    }
+    message UnsafeSessionRsp {
+      bytes sessionId = 1;
+      bytes privateData = 2;
+    }
+    message ReuseSessionKey {
+      bytes sessionId = 1;
+    }
+    message HandShakeData {
+      bytes sessionId = 1;
+      bytes data = 2;
+    }
+    message PreSharedPubKeyInfo {
+      bytes random = 1;
+      int64 createTs = 2;
+      int64 expireTs = 3;
+      bytes did = 4;
+      bytes uidhash = 5;
+      bytes pubkey = 6;
+      bytes tempPubkey = 7;
+      bytes signature = 8;
+    }
+    message PreSharedSessionKeyInfo {
+      bytes random = 1;
+      int64 createTs = 2;
+      int64 expireTs = 3;
+      bytes did = 4;
+      bytes uidhash = 5;
+      bytes privateData = 6;
+      bytes signature = 7;
+    }
+    message Key {
+      int32 type = 1;
+      oneof keyInfo {
+        .recovered.mis.MipAuthProto.MipAuth.PreSharedPubKeyInfo preSharedPubkeyInfo = 2;
+        .recovered.mis.MipAuthProto.MipAuth.PreSharedSessionKeyInfo preSharedSessionInfo = 3;
+      }
+    }
+    message BondAuth {
+      int32 type = 1;
+      oneof bondAuth {
+        .recovered.mis.MipAuthProto.MipAuth.BondAuth.AuthReq authReq = 2;
+        .recovered.mis.MipAuthProto.MipAuth.BondAuth.AuthRsp authRsp = 3;
+        .recovered.mis.MipAuthProto.MipAuth.BondAuth.AuthEvent authEvent = 4;
+      }
+      message AuthReq {
+        uint32 supportedProtocol = 1;
+        uint32 supportedCipherSuite = 2;
+        repeated .recovered.mis.MipAuthProto.MipAuth.Key clientSupportedKey = 3;
+        repeated .recovered.mis.MipAuthProto.MipAuth.Key serverSupportedKey = 4;
+      }
+      message AuthRsp {
+        uint32 selectedProtocol = 1;
+        uint32 selectedCipherSuite = 2;
+        .recovered.mis.MipAuthProto.MipAuth.Key clientSelectedKey = 3;
+        .recovered.mis.MipAuthProto.MipAuth.Key serverSelectedKey = 4;
+        bytes confirm = 5;
+      }
+      message AuthEvent {
+        int32 code = 1;
+        string message = 2;
+      }
+    }
+    message MisIdAuth {
+      int32 type = 1;
+      oneof misidAuth {
+        .recovered.mis.MipAuthProto.MipAuth.MisIdAuth.AuthReq authReq = 2;
+        .recovered.mis.MipAuthProto.MipAuth.MisIdAuth.AuthRsp authRsp = 3;
+        .recovered.mis.MipAuthProto.MipAuth.MisIdAuth.AuthEvent authEvent = 4;
+      }
+      message AuthReq {
+        uint32 supportedProtocol = 1;
+        uint32 supportedCipherSuite = 2;
+        bytes random = 3;
+        int64 timestamp = 4;
+        bytes misIdHash = 5;
+        bytes publicKey = 6;
+        bytes signature = 7;
+      }
+      message AuthRsp {
+        uint32 selectedProtocol = 1;
+        uint32 selectedCipherSuite = 2;
+        bytes random = 3;
+        int64 timestamp = 4;
+        bytes misIdHash = 5;
+        bytes publicKey = 6;
+        bytes signature = 7;
+        bytes confirm = 8;
+      }
+      message AuthEvent {
+        int32 code = 1;
+        string message = 2;
+      }
+    }
+    message DkInfoAuth {
+      int32 type = 1;
+      oneof dkInfoAuth {
+        .recovered.mis.MipAuthProto.MipAuth.DkInfoAuth.AuthReq authReq = 2;
+        .recovered.mis.MipAuthProto.MipAuth.DkInfoAuth.AuthRsp authRsp = 3;
+        .recovered.mis.MipAuthProto.MipAuth.DkInfoAuth.AuthEvent authEvent = 4;
+      }
+      message AuthReq {
+        uint32 supportedProtocol = 1;
+        uint32 supportedCipherSuite = 2;
+        bytes random = 3;
+        int64 timestamp = 4;
+        bytes keyIdHash = 5;
+        bytes publicKey = 6;
+        bytes signature = 7;
+      }
+      message AuthRsp {
+        uint32 selectedProtocol = 1;
+        uint32 selectedCipherSuite = 2;
+        bytes random = 3;
+        int64 timestamp = 4;
+        bytes keyIdHash = 5;
+        bytes publicKey = 6;
+        bytes signature = 7;
+        bytes confirm = 8;
+      }
+      message AuthEvent {
+        int32 code = 1;
+        string message = 2;
+      }
+    }
+    message EveryoneAuth {
+      int32 type = 1;
+      oneof everyoneAuth {
+        .recovered.mis.MipAuthProto.MipAuth.EveryoneAuth.AuthReq authReq = 2;
+        .recovered.mis.MipAuthProto.MipAuth.EveryoneAuth.AuthRsp authRsp = 3;
+        .recovered.mis.MipAuthProto.MipAuth.EveryoneAuth.AuthEvent authEvent = 4;
+      }
+      message AuthReq {
+        uint32 supportedProtocol = 1;
+        uint32 supportedCipherSuite = 2;
+        bytes random = 3;
+        bytes publicKey = 4;
+        bytes signature = 5;
+      }
+      message AuthRsp {
+        uint32 selectedProtocol = 1;
+        uint32 selectedCipherSuite = 2;
+        bytes random = 3;
+        bytes publicKey = 4;
+        bytes signature = 5;
+        bytes confirm = 6;
+      }
+      message AuthEvent {
+        int32 code = 1;
+        string message = 2;
+      }
+    }
+    message CredFeatureInfo {
+      int32 credType = 1;
+      oneof payload {
+        .recovered.mis.MipAuthProto.MipAuth.CredFeatureInfo.PskCredFrame pskCred = 2;
+        .recovered.mis.MipAuthProto.MipAuth.CredFeatureInfo.PubKeyCredFrame pubKeyCred = 3;
+      }
+      message PskCredFrame {
+        bytes random = 1;
+        bytes hash = 2;
+      }
+      message PubKeyCredFrame {
+        bytes random = 1;
+        bytes hash = 2;
+      }
+    }
+    message UidFeatureInfo {
+      bytes random = 1;
+      bytes hash = 2;
+    }
+    message MisIdFeatureInfo {
+      bytes random = 1;
+      bytes hash = 2;
+    }
+    message DkInfoFeatureInfo {
+      bytes random = 1;
+      repeated bytes keyIdHashes = 2;
+    }
+    message AuthCapacities {
+      uint32 authTypes = 1;
+    }
+    message DeviceAuthInfo {
+      uint32 trustedTypes = 1;
+      bytes pogoPinInfo = 2;
+    }
+    message HandShakeFrame {
+      uint32 keyIndex = 1;
+      bytes data = 2;
+    }
+  }
+}
+
+message MipCMProto {
+  message MipCM {
+    int32 type = 1;
+    bytes connId = 2;
+    uint64 timestamp = 3;
+    oneof info {
+      .recovered.mis.MipCMProto.MipCM.ConnectReq connectReq = 4;
+      .recovered.mis.MipCMProto.MipCM.ConnectRsp connectRsp = 5;
+      .recovered.mis.MipCMProto.MipCM.DisconnectReq disconnectReq = 6;
+      .recovered.mis.MipCMProto.MipCM.DisconnectRsp disconnectRsp = 7;
+      .recovered.mis.MipCMProto.MipCM.KeepAliveReq keepAliveReq = 8;
+      .recovered.mis.MipCMProto.MipCM.KeepAliveRsp keepAliveRsp = 9;
+      .recovered.mis.MipCMProto.MipCM.UpdateDeviceInfo updateDeviceInfo = 10;
+    }
+    message DeviceInfo {
+      bytes did = 1;
+      bytes uidHash = 2;
+      uint32 deviceType = 3;
+      string deviceName = 4;
+    }
+    message ConnectReq {
+      .recovered.mis.MipCMProto.MipCM.DeviceInfo deviceInfo = 1;
+      bytes privateData = 2;
+      uint32 mediumType = 3;
+      bytes remoteDeviceId = 4;
+      bool supportHeartBeat = 5;
+    }
+    message ConnectRsp {
+      .recovered.mis.MipCMProto.MipCM.DeviceInfo deviceInfo = 1;
+      bytes privateData = 2;
+      uint32 mediumType = 3;
+      bool supportHeartBeat = 4;
+    }
+    message DisconnectReq {
+      int32 code = 1;
+      string reason = 2;
+    }
+    message DisconnectRsp {
+    }
+    message KeepAliveReq {
+    }
+    message KeepAliveRsp {
+    }
+    message UpdateDeviceInfo {
+      .recovered.mis.MipCMProto.MipCM.DeviceInfo deviceInfo = 1;
+    }
+  }
+}
+
+message MipCommonProto {
+  message MipCommon {
+  }
+}
+
+message MipCtrlProto {
+  message MipCtrl {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MipCtrlProto.MipCtrl.GetTransConfigReq getTransConfigReq = 2;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetTransConfigRsp getTransConfigRsp = 3;
+      .recovered.mis.MipCtrlProto.MipCtrl.SetTransConfigReq setTransConfigReq = 4;
+      .recovered.mis.MipCtrlProto.MipCtrl.SetTransConfigRsp setTransConfigRsp = 5;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetTransStatusReq getTransStatusReq = 6;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetTransStatusRsp getTransStatusRsp = 7;
+      .recovered.mis.MipCtrlProto.MipCtrl.TransStatusInd getTransStatusInd = 8;
+      .recovered.mis.MipCtrlProto.MipCtrl.TransStatusCnf getTransStatusCnf = 9;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetChannelConfigReq getChannelConfigReq = 10;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetChannelConfigRsp getChannelConfigRsp = 11;
+      .recovered.mis.MipCtrlProto.MipCtrl.SetChannelConfigReq setChannelConfigReq = 12;
+      .recovered.mis.MipCtrlProto.MipCtrl.SetChannelConfigRsp setChannelConfigRsp = 13;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetChannelStatusReq getChannelStatusReq = 14;
+      .recovered.mis.MipCtrlProto.MipCtrl.GetChannelStatusRsp getChannelStatusRsp = 15;
+      .recovered.mis.MipCtrlProto.MipCtrl.ChannelStatusInd getChannelStatusInd = 16;
+      .recovered.mis.MipCtrlProto.MipCtrl.ChannelStatusCnf getChannelStatusCnf = 17;
+      .recovered.mis.MipCtrlProto.MipCtrl.AlertReq alertReq = 18;
+      .recovered.mis.MipCtrlProto.MipCtrl.AlertRsp alertRsp = 19;
+      .recovered.mis.MipCtrlProto.MipCtrl.HeartBeatReq heartBeatReq = 20;
+      .recovered.mis.MipCtrlProto.MipCtrl.HeartBeatRsp heartBeatRsp = 21;
+      .recovered.mis.MipCtrlProto.MipCtrl.TransData transData = 22;
+    }
+    message BBTransConfig {
+    }
+    message BLEConfig {
+      bytes addr = 1;
+    }
+    message WIFIConfig {
+      string apSsid = 1;
+      string apPwd = 2;
+      uint32 apChan = 3;
+      bytes hostMac = 4;
+      bytes hostIpv4 = 5;
+      uint32 hostPort = 6;
+      bytes devMac = 7;
+      bytes devIpv4 = 8;
+      uint32 devPort = 9;
+    }
+    message BBTransStatus {
+      int32 state = 1;
+    }
+    message BLEStatus {
+      int32 state = 1;
+    }
+    message WIFIStatus {
+      int32 state = 1;
+      string apSsid = 2;
+      string apPwd = 3;
+      uint32 apChan = 4;
+    }
+    message AuthConfig {
+      int32 trans = 1;
+    }
+    message CtrlConfig {
+      int32 trans = 1;
+    }
+    message SpecConfig {
+      int32 trans = 1;
+    }
+    message OTAConfig {
+      int32 trans = 1;
+    }
+    message LAConfig {
+      int32 trans = 1;
+    }
+    message AuthStatus {
+      int32 state = 1;
+      int32 trans = 2;
+    }
+    message CtrlStatus {
+      int32 state = 1;
+      int32 trans = 2;
+    }
+    message SpecStatus {
+      int32 state = 1;
+      int32 trans = 2;
+    }
+    message OTAStatus {
+      int32 state = 1;
+      int32 trans = 2;
+    }
+    message LAStatus {
+      int32 state = 1;
+      int32 trans = 2;
+    }
+    message GetTransConfigReq {
+      int32 trans = 1;
+    }
+    message GetTransConfigRsp {
+      int32 status = 1;
+      int32 trans = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.BBTransConfig bbtransConfig = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.BLEConfig bleConfig = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.WIFIConfig wifiConfig = 5;
+      }
+    }
+    message SetTransConfigReq {
+      int32 trans = 1;
+      int32 action = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.BBTransConfig bbtransConfig = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.BLEConfig bleConfig = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.WIFIConfig wifiConfig = 5;
+      }
+    }
+    message SetTransConfigRsp {
+      int32 status = 1;
+    }
+    message GetTransStatusReq {
+      int32 trans = 1;
+    }
+    message GetTransStatusRsp {
+      int32 status = 1;
+      int32 trans = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.BBTransStatus bbtransStatus = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.BLEStatus bleStatus = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.WIFIStatus wifiStatus = 5;
+      }
+    }
+    message TransStatusInd {
+      int32 trans = 1;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.BBTransStatus bbtransStatus = 2;
+        .recovered.mis.MipCtrlProto.MipCtrl.BLEStatus bleStatus = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.WIFIStatus wifiStatus = 4;
+      }
+    }
+    message TransStatusCnf {
+      int32 status = 1;
+      int32 trans = 2;
+    }
+    message GetChannelConfigReq {
+      int32 channel = 1;
+    }
+    message GetChannelConfigRsp {
+      int32 status = 1;
+      int32 channel = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.AuthConfig authConfig = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.CtrlConfig ctrlConfig = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.SpecConfig specConfig = 5;
+        .recovered.mis.MipCtrlProto.MipCtrl.OTAConfig otaConfig = 6;
+        .recovered.mis.MipCtrlProto.MipCtrl.LAConfig laConfig = 7;
+      }
+      oneof targetConfig {
+        .recovered.mis.MipCtrlProto.MipCtrl.AuthConfig targetAuthConfig = 8;
+        .recovered.mis.MipCtrlProto.MipCtrl.CtrlConfig targetCtrlConfig = 9;
+        .recovered.mis.MipCtrlProto.MipCtrl.SpecConfig targetSpecConfig = 10;
+        .recovered.mis.MipCtrlProto.MipCtrl.OTAConfig targetOtaConfig = 11;
+        .recovered.mis.MipCtrlProto.MipCtrl.LAConfig targetLaConfig = 12;
+      }
+    }
+    message SetChannelConfigReq {
+      int32 channel = 1;
+      int32 action = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.AuthConfig authConfig = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.CtrlConfig ctrlConfig = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.SpecConfig specConfig = 5;
+        .recovered.mis.MipCtrlProto.MipCtrl.OTAConfig otaConfig = 6;
+        .recovered.mis.MipCtrlProto.MipCtrl.LAConfig laConfig = 7;
+      }
+    }
+    message SetChannelConfigRsp {
+      int32 status = 1;
+    }
+    message GetChannelStatusReq {
+      int32 channel = 1;
+    }
+    message GetChannelStatusRsp {
+      int32 status = 1;
+      int32 channel = 2;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.AuthStatus authStatus = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.CtrlStatus ctrlStatus = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.SpecStatus specStatus = 5;
+        .recovered.mis.MipCtrlProto.MipCtrl.OTAStatus otaStatus = 6;
+        .recovered.mis.MipCtrlProto.MipCtrl.LAStatus laStatus = 7;
+      }
+    }
+    message ChannelStatusInd {
+      int32 channel = 1;
+      oneof config {
+        .recovered.mis.MipCtrlProto.MipCtrl.AuthStatus authStatus = 2;
+        .recovered.mis.MipCtrlProto.MipCtrl.CtrlStatus ctrlStatus = 3;
+        .recovered.mis.MipCtrlProto.MipCtrl.SpecStatus specStatus = 4;
+        .recovered.mis.MipCtrlProto.MipCtrl.OTAStatus otaStatus = 5;
+        .recovered.mis.MipCtrlProto.MipCtrl.LAStatus laStatus = 6;
+      }
+    }
+    message ChannelStatusCnf {
+      int32 status = 1;
+      int32 channel = 2;
+    }
+    message AlertReq {
+      int32 code = 1;
+      string description = 2;
+    }
+    message AlertRsp {
+    }
+    message HeartBeatReq {
+    }
+    message HeartBeatRsp {
+    }
+    message TransData {
+      bool encrypt = 1;
+      bytes data = 2;
+    }
+  }
+}
+
+message MipLaProto {
+  message MipLa {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MipLaProto.MipLa.GetLAScriptVersionReq getLaScriptVersionReq = 2;
+      .recovered.mis.MipLaProto.MipLa.GetLAScriptVersionRsp getLaScriptVersionRsp = 3;
+      .recovered.mis.MipLaProto.MipLa.GetLAScriptReq getLaScriptReq = 4;
+      .recovered.mis.MipLaProto.MipLa.GetLAScriptRsp getLaScriptRsp = 5;
+    }
+    message GetLAScriptVersionReq {
+    }
+    message GetLAScriptVersionRsp {
+      uint32 version = 1;
+    }
+    message GetLAScriptReq {
+    }
+    message GetLAScriptRsp {
+      string script = 1;
+    }
+  }
+}
+
+message MipOtaProto {
+  message MipOta {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MipOtaProto.MipOta.FwRevisionReq fwRevisionReq = 2;
+      .recovered.mis.MipOtaProto.MipOta.FwRevisionRsp fwRevisionRsp = 3;
+      .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq fwDfuCtrlReq = 4;
+      .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp fwDfuCtrlRsp = 5;
+      .recovered.mis.MipOtaProto.MipOta.FwDFUDataReq fwDfuDataReq = 6;
+      .recovered.mis.MipOtaProto.MipOta.FwDFUDataRsp fwDfuDataRsp = 7;
+    }
+    message FwRevisionReq {
+    }
+    message FwRevisionRsp {
+      string currVersion = 1;
+      string cachedVersion = 2;
+      bool cachedCompletely = 3;
+    }
+    message FwDFUCtrlReq {
+      int32 type = 1;
+      oneof request {
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.GetProtocolVersionReq getProtocolVersionReq = 2;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.GetTransCapacityReq getTransCapacityReq = 3;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.GetLastFragmentReq getLastFragmentReq = 4;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.ActivateNewFirmwareReq activateNewFirmwareReq = 5;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.StartTransReq startTransReq = 6;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.FinishTransReq finishTransReq = 7;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlReq.SetTransModeReq setTransModeReq = 8;
+      }
+      message StartTransReq {
+        string fwVersion = 1;
+        int32 totalFileSize = 2;
+        int32 fragmentSize = 3;
+        int32 roundFragmentNum = 4;
+        int32 fragmentNum = 5;
+        int32 transMode = 6;
+      }
+      message FinishTransReq {
+        int32 code = 1;
+      }
+      message SetTransModeReq {
+        int32 transMode = 1;
+      }
+      message GetProtocolVersionReq {
+      }
+      message GetTransCapacityReq {
+      }
+      message GetLastFragmentReq {
+      }
+      message ActivateNewFirmwareReq {
+        int32 afterNSecond = 1;
+      }
+    }
+    message FwDFUCtrlRsp {
+      int32 type = 1;
+      oneof response {
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.GetProtocolVersionRsp getProtocolVersionRsp = 2;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.GetTransCapacityRsp getTransCapacityRsp = 3;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.GetLastFragmentRsp getLastFragmentRsp = 4;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.ActivateNewFirmwareRsp activateNewFirmwareRsp = 5;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.StartTransRsp startTransRsp = 6;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.FinishTransRsp finishTransRsp = 7;
+        .recovered.mis.MipOtaProto.MipOta.FwDFUCtrlRsp.SetTransModeRsp setTransModeRsp = 8;
+      }
+      message StartTransRsp {
+        int32 status = 1;
+        int32 verifySec = 2;
+        int32 installSec = 3;
+      }
+      message FinishTransRsp {
+        int32 status = 1;
+      }
+      message SetTransModeRsp {
+        int32 status = 1;
+      }
+      message GetProtocolVersionRsp {
+        int32 status = 1;
+        int32 protocolVersion = 2;
+      }
+      message GetTransCapacityRsp {
+        int32 status = 1;
+        int32 fragmentSize = 2;
+        int32 roundFragmentNum = 3;
+        bool supportWifi = 4;
+      }
+      message GetLastFragmentRsp {
+        int32 status = 1;
+        int32 lastFragmentRound = 2;
+        int32 lastFragmentIndex = 3;
+        int64 lastFragmentCrc = 4;
+        bytes fragmentRecvBitmap = 5;
+      }
+      message ActivateNewFirmwareRsp {
+        int32 status = 1;
+      }
+    }
+    message FwDFUDataReq {
+      int32 fragmentRound = 1;
+      int32 fragmentIndex = 2;
+      bytes fragmentData = 3;
+      bool needRsp = 4;
+    }
+    message FwDFUDataRsp {
+      int32 status = 1;
+      int32 fragmentRound = 2;
+      bytes fragmentRecvBitmap = 3;
+    }
+  }
+}
+
+message MipProto {
+  message MipPacket {
+    uint32 id = 1;
+    uint32 mipVer = 2;
+    int32 type = 3;
+    bytes forwardFrom = 14;
+    bytes forwardTo = 15;
+    oneof payload {
+      .recovered.mis.MipAuthProto.MipAuth auth = 4;
+      .recovered.mis.MipCtrlProto.MipCtrl ctrl = 5;
+      .recovered.mis.MipSpecProto.MipSpec spec = 6;
+      .recovered.mis.MipOtaProto.MipOta ota = 7;
+      .recovered.mis.MipLaProto.MipLa la = 8;
+      .recovered.mis.MipRoutingProto.MipRouting routing = 9;
+      .recovered.mis.MipCMProto.MipCM cm = 10;
+      .recovered.mis.MipSessionProto.MipSession session = 11;
+    }
+  }
+}
+
+message MipRoutingProto {
+  message MipRouting {
+    int32 type = 1;
+    oneof payload {
+      .recovered.mis.MipRoutingProto.MipRouting.RoutingTableInd routingTableInd = 2;
+      .recovered.mis.MipRoutingProto.MipRouting.RoutingTableCnf routingTableCnf = 3;
+      .recovered.mis.MipRoutingProto.MipRouting.DeviceInfoInd deviceInfoInd = 4;
+      .recovered.mis.MipRoutingProto.MipRouting.DeviceInfoCnf deviceInfoCnf = 5;
+      .recovered.mis.MipRoutingProto.MipRouting.NotifyDeviceChange notifyDeviceChange = 6;
+      .recovered.mis.MipRoutingProto.MipRouting.SyncDdfInd syncDdfInd = 7;
+      .recovered.mis.MipRoutingProto.MipRouting.SyncDdfCnf syncDdfCnf = 8;
+    }
+    message RoutingItem {
+      bytes did = 1;
+      string model = 2;
+      uint32 distance = 3;
+      bytes gwDid = 4;
+    }
+    message RoutingTable {
+      bytes did = 1;
+      repeated .recovered.mis.MipRoutingProto.MipRouting.RoutingItem routingItems = 2;
+      int32 type = 3;
+      oneof payload {
+        .recovered.mis.MipRoutingProto.MipRouting.CloudExtendInfo cloudExtendInfo = 4;
+        .recovered.mis.MipRoutingProto.MipRouting.NearbyFieldExtendInfo nearbyFieldExtendInfo = 5;
+      }
+    }
+    message RoutingTableInd {
+      .recovered.mis.MipRoutingProto.MipRouting.RoutingTable routingTable = 1;
+    }
+    message RoutingTableCnf {
+      bytes did = 1;
+      int32 status = 2;
+    }
+    message DeviceInfoTable {
+      bytes did = 1;
+      repeated .recovered.mis.MipRoutingProto.MipRouting.DeviceInfoItem deviceInfoItem = 2;
+    }
+    message SyncDdfInd {
+      int32 type = 1;
+      string ddfMd5 = 2;
+      bytes ddfFile = 3;
+      string ddfUrn = 4;
+    }
+    message SyncDdfCnf {
+      int32 status = 1;
+      string ddfMd5 = 2;
+    }
+    message CloudExtendInfo {
+      string uidMd5 = 1;
+      repeated .recovered.mis.MipRoutingProto.MipRouting.SyncDdfInd syncDdfInd = 2;
+    }
+    message NearbyFieldExtendInfo {
+    }
+    message DeviceInfoItem {
+      bytes did = 1;
+      string model = 2;
+      string name = 3;
+      string uid = 4;
+      string vid = 5;
+      string pid = 6;
+      string fwVer = 7;
+      string ddfVer = 8;
+      string gwVer = 9;
+      string accountName = 10;
+      string urn = 11;
+    }
+    message DeviceInfoInd {
+      .recovered.mis.MipRoutingProto.MipRouting.DeviceInfoTable deviceInfoTable = 1;
+    }
+    message DeviceInfoCnf {
+      bytes did = 1;
+      int32 status = 2;
+    }
+    message NotifyDeviceChange {
+      .recovered.mis.MipRoutingProto.MipRouting.DeviceInfoItem deviceInfoItem = 1;
+      int32 notifyType = 2;
+    }
+  }
+}
+
+message MipSessionProto {
+  message MipSession {
+    int32 type = 1;
+    uint32 localSessionId = 2;
+    uint32 remoteSessionId = 3;
+    oneof info {
+      .recovered.mis.MipSessionProto.MipSession.SessionCtrlMsg sessionCtrlMsg = 4;
+      .recovered.mis.MipSessionProto.MipSession.SessionDataMsg sessionDataMsg = 5;
+    }
+    message SessionCtrl {
+      int32 type = 1;
+      .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData sessionUpgradeData = 8;
+      oneof info {
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.CreateSessionReq createSessionReq = 2;
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.CreateSessionRsp createSessionRsp = 3;
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.CreateSessionRspAck createSessionRspAck = 4;
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.DestroySession destroySession = 5;
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionSyncInfo sessionSyncInfo = 6;
+        .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionAuthData sessionAuthData = 7;
+      }
+      message CreateSessionReq {
+        uint32 mediumType = 1;
+        uint32 connectTimeout = 2;
+        uint32 trustLevel = 3;
+        string serviceName = 4;
+        bytes privateData = 5;
+        bool furtherConfirm = 6;
+        uint64 firstSequence = 7;
+      }
+      message CreateSessionRsp {
+        int32 code = 1;
+        string message = 2;
+        bytes privateData = 3;
+        uint64 firstSequence = 4;
+      }
+      message CreateSessionRspAck {
+        int32 code = 1;
+        string message = 2;
+        bytes privateData = 3;
+      }
+      message DestroySession {
+        int32 code = 1;
+        string message = 2;
+      }
+      message SessionSyncInfo {
+        uint32 mediumType = 1;
+        uint32 connectTimeout = 2;
+        uint32 trustLevel = 3;
+        string serviceName = 4;
+        bytes authCapacities = 5;
+        bytes uidFeatureInfo = 6;
+        uint32 deviceKey = 7;
+        bytes encryptedAuthInfo = 8;
+        bytes misidFeatureInfo = 9;
+        bytes dkInfoFeatureInfo = 10;
+      }
+      message SessionAuthData {
+        bytes data = 1;
+      }
+      message SessionUpgradeData {
+        int32 type = 1;
+        oneof frame {
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ServerAvailableFrame serverAvailable = 2;
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ServerQueryFrame serverQuery = 3;
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ClientIntroductionFrame clientIntroduction = 4;
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ClientIntroductionAckFrame clientIntroductionAck = 5;
+        }
+        message ConnectionLinkAddr {
+          uint32 mediumType = 1;
+          oneof addr {
+            .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectionLinkAddr.WlanLinkAddr wlanLinkAddr = 2;
+            .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectionLinkAddr.HotspotLinkAddr hotspotLinkAddr = 3;
+          }
+          message WlanLinkAddr {
+            string ip = 1;
+            uint32 port = 2;
+          }
+          message HotspotLinkAddr {
+            string ssid = 1;
+            string pwd = 2;
+            bytes bssid = 3;
+            .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectionLinkAddr.WlanLinkAddr wlanLinkAddr = 4;
+            int32 frequencyMHz = 5;
+          }
+        }
+        message ConnectMediumServerConfig {
+          uint32 mediumType = 1;
+          repeated .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectionLinkAddr linkAddrs = 2;
+        }
+        message ConnectMediumClientConfig {
+          uint32 mediumType = 1;
+        }
+        message ServerQueryFrame {
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectMediumClientConfig clientConfig = 1;
+          bool canBeServer = 2;
+          bool canBeClient = 3;
+        }
+        message ServerAvailableFrame {
+          .recovered.mis.MipSessionProto.MipSession.SessionCtrl.SessionUpgradeData.ConnectMediumServerConfig serverConfig = 1;
+          bool canBeClient = 2;
+          bytes clientAccessToken = 3;
+        }
+        message ClientIntroductionFrame {
+          bytes deviceId = 1;
+          bytes accessToken = 2;
+          bool needAck = 3;
+        }
+        message ClientIntroductionAckFrame {
+          bytes deviceId = 1;
+        }
+      }
+    }
+    message SessionCtrlMsg {
+      bool encrypt = 1;
+      bytes encryptedData = 2;
+    }
+    message SessionData {
+      uint64 sequence = 1;
+      bytes payload = 2;
+    }
+    message SessionDataMsg {
+      bytes payload = 1;
+    }
+  }
+}
+
+message MipSpecProto {
+  message MipSpec {
+    int32 type = 1;
+    string from = 30;
+    string to = 31;
+    string controllerId = 32;
+    oneof payload {
+      .recovered.mis.MipSpecProto.MipSpec.GetPropertiesReq getPropertiesReq = 2;
+      .recovered.mis.MipSpecProto.MipSpec.GetPropertiesRsp getPropertiesRsp = 3;
+      .recovered.mis.MipSpecProto.MipSpec.SetPropertiesReq setPropertiesReq = 4;
+      .recovered.mis.MipSpecProto.MipSpec.SetPropertiesReqNoRsp setPropertiesReqNoRsp = 5;
+      .recovered.mis.MipSpecProto.MipSpec.SetPropertiesRsp setPropertiesRsp = 6;
+      .recovered.mis.MipSpecProto.MipSpec.PropertiesChangedInd propertiesChangedInd = 7;
+      .recovered.mis.MipSpecProto.MipSpec.PropertiesChangedIndNoCnf propertiesChangedIndNoCnf = 8;
+      .recovered.mis.MipSpecProto.MipSpec.PropertiesChangedCnf propertiesChangedCnf = 9;
+      .recovered.mis.MipSpecProto.MipSpec.ActionReq actionReq = 10;
+      .recovered.mis.MipSpecProto.MipSpec.ActionReqNoRsp actionReqNoRsp = 11;
+      .recovered.mis.MipSpecProto.MipSpec.ActionRsp actionRsp = 12;
+      .recovered.mis.MipSpecProto.MipSpec.EventOccuredInd eventOccuredInd = 13;
+      .recovered.mis.MipSpecProto.MipSpec.EventOccuredIndNoCnf eventOccuredIndNoCnf = 14;
+      .recovered.mis.MipSpecProto.MipSpec.EventOccuredCnf eventOccuredCnf = 15;
+      .recovered.mis.MipSpecProto.MipSpec.SetPropertyReportConfigReq setPropertyReportConfigReq = 18;
+      .recovered.mis.MipSpecProto.MipSpec.SetPropertyReportConfigRsp setPropertyReportConfigRsp = 19;
+      .recovered.mis.MipSpecProto.MipSpec.SubscribePropertiesReq subscribePropertiesReq = 20;
+      .recovered.mis.MipSpecProto.MipSpec.SubscribePropertiesRsp subscribePropertiesRsp = 21;
+      .recovered.mis.MipSpecProto.MipSpec.UnSubscribePropertiesReq unsubscribePropertiesReq = 22;
+      .recovered.mis.MipSpecProto.MipSpec.UnSubscribePropertiesRsp unsubscribePropertiesRsp = 23;
+      .recovered.mis.MipSpecProto.MipSpec.SubscribeEventsReq subscribeEventsReq = 24;
+      .recovered.mis.MipSpecProto.MipSpec.SubscribeEventsRsp subscribeEventsRsp = 25;
+      .recovered.mis.MipSpecProto.MipSpec.UnSubscribeEventsReq unsubscribeEventsReq = 26;
+      .recovered.mis.MipSpecProto.MipSpec.UnSubscribeEventsRsp unsubscribeEventsRsp = 27;
+      .recovered.mis.MipSpecProto.MipSpec.DdfDiscoveryReq ddfDiscoveryReq = 28;
+      .recovered.mis.MipSpecProto.MipSpec.DdfDiscoveryRsp ddfDiscoveryRsp = 29;
+    }
+    message GetPropertiesReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.GetPropertyReq getPropertyReq = 1;
+    }
+    message GetPropertyReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+    }
+    message GetPropertiesRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.GetPropertyRsp getPropertyRsp = 1;
+    }
+    message GetPropertyRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+      oneof value {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message SetPropertiesReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SetPropertyReq setPropertyReq = 1;
+    }
+    message SetPropertyReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      oneof value {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message SetPropertiesReqNoRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SetPropertyReq setPropertyReqNoRsp = 1;
+    }
+    message SetPropertiesRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SetPropertyRsp setPropertyRsp = 1;
+    }
+    message SetPropertyRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+    }
+    message PropertiesChangedInd {
+      repeated .recovered.mis.MipSpecProto.MipSpec.PropertyChangedInd propertyChangedInd = 1;
+    }
+    message PropertyChangedInd {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      oneof value {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message PropertiesChangedIndNoCnf {
+      repeated .recovered.mis.MipSpecProto.MipSpec.PropertyChangedInd propertyChangedIndNoCnf = 1;
+    }
+    message PropertiesChangedCnf {
+      repeated .recovered.mis.MipSpecProto.MipSpec.PropertyChangedCnf propertyChangedCnf = 1;
+    }
+    message PropertyChangedCnf {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+    }
+    message ActionReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 aiid = 4;
+      .recovered.mis.MipSpecProto.MipSpec.Arguments in = 5;
+    }
+    message ActionReqNoRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 aiid = 4;
+      .recovered.mis.MipSpecProto.MipSpec.Arguments in = 5;
+    }
+    message ActionRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 aiid = 4;
+      int32 code = 5;
+      .recovered.mis.MipSpecProto.MipSpec.Arguments out = 6;
+    }
+    message EventOccuredInd {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+      .recovered.mis.MipSpecProto.MipSpec.Arguments args = 5;
+    }
+    message EventOccuredIndNoCnf {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+      .recovered.mis.MipSpecProto.MipSpec.Arguments args = 5;
+    }
+    message EventOccuredCnf {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+      int32 code = 5;
+    }
+    message DdfDiscoveryReq {
+      bytes did = 1;
+      string md5 = 2;
+    }
+    message DdfDiscoveryRsp {
+      bytes did = 1;
+      string ddfMd5 = 2;
+      bytes ddfFile = 3;
+      int32 code = 4;
+    }
+    message SetPropertyReportConfigReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 minimumReportInterval = 5;
+      int32 maximumReportInterval = 6;
+      oneof reportableChange {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message SetPropertyReportConfigRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+    }
+    message GetPropertyReportConfigReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+    }
+    message GetPropertyReportConfigRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+      int32 minimumReportInterval = 6;
+      int32 maximumReportInterval = 7;
+      oneof reportableChange {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message Arguments {
+      repeated .recovered.mis.MipSpecProto.MipSpec.Argument args = 1;
+    }
+    message Argument {
+      string key = 1;
+      oneof value {
+        int32 intVal = 8;
+        int64 longVal = 9;
+        float floatVal = 10;
+        double doubleVal = 11;
+        bool boolVal = 12;
+        string strVal = 13;
+        bytes bytesVal = 14;
+        string jsonVal = 15;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 16;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 17;
+      }
+    }
+    message Variant {
+      oneof value {
+        int32 intVal = 1;
+        int64 longVal = 2;
+        float floatVal = 3;
+        double doubleVal = 4;
+        bool boolVal = 5;
+        string strVal = 6;
+        bytes bytesVal = 7;
+        string jsonVal = 8;
+        .recovered.mis.MipSpecProto.MipSpec.StructData structVal = 9;
+        .recovered.mis.MipSpecProto.MipSpec.ArrayData arrayVal = 10;
+      }
+    }
+    message ArrayData {
+      repeated .recovered.mis.MipSpecProto.MipSpec.Variant items = 1;
+    }
+    message PairData {
+      string key = 1;
+      .recovered.mis.MipSpecProto.MipSpec.Variant val = 2;
+    }
+    message StructData {
+      repeated .recovered.mis.MipSpecProto.MipSpec.PairData members = 1;
+    }
+    message SubscribePropertiesReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SubscribePropertyReq subscribePropertiesReq = 1;
+    }
+    message SubscribePropertyReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+    }
+    message SubscribePropertiesRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SubscribePropertyRsp subscribePropertiesRsp = 1;
+    }
+    message SubscribePropertyRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+    }
+    message UnSubscribePropertiesReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.UnSubscribePropertyReq unsubscribePropertiesReq = 1;
+    }
+    message UnSubscribePropertyReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+    }
+    message UnSubscribePropertiesRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.UnSubscribePropertyRsp unsubscribePropertiesRsp = 1;
+    }
+    message UnSubscribePropertyRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 piid = 4;
+      int32 code = 5;
+    }
+    message SubscribeEventsReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SubscribeEventReq subscribeEventsReq = 1;
+    }
+    message SubscribeEventReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+    }
+    message SubscribeEventsRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.SubscribeEventRsp subscribeEventsRsp = 1;
+    }
+    message SubscribeEventRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+      int32 code = 5;
+    }
+    message UnSubscribeEventsReq {
+      repeated .recovered.mis.MipSpecProto.MipSpec.UnSubscribeEventReq unsubscribeEventsReq = 1;
+    }
+    message UnSubscribeEventReq {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+    }
+    message UnSubscribeEventsRsp {
+      repeated .recovered.mis.MipSpecProto.MipSpec.UnSubscribeEventRsp unsubscribeEventsRsp = 1;
+    }
+    message UnSubscribeEventRsp {
+      bytes did = 1;
+      uint32 miid = 2;
+      uint32 siid = 3;
+      uint32 eiid = 4;
+      int32 code = 5;
+    }
+  }
+}
+
+message Mqtt {
+  message MobileAppMessage {
+    int64 ts = 1;
+    string id = 2;
+    string carId = 3;
+    string packageName = 4;
+    string action = 5;
+    bytes data = 6;
+  }
+  message MqttAck {
+    string messageId = 1;
+  }
+}

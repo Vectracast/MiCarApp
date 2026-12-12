@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package playback;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "PlaybackProtos";
+option java_multiple_files = false;
+
+// 播放命令
+message Play {
+  string session_id = 1;
+  int64 start_position = 2;
+  string media_url = 3;
+  map<string, string> extras = 4;
+}
+
+// 暂停命令
+message Pause {
+  string session_id = 1;
+  int64 pause_position = 2;
+  map<string, string> extras = 3;
+}
+
+// 恢复播放命令
+message Resume {
+  string session_id = 1;
+  int64 resume_position = 2;
+  map<string, string> extras = 3;
+}
+
+// Seek命令
+message Seek {
+  string session_id = 1;
+  int64 target_position = 2;
+  int32 seek_mode = 3;
+  map<string, string> extras = 4;
+}
+
+// 播放状态更新
+message UpdatePlaybackState {
+  string session_id = 1;
+  int64 current_position = 2;
+  int64 duration = 3;
+  PlaybackState state = 4;
+  float playback_rate = 5;
+  map<string, string> extras = 6;
+}
+
+// 播放器状态
+enum PlaybackState {
+  UNKNOWN = 0;
+  IDLE = 1;
+  BUFFERING = 2;
+  READY = 3;
+  PLAYING = 4;
+  PAUSED = 5;
+  STOPPED = 6;
+  COMPLETED = 7;
+  ERROR = 8;
+}
+
+// 播放控制响应
+message PlaybackResponse {
+  string request_id = 1;
+  bool success = 2;
+  int32 error_code = 3;
+  string error_message = 4;
+  map<string, string> extras = 5;
+}
+
+// 播放进度报告
+message PlaybackProgress {
+  string session_id = 1;
+  int64 current_position = 2;
+  int64 buffer_position = 3;
+  int64 duration = 4;
+  int64 timestamp = 5;
+  map<string, string> extras = 6;
+}
+
+// 播放器能力信息
+message PlayerCapabilities {
+  repeated string supported_formats = 1;
+  repeated string supported_protocols = 2;
+  int32 max_bitrate = 3;
+  int32 max_width = 4;
+  int32 max_height = 5;
+  bool seekable = 6;
+  map<string, string> extras = 7;
+}
+
+// 统一的播放控制消息
+message PlaybackMessage {
+  oneof message_type {
+    Play play = 1;
+    Pause pause = 2;
+    Resume resume = 3;
+    Seek seek = 4;
+    UpdatePlaybackState update_state = 5;
+    PlaybackResponse response = 6;
+    PlaybackProgress progress = 7;
+    PlayerCapabilities capabilities = 8;
+  }
+
+  string message_id = 9;
+  int64 timestamp = 10;
+  string version = 11;
+}

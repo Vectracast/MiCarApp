@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>音乐播放器 · 小米汽车</title><link rel="stylesheet" href="/music.css"><script type="module" src="/music.js"></script></head>
+<body>
+  <a class="skip" href="#player">跳到播放器</a>
+  <header class="header"><a class="home" href="/">小米汽车 <span>本地控制台</span></a><nav aria-label="功能导航"><a href="/">连接与协议</a><a href="/music" aria-current="page">音乐播放器</a></nav><span id="connection" class="connection">正在检查连接</span></header>
+  <main id="player">
+    <div class="page-title"><div><p class="subtitle">声音，伴你一路。</p><h1>车里的音乐</h1></div><div class="tools"><button type="button" id="demo">体验模拟播放器</button><button type="button" id="refresh">刷新音乐</button></div></div>
+    <p id="notice" role="status" class="notice">正在同步车机的播放信息…</p>
+    <p id="demo-notice" class="demo-notice" hidden>模拟车机 · 演示歌曲、封面和歌词由本地生成，不代表实车当前播放内容。</p>
+    <section class="music-shell" aria-label="当前歌曲与歌词">
+      <div class="music-grid">
+        <section class="now-playing" aria-labelledby="song-title">
+          <div class="cover-frame"><img id="cover" alt="" width="480" height="480" hidden><div id="cover-placeholder"><svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path d="M28 55V22l33-6v33M28 29l33-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="20" cy="56" rx="9" ry="7" fill="currentColor"/><ellipse cx="53" cy="50" rx="9" ry="7" fill="currentColor"/></svg><span id="cover-message">等待歌曲封面</span></div></div>
+          <div class="song-heading"><span id="source" class="source">车机音源</span><h2 id="song-title">等待车机的音乐</h2><p id="artist">连接车辆后自动显示歌曲与歌手</p></div>
+          <div class="timeline"><label class="sr-only" for="position">歌曲播放进度</label><progress id="position" value="0" max="1"></progress><div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+          <div class="transport" aria-label="播放控制">
+            <button id="previous" type="button" aria-label="上一首" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-10 7 10 7Z"/></svg><span>上一首</span></button>
+            <button id="toggle" type="button" class="play" aria-label="播放/暂停" disabled><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg><span id="play-label">播放/暂停</span></button>
+            <button id="next" type="button" aria-label="下一首" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7Z"/></svg><span>下一首</span></button>
+          </div>
+          <p id="play-state" class="play-state">尚未取得播放状态</p>
+        </section>
+        <section class="lyrics-panel" aria-labelledby="lyrics-title"><div class="lyrics-heading"><h2 id="lyrics-title">歌词</h2><button type="button" id="follow" aria-pressed="true">跟随中</button></div><div id="lyric-scroll" class="lyric-scroll" tabindex="0" role="region" aria-labelledby="lyrics-title"><p id="lyric-empty" class="lyric-empty">播放一首音乐，歌词会在这里出现。</p><ol id="lyrics" aria-label="歌曲歌词"></ol></div><p id="lyric-note" class="lyric-note">歌词由当前车机音源提供</p></section>
+      </div>
+    </section>
+    <section class="playlist-panel" aria-labelledby="playlist-title"><div class="list-heading"><h2 id="playlist-title">当前播放列表</h2><span id="playlist-count">等待车机上报</span></div><ol id="playlist"><li class="empty-list">车机尚未提供播放列表。</li></ol></section>
+    <footer>音乐从车辆音响播放。封面与歌词取自车机，本页不下载或播放音乐文件。<a href="/">返回连接与协议</a></footer>
+  </main>
+</body></html>

@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package control;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "ControlProtos";
+option java_multiple_files = false;
+
+// 控制信令主消息
+message ControlPacket {
+  // 信令类型
+  enum Type {
+    TYPE_UNKNOWN = 0;
+    TYPE_HEARTBEAT = 1;
+    TYPE_HEARTBEAT_RESP = 2;
+    TYPE_CLIENT_LEAVE = 3;   // 客户端 → 服务端：客户端主动离开
+    TYPE_HANDSHAKE = 4;
+    TYPE_HANDSHAKE_RESP = 5;
+    TYPE_DISCONNECT = 6;     // 服务端 → 客户端：服务端主动断开/关闭
+    TYPE_EXTENDED = 127; // 0x7F
+  }
+
+  // 标志位
+  message Flags {
+    bool broadcast = 1;
+  }
+
+  Type type = 1;
+  Flags flags = 2;
+  int32 error_code = 3;
+  int32 sequence = 4;   // 控制帧序号
+  int64 timestamp = 5; // 时间戳
+  string src_id = 6;   // 发送者 id
+  string dst_id = 7;   // 目标 id
+
+  // 载荷：根据 type 分发
+  oneof payload {
+    ExtendedCommand extended = 10;
+    HeartbeatData heartbeat = 11;
+    ClientLeaveData client_leave = 12;
+    Handshake handshake = 13;
+    HandshakeResp handshakeResp = 14;
+    DisconnectData disconnect = 15;
+  }
+}
+
+// 心跳
+message HeartbeatData {
+
+}
+
+// 通用键值对
+message CapabilityEntry {
+  string key = 1;
+  oneof value {
+    bool bool_value = 2;
+    int32 int32_value = 3;
+    int64 int64_value = 4;
+    string string_value = 5;
+    bytes bytes_value = 6;
+    // float, double, 或自定义 message
+  }
+}
+
+// 握手数据
+message Handshake {
+  string client_id = 1;
+  int32 client_protocol_version = 2;
+  string client_version = 3;
+  repeated CapabilityEntry capabilities = 4;
+}
+
+// 握手响应
+message HandshakeResp {
+  string server_id = 1;
+  int32 server_protocol_version = 2;
+  string server_version = 3;
+  repeated CapabilityEntry capabilities = 4;
+}
+
+// 客户端主动离开（客户端 → 服务端）
+message ClientLeaveData {
+  string target_device_id = 1;
+  string reason = 2;
+  int32 error_code = 3;   // 客户端断开原因码，复用 MisCastErrorCode
+}
+
+// 断连通知（服务端 → 客户端）
+message DisconnectData {
+  int32 error_code = 1;   // 服务端断开原因码，复用 MisCastErrorCode
+  string reason = 2;      // 可读原因描述
+}
+
+// 扩展命令
+message ExtendedCommand {
+  string command_type = 1;
+  bytes payload = 2; // 序列化后的 protobuf 消息
+}

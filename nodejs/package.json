@@ -1,0 +1,22 @@
+{
+  "name": "xiaomi-pad-protocol-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": "./src/index.js",
+  "scripts": {
+    "lab": "node lab/server.js",
+    "test": "node --test",
+    "catalog": "node ../scripts/schema-catalog.mjs",
+    "discover": "node src/cli.js discover",
+    "decode": "node src/cli.js decode"
+  },
+  "dependencies": {
+    "multicast-dns": "7.2.5",
+    "protobufjs": "8.8.1",
+    "yauzl": "3.4.0"
+  }
+}

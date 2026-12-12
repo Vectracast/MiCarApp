@@ -1,0 +1,200 @@
+syntax = "proto3";
+
+package videocodec;
+
+option java_package = "com.xiaomi.mis.cast";
+option java_outer_classname = "VideoStreamConfig";
+option java_multiple_files = false;
+
+// 视频编码格式
+enum VideoCodec {
+  VIDEO_CODEC_UNKNOWN = 0;
+  H264 = 1;
+  H265 = 2;
+  VP8 = 3;
+  VP9 = 4;
+  AV1 = 5;
+  MPEG4 = 6;
+}
+
+// H264/H265 Profile
+enum VideoProfile {
+  PROFILE_UNKNOWN = 0;
+  PROFILE_BASELINE = 1;
+  PROFILE_MAIN = 2;
+  PROFILE_HIGH = 3;
+  PROFILE_CONSTRAINED_BASELINE = 4;
+  PROFILE_CONSTRAINED_HIGH = 5;
+  // H265 Profiles
+  PROFILE_MAIN10 = 6;
+  PROFILE_MAIN_STILL_PICTURE = 7;
+}
+
+// H264/H265 Level
+enum VideoLevel {
+  LEVEL_UNKNOWN = 0;
+  H264_1 = 1;
+  H264_1B = 2;
+  H264_1_1 = 3;
+  H264_1_2 = 4;
+  H264_1_3 = 5;
+  H264_2 = 6;
+  H264_2_1 = 7;
+  H264_2_2 = 8;
+  H264_3 = 9;
+  H264_3_1 = 10;
+  H264_3_2 = 11;
+  H264_4 = 12;
+  H264_4_1 = 13;
+  H264_4_2 = 14;
+  H264_5 = 15;
+  H264_5_1 = 16;
+  H264_5_2 = 17;
+  // H265 Levels
+  H265_1 = 50;
+  H265_2 = 51;
+  H265_2_1 = 52;
+  H265_3 = 53;
+  H265_3_1 = 54;
+  H265_4 = 55;
+  H265_4_1 = 56;
+  H265_5 = 57;
+  H265_5_1 = 58;
+  H265_5_2 = 59;
+  H265_6 = 60;
+  H265_6_1 = 61;
+  H265_6_2 = 62;
+}
+
+// 码率控制模式
+enum BitrateMode {
+  BITRATE_MODE_UNKNOWN = 0;
+  CBR = 1;        // 固定码率
+  VBR = 2;        // 可变码率
+  CQ = 3;         // 恒定质量
+}
+
+// 视频质量预设
+enum VideoQualityPreset {
+  QUALITY_UNKNOWN = 0;
+  VERY_LOW = 1;   // 极低质量
+  LOW = 2;        // 低质量
+  MEDIUM = 3;     // 中等质量
+  HIGH = 4;       // 高质量
+  VERY_HIGH = 5;  // 极高质量
+  ULTRA = 6;      // 超高质量
+}
+
+// 视频分辨率
+message VideoResolution {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+// 帧率配置
+message FrameRate {
+  int32 numerator = 1;   // 分子
+  int32 denominator = 2; // 分母
+
+  // 获取浮点帧率
+  double value = 3;
+}
+
+// GOP (Group of Pictures) 配置
+message GOPConfig {
+  int32 gop_size = 1;           // GOP大小（帧数）
+  int32 idr_interval = 2;       // IDR帧间隔
+}
+
+// 码率配置
+message BitrateConfig {
+  int32 target_bitrate = 1;     // 目标码率 (bps)
+  int32 max_bitrate = 2;        // 最大码率 (bps)
+  int32 min_bitrate = 3;        // 最小码率 (bps)
+  BitrateMode mode = 4;         // 码率控制模式
+  int32 buffer_size = 5;        // 码率控制缓冲区大小
+}
+
+// 视频编码参数
+message VideoEncodeParams {
+  VideoCodec codec = 1;                 // 编码格式
+  VideoProfile profile = 2;             // Profile
+  VideoLevel level = 3;                 // Level
+  VideoResolution resolution = 4;       // 分辨率
+  FrameRate frame_rate = 5;             // 帧率
+  BitrateConfig bitrate = 6;            // 码率配置
+  GOPConfig gop_config = 7;             // GOP配置
+
+  // 高级参数
+  int32 qp_min = 8;                     // 最小QP
+  int32 qp_max = 9;                     // 最大QP
+  int32 qp_init = 10;                   // 初始QP
+  bool enable_cabac = 11;               // 是否启用CABAC
+  bool enable_deblocking = 12;          // 是否启用去块滤波
+  int32 slice_count = 13;               // 分片数量
+
+  // 性能相关
+  VideoQualityPreset quality_preset = 14; // 质量预设
+  int32 complexity = 15;                // 编码复杂度 (0-100)
+  bool low_latency = 16;                // 低延迟模式
+  bool real_time = 17;                  // 实时编码模式
+
+  // CSD
+  bytes csd_0 = 30;                     // SPS数据
+  bytes csd_1 = 31;                     // PPS数据
+  bytes csd_2 = 32;
+
+  map<string, string> extras = 100;     // 扩展参数
+}
+
+// 视频解码参数
+message VideoDecodeParams {
+  VideoCodec codec = 1;                 // 解码格式
+  VideoProfile profile = 2;             // Profile
+  VideoLevel level = 3;                 // Level
+  VideoResolution max_resolution = 4;   // 最大支持分辨率
+  FrameRate max_frame_rate = 5;         // 最大支持帧率
+  int32 max_bitrate = 6;                // 最大支持码率
+
+  // 解码能力
+  repeated VideoCodec supported_codecs = 7;     // 支持的编码格式
+  repeated VideoProfile supported_profiles = 8; // 支持的Profile
+  repeated VideoLevel supported_levels = 9;     // 支持的Level
+
+  // 硬件加速
+  bool hardware_accelerated = 10;       // 是否支持硬件加速
+  repeated string hw_decoders = 11;     // 支持的硬件解码器列表
+
+  // 性能参数
+  int32 max_concurrent_instances = 12;  // 最大并发实例数
+  bool secure_decode = 13;              // 是否支持安全解码
+
+  map<string, string> extras = 100;     // 扩展参数
+}
+
+// 视频配置请求
+message VideoConfigRequest {
+  oneof config_type {
+    VideoEncodeParams encode_params = 1;
+    VideoDecodeParams decode_params = 2;
+  }
+}
+
+// 视频配置响应
+message VideoConfigResponse {
+  int32 error_code = 1;
+  string error_message = 2;
+
+  oneof result {
+    VideoEncodeParams encode_result = 3;
+    VideoDecodeParams decode_result = 4;
+  }
+}
+
+// 统一的视频配置消息
+message VideoConfigMessage {
+  oneof message_type {
+    VideoConfigRequest request = 1;
+    VideoConfigResponse response = 2;
+  }
+}

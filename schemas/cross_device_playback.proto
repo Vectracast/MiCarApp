@@ -1,0 +1,146 @@
+syntax = "proto3";
+
+package com.xiaomi.mis.cast.common.proto;
+
+option java_multiple_files = true;
+option java_package = "com.xiaomi.mis.cast.common.proto";
+
+// 跨端播放控制命令类型
+enum PlaybackCommandType {
+  UNKNOWN = 0;
+  PREPARE = 1;       // 准备开始（进入buffering状态）
+  START = 2;         // 开始播放（携带起始pts）
+  PAUSE = 3;         // 暂停播放
+  RESUME = 4;        // 恢复播放
+  SEEK = 5;          // 跳转（请求）
+  SEEK_CONFIRM = 6;  // 跳转确认（带目标pts基数）
+  STOP = 7;          // 停止播放
+  BUFFER_STATUS = 8; // 缓冲状态上报（Client -> Server）
+  CONTROL_REQUEST = 9; // Client到Server的播控请求
+  LOOPING = 10;      // 循环播放控制
+  MEDIA_INFO = 11;   // 媒体信息（解码器参数协商）
+  RENDER_PROGRESS = 12; // 渲染进度同步（Server -> Client）
+}
+
+// 准备命令
+message PrepareCommand {
+  int32 target_buffer_frames = 1;  // 目标缓冲帧数
+  int32 min_buffer_frames = 2;     // 最小起播帧数（阈值）
+  int32 wait_timeout_ms = 3;       // Server端等待Client的最大毫秒数
+  bool enable_status_report = 4;   // 是否需要Client上报buffer状态
+}
+
+// 开始播放命令（核心同步信令）
+message StartCommand {
+  int64 base_time_ms = 1;       // 起播基准时间（Server本地时间）
+  int64 start_pts_us = 2;       // 起始帧的PTS（微秒）
+  int64 frame_interval_us = 3;  // 帧间隔（微秒）
+  int32 server_buffered_frames = 4; // Server实际buffered帧数
+  bool looping = 5;             // 是否循环播放
+}
+
+// 暂停命令
+message PauseCommand {
+  int64 pause_time_ms = 1;      // 暂停发起时间
+  int64 paused_pts_us = 2;      // 暂停时的帧PTS（微秒）
+  int64 base_time_ms = 3;       // 当前播放基准时间
+}
+
+// 恢复命令
+message ResumeCommand {
+  int64 resume_time_ms = 1;   // 恢复发起时间
+}
+
+// 跳转命令（请求）
+message SeekCommand {
+  int64 target_pts_us = 1;      // 目标PTS（微秒）
+  int64 seek_time_ms = 2;       // 发起跳转时间
+}
+
+// 跳转确认
+message SeekConfirmCommand {
+  int64 new_base_pts_us = 1;       // 新的基准PTS（微秒）
+  int64 new_base_time_ms = 2;      // 新的基准时间（Server本地时间）
+  int64 frame_interval_us = 3;     // 帧间隔（微秒）
+}
+
+// 缓冲状态上报
+message BufferStatus {
+  int32 buffered_frames = 1;       // 已缓冲帧数
+  int32 buffer_health = 2;         // 缓冲健康度（0-100）
+  int64 last_received_pts_ms = 3;  // 最后接收到的帧PTS
+  int32 client_performance_level = 4; // 客户端性能级别 0=弱, 1=普通, 2=强
+}
+
+// 停止播放命令
+message StopCommand {
+  int64 stop_time_ms = 1;       // 停止发起时间
+}
+
+// Client到Server的播控请求
+enum ControlAction {
+  ACTION_UNKNOWN = 0;
+  ACTION_START = 1;   // 开始播放
+  ACTION_PAUSE = 2;   // 暂停播放
+  ACTION_RESUME = 3;  // 恢复播放
+  ACTION_STOP = 4;    // 停止播放
+  ACTION_SEEK = 5;    // 跳转
+}
+
+message ControlRequest {
+  ControlAction action = 1;      // 控制动作
+  int64 seek_position_ms = 2;     // 跳转位置（仅SEEK时使用）
+  int64 request_time_ms = 3;      // 请求发起时间
+}
+
+// 时钟跳变通知
+message ClockJumpNotification {
+  int64 jump_ms = 1;              // 跳变幅度（毫秒）
+  int64 new_baseline_time_ms = 2;  // 新的基准时间（Server本地时间）
+}
+
+// 循环播放控制
+message LoopingCommand {
+  bool looping = 1;               // 是否循环播放
+}
+
+// 媒体信息命令（解码器参数协商）
+message MediaInfoCommand {
+  string mime = 1;           // MIME类型: video/avc, video/hevc
+  int32 width = 2;           // 视频宽度
+  int32 height = 3;          // 视频高度
+  int32 frame_rate = 4;      // 帧率
+  bytes sps = 5;             // SPS (csd-0)
+  bytes pps = 6;             // PPS (csd-1)
+  int64 duration_us = 7;     // 视频总时长(微秒)
+}
+
+// 渲染进度同步命令
+message RenderProgressCommand {
+  int64 source_rendered_pts_us = 1;  // Server端当前渲染的帧PTS（微秒）
+  int64 source_time_ms = 2;          // Server端系统时间（毫秒）
+}
+
+// 统一命令封装
+message PlaybackCommand {
+  PlaybackCommandType type = 1;        // 命令类型
+  uint64 sequence_id = 2;              // 序列号（唯一标识）
+  string sender_id = 3;                // 发送端ID
+  int64 timestamp_ms = 4;              // 命令时间戳（Server本地时间）
+
+  oneof payload {
+    PrepareCommand prepare = 10;
+    StartCommand start = 11;
+    PauseCommand pause = 13;
+    ResumeCommand resume = 14;
+    SeekCommand seek = 15;
+    SeekConfirmCommand seek_confirm = 16;
+    StopCommand stop = 17;
+    BufferStatus buffer_status = 18;
+    ControlRequest control_request = 19; // Client到Server的播控请求
+    ClockJumpNotification clock_jump = 20; // 时钟跳变通知
+    LoopingCommand looping = 21;       // 循环播放控制
+    MediaInfoCommand media_info = 22;  // 媒体信息（解码器参数）
+    RenderProgressCommand render_progress = 23; // 渲染进度同步
+  }
+}
