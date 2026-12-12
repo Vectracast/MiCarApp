@@ -9,6 +9,13 @@ struct Track: Identifiable, Equatable {
 typealias ObjectMap = [String: Any]
 
 @MainActor final class Player: ObservableObject {
+  enum Launch: Equatable {
+    case connecting, confirmVehicle
+    case failed(String)
+    case ready
+  }
+  @Published private(set) var launch = Launch.connecting
+  private var rediscoveredAtLaunch = false
   @Published var pausedRetry = false
   @Published var state = "等待配对"
   @Published var title = ""
@@ -184,6 +191,9 @@ typealias ObjectMap = [String: Any]
   private var browser: CarDiscovery?
   func scan() {
     guard !searching, !online, link == nil else { return }
+    if launch != .ready {
+      launch = .connecting
+    }
     retry?.cancel()
     searching = true
     found = nil
@@ -197,7 +207,23 @@ typealias ObjectMap = [String: Any]
       self.searching = false
       self.discoveryStatus = status
       self.found = result
-      guard let p = self.profile, !self.preview, !self.pausedRetry else { return }
+      if !self.preview, self.launch != .ready {
+        if result == nil {
+          self.pausedRetry = stop
+          self.state = status
+          self.launch = .failed(status)
+          return
+        }
+        if self.profile == nil {
+          self.launch = .confirmVehicle
+          return
+        }
+      }
+      guard let p = self.profile, !self.preview else { return }
+      guard !self.pausedRetry else {
+        if self.launch == .connecting { self.launch = .failed(self.state) }
+        return
+      }
       if let result, result.fingerprint == p.pin {
         self.profile = Profile(
           host: result.host, port: p.port, fingerprint: p.pin, signature: p.signature, relay: false)
@@ -212,6 +238,7 @@ typealias ObjectMap = [String: Any]
     search.start(pin: profile?.pin, testProfile: profile)
   }
   func open() {
+    guard launch == .connecting || launch == .ready else { return }
     returnToSong += 1
     if preview { return }
     guard !pausedRetry, !searching else { return }
@@ -244,6 +271,16 @@ typealias ObjectMap = [String: Any]
       self.pausedRetry = self.link?.stopRetry == true
       self.stop()
       self.state = reason
+      if self.launch == .connecting {
+        // A saved address can change. Allow one discovery pass before asking the user.
+        if !self.pausedRetry, profile.port == 46666, !self.rediscoveredAtLaunch {
+          self.rediscoveredAtLaunch = true
+          self.scan()
+        } else {
+          self.launch = .failed(reason)
+        }
+        return
+      }
       guard !self.pausedRetry else { return }
       let delay = self.backoff
       self.backoff = min(20, delay * 2)
@@ -282,7 +319,7 @@ typealias ObjectMap = [String: Any]
     vehicleOrder.removeAll()
     vehicleTargets.removeAll()
     vehicleConfirmedAt.removeAll()
-    vehicleSyncTimeouts.values.forEach { $0.cancel() }
+    for timeout in vehicleSyncTimeouts.values { timeout.cancel() }
     vehicleSyncTimeouts.removeAll()
     vehiclePolls = 0
     busy = false
@@ -295,6 +332,9 @@ typealias ObjectMap = [String: Any]
   }
   func reconnect() {
     stop()
+    launch = .connecting
+    rediscoveredAtLaunch = false
+    if profile == nil { found = nil }
     preview = false
     pausedRetry = false
     backoff = 1
@@ -390,6 +430,7 @@ typealias ObjectMap = [String: Any]
           did = id
           awaitingDevice?.cancel()
           online = true
+          launch = .ready
           connectedAt = Date()
           backoff = 1
           state = profile?.host == "127.0.0.1" ? "模拟车机" : "车机直连"
@@ -627,6 +668,7 @@ typealias ObjectMap = [String: Any]
     stop()
     resetSong()
     preview = true
+    launch = .ready
     canControl = true
     state = "本地演示"
     connectedAt = Date()

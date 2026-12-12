@@ -18,6 +18,10 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 | --- | --- |
 | ![竖屏歌词与系统侧栏](docs/screenshots/music-portrait.png) | ![半折叠唱片与封面列表](docs/screenshots/music-folded.png) |
 
+| 启动并连接 | 连接失败后选择 | 首页与底部播放器 |
+| --- | --- | --- |
+| ![全屏连接](docs/screenshots/startup.png) | ![连接失败时询问是否演示](docs/screenshots/connection-failure.png) | ![首页控制与底部音乐](docs/screenshots/home.png) |
+
 ## 音乐卡片能做什么
 
 - 同步车机当前歌曲、歌手、专辑封面、播放进度和播放列表。
@@ -31,7 +35,7 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 
 ## 使用方式
 
-源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.2) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
+源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.3) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
 
 1. 在 Mac 上用 Xcode 打开 [RoadLyrics.xcodeproj](ios/RoadLyrics.xcodeproj)。真机安装需自行配置开发者签名；目前验证以模拟器为主。
 2. 让 iPhone 加入车机热点，允许 App 访问本地网络。

@@ -9,8 +9,10 @@
         if pausedRetry { break }
         do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
       }
-      let passed = pausedRetry && !online && !canControl && state.contains("没有有效的会话标识")
-      let result = passed ? "PASS 空授权回复阻止订阅和重试" : "FAIL 拒绝流程 " + state
+      let passed =
+        pausedRetry && !online && !canControl && !preview && launch == .failed(state)
+        && state.contains("没有有效的会话标识")
+      let result = passed ? "PASS 启动授权失败后等待用户选择，未自动演示、订阅或重试" : "FAIL 拒绝流程 " + state
       try? result.write(to: report, atomically: true, encoding: .utf8)
     }
 
@@ -30,6 +32,7 @@
       var result = ""
       do {
         try await wait("读取并匹配模拟车机指纹") { found != nil && found?.fingerprint == profile?.pin }
+        try await wait("启动成功后进入正常界面") { online && launch == .ready && !preview }
         try await wait("音乐订阅和封面歌词") {
           profile?.host == "127.0.0.1" && online && !preview && trackID == "demo-road"
             && queue.count == 3 && artwork != nil && !lyrics.isEmpty && clock.playing

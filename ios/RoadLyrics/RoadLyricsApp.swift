@@ -2,84 +2,120 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main struct RoadLyricsApp: App {
-  @StateObject var player = Player()
+  @StateObject private var player = Player()
+  var body: some Scene {
+    WindowGroup { RoadLyricsRoot(player: player) }
+  }
+}
+
+private struct RoadLyricsRoot: View {
+  @ObservedObject var player: Player
   @Environment(\.scenePhase) var scene
   @State private var pairing = false
   @State private var musicOpen = false
   @State private var musicPairing = false
   @State private var started = false
-  var body: some Scene {
-    WindowGroup {
-      VehicleHome(player: player, pairing: $pairing, musicOpen: $musicOpen)
+  @State private var wantsLyrics = false
+
+  private func requestLyrics() {
+    UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
+    pairing = false
+    wantsLyrics = true
+    guard started else { return }
+    if player.preview || (player.launch == .ready && !player.online) {
+      player.reconnect()
+    } else if case .failed = player.launch {
+      player.reconnect()
+    } else if player.online {
+      player.open()
+      showRequestedLyrics()
+    }
+  }
+  private func showRequestedLyrics() {
+    guard wantsLyrics, player.isLive, !pairing else { return }
+    wantsLyrics = false
+    musicOpen = true
+  }
+
+  var body: some View {
+    ZStack {
+      if player.launch == .ready {
+        VehicleHome(player: player, pairing: $pairing, musicOpen: $musicOpen)
+      } else {
+        LaunchView(player: player, pairing: $pairing)
+      }
+    }
+    .preferredColorScheme(.dark)
+    .onReceive(NotificationCenter.default.publisher(for: .showCarLyrics)) { _ in
+      requestLyrics()
+    }
+    .onOpenURL { url in
+      guard url.scheme == "roadlyrics", url.host == "lyrics" else { return }
+      requestLyrics()
+    }
+    .onChange(of: player.launch) { _, phase in
+      if phase == .ready {
+        showRequestedLyrics()
+      } else if musicOpen {
+        wantsLyrics = true
+        musicOpen = false
+      }
+    }
+    .sheet(isPresented: $pairing, onDismiss: showRequestedLyrics) { Pairing(player: player) }
+    .fullScreenCover(isPresented: $musicOpen) {
+      NowPlaying(player: player, pairing: $musicPairing) { musicOpen = false }
         .preferredColorScheme(.dark)
-        .onReceive(NotificationCenter.default.publisher(for: .showCarLyrics)) { _ in
-          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
-          pairing = false
-          musicOpen = true
-          if player.preview { player.reconnect() } else { player.open() }
+        .sheet(isPresented: $musicPairing) { Pairing(player: player) }
+    }
+    .onAppear {
+      guard !started else { return }
+      started = true
+      wantsLyrics = wantsLyrics || UserDefaults.standard.bool(forKey: "openLyricsOnLaunch")
+      UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
+      #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-previewLyrics") {
+          wantsLyrics =
+            wantsLyrics || ProcessInfo.processInfo.arguments.contains("-previewPlayer")
+          player.demo()
+          return
         }
-        .onOpenURL { url in
-          guard url.scheme == "roadlyrics", url.host == "lyrics" else { return }
-          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
-          pairing = false
-          musicOpen = true
-          if player.preview { player.reconnect() } else { player.open() }
-        }
-        .sheet(isPresented: $pairing) { Pairing(player: player) }
-        .fullScreenCover(isPresented: $musicOpen) {
-          NowPlaying(player: player, pairing: $musicPairing) { musicOpen = false }
-            .preferredColorScheme(.dark)
-            .sheet(isPresented: $musicPairing) { Pairing(player: player) }
-        }
-        .onAppear {
-          guard !started else { return }
-          started = true
-          let requested = UserDefaults.standard.bool(forKey: "openLyricsOnLaunch")
-          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
-          if requested { musicOpen = true }
-          #if DEBUG && targetEnvironment(simulator)
-            if ProcessInfo.processInfo.arguments.contains("-previewLyrics") {
-              player.demo()
-              musicOpen = requested || ProcessInfo.processInfo.arguments.contains("-previewPlayer")
-              return
-            }
-            if ProcessInfo.processInfo.arguments.contains("-importTest") {
-              let url = URL.documentsDirectory.appending(path: "demo.roadlyrics")
-              defer { try? FileManager.default.removeItem(at: url) }
-              guard let p = try? Profile.decode(Data(contentsOf: url)), p.host == "127.0.0.1" else {
-                player.profile = nil
-                return
-              }
-              player.profile = p
-              if ProcessInfo.processInfo.arguments.contains("-checkDenied") {
-                Task { await player.checkDenied() }
-              }
-              if ProcessInfo.processInfo.arguments.contains("-checkMusic") {
-                player.scan()
-                Task { await player.checkMock() }
-              }
-            }
-          #endif
-          player.open()
-        }
-        .onChange(of: scene) { _, value in
-          if value == .active {
-            #if DEBUG && targetEnvironment(simulator)
-              if ProcessInfo.processInfo.arguments.contains("-importTest")
-                && player.profile?.host != "127.0.0.1"
-              {
-                return
-              }
-              if ProcessInfo.processInfo.arguments.contains("-previewLyrics") && !player.isLive {
-                return
-              }
-            #endif
-            player.open()
-          } else if value == .background && !player.preview {
-            player.stop()
-            if !player.pausedRetry { player.state = "等待重新连接" }
+        if ProcessInfo.processInfo.arguments.contains("-importTest") {
+          let url = URL.documentsDirectory.appending(path: "demo.roadlyrics")
+          defer { try? FileManager.default.removeItem(at: url) }
+          guard let p = try? Profile.decode(Data(contentsOf: url)), p.host == "127.0.0.1" else {
+            player.profile = nil
+            return
+          }
+          player.profile = p
+          if ProcessInfo.processInfo.arguments.contains("-checkDenied") {
+            Task { await player.checkDenied() }
+          }
+          if ProcessInfo.processInfo.arguments.contains("-checkMusic") {
+            player.scan()
+            Task { await player.checkMock() }
           }
         }
+      #endif
+      player.open()
+    }
+    .onChange(of: scene) { _, value in
+      guard started else { return }
+      if value == .active {
+        #if DEBUG && targetEnvironment(simulator)
+          if ProcessInfo.processInfo.arguments.contains("-importTest")
+            && player.profile?.host != "127.0.0.1"
+          {
+            return
+          }
+          if ProcessInfo.processInfo.arguments.contains("-previewLyrics") && !player.isLive {
+            return
+          }
+        #endif
+        if !player.preview { player.open() }
+      } else if value == .background && !player.preview {
+        player.stop()
+        if !player.pausedRetry { player.state = "等待重新连接" }
+      }
     }
   }
 }
@@ -153,14 +189,6 @@ struct Pairing: View {
           Text("在快捷指令中添加个人自动化，选择加入该 Wi-Fi 时立即运行，操作选「显示车载歌词」。")
           Text("也可以选择「打开 App」，然后选「随行歌词」。")
           Text("首次连接请允许访问本地网络。锁屏时可能需要先解锁。")
-        }
-        Section {
-          Button("体验模拟歌词") {
-            player.demo()
-            dismiss()
-          }
-        } footer: {
-          Text("模拟模式不会向车机发送命令。")
         }
       }.navigationTitle("连接与自动化").navigationBarTitleDisplayMode(.inline)
         .toolbar { Button("完成") { dismiss() } }

@@ -1,110 +1,199 @@
 import SwiftUI
 
+extension EnvironmentValues {
+  fileprivate var hasVehicleSideBar: Bool {
+    if #available(iOS 27.1, *) { return toolbarVerticalEdge != nil }
+    return false
+  }
+}
+
 struct VehicleHome: View {
   @ObservedObject var player: Player
   @Binding var pairing: Bool
   @Binding var musicOpen: Bool
-  private var active: Bool { player.online || player.preview }
-  private let mint = Color(red: 0.45, green: 0.96, blue: 0.62)
-  private let gold = Color(red: 1, green: 0.76, blue: 0.29)
   var body: some View {
     NavigationStack {
-      GeometryReader { g in
-        let columns = g.size.width > 850 ? 4 : g.size.width > 580 ? 3 : 2
+      VehicleDashboard(player: player, pairing: $pairing, musicOpen: $musicOpen)
+    }.statusBarHidden(false).tint(.white).foregroundStyle(.white).transaction { $0.animation = nil }
+  }
+}
+
+private struct VehicleDashboard: View {
+  @Environment(\.hasVehicleSideBar) private var sideBar
+  @ObservedObject var player: Player
+  @Binding var pairing: Bool
+  @Binding var musicOpen: Bool
+  @State private var details = false
+  private var active: Bool { player.isLive }
+  private let mint = Color(red: 0.34, green: 0.93, blue: 0.76)
+  private let ice = Color(red: 0.38, green: 0.8, blue: 1)
+  private let gold = Color(red: 1, green: 0.75, blue: 0.39)
+  private let muted = Color(white: 0.64)
+  var body: some View {
+    GeometryReader { g in
+      let wide = g.size.width >= 700
+      let rail = sideBar && g.size.height >= 500
+      let roomy = g.size.height >= (wide ? 550 : 708)
+      let gap: CGFloat = roomy ? (g.size.height < (wide ? 576 : 746) ? 10 : 16) : 13
+      let edge: CGFloat = g.size.width > 500 ? 24 : 16
+      VStack(spacing: 0) {
         ScrollView {
-          VStack(alignment: .leading, spacing: 24) {
+          VStack(spacing: gap) {
             header
-            LazyVGrid(
-              columns: Array(repeating: GridItem(.flexible(), spacing: 22), count: columns),
-              alignment: .leading, spacing: 26
-            ) {
-              module { vehicle }
-              module { temperature }
-              module { climate }
-              module { audio }
-              module { seats }
-              module { ventilation }
-              module { session }
-              module { playback }
-            }
-            if player.vehicleMessage.contains("未") {
-              Text(player.vehicleMessage).font(.footnote).foregroundStyle(.orange)
-            }
             if !active {
-              Text(player.searching ? player.discoveryStatus : player.state).font(.footnote)
-                .foregroundStyle(.gray)
-              HStack {
-                Button("连接设置") { pairing = true }.buttonStyle(.bordered)
-                Button("体验演示") { player.demo() }.buttonStyle(.bordered)
+              Button {
+                player.reconnect()
+              } label: {
+                Label(
+                  player.searching ? player.discoveryStatus : player.state,
+                  systemImage: "arrow.clockwise"
+                )
+                .font(.subheadline).frame(maxWidth: .infinity).padding(8)
+              }.foregroundStyle(gold)
+            }
+            if !rail { statusStrip(roomy) }
+            if !rail && (details || roomy) { connectionDetails }
+            let columns = wide ? 4 : 2
+            LazyVGrid(
+              columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns),
+              spacing: gap
+            ) {
+              module("媒体音量", "speaker.wave.2.fill", mint) { media }
+              module("空调与风量", "fan.fill", ice) { climate }
+              module("后排座椅", "person.2.fill", gold) { seats(wide) }
+              module("送风状态", "wind", ice) { ventilation(wide) }
+            }
+            if rail {
+              if details {
+                Button {
+                  details = false
+                } label: {
+                  connectionDetails
+                }
+                .buttonStyle(.plain).accessibilityHint("收起连接详情")
+              } else {
+                summary
               }
             }
-          }.padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 25)
-        }.scrollIndicators(.hidden)
-      }
-      .background(Color.black.ignoresSafeArea())
-      .safeAreaInset(edge: .bottom, spacing: 0) {
-        miniPlayer.padding(.horizontal, 14).padding(.bottom, 9)
-      }
-      .navigationBarTitleDisplayMode(.inline).toolbarBackground(.hidden, for: .navigationBar)
-      .toolbar {
-        ToolbarItem(placement: .topBarLeading) {
-          Button {
-            player.refreshVehicle()
-          } label: {
-            Label("刷新车辆状态", systemImage: "arrow.clockwise")
-          }.disabled(!player.online)
-        }
-        ToolbarItem(placement: .topBarTrailing) {
-          Button {
-            pairing = true
-          } label: {
-            Label("连接与自动化", systemImage: "gearshape")
+            if player.vehicleMessage.contains("未") {
+              Text(player.vehicleMessage).font(.footnote).foregroundStyle(gold)
+            }
           }
+          .padding(.top, 10).padding(.bottom, gap)
+        }
+        .scrollIndicators(.hidden)
+        .clipped()
+        miniPlayer.padding(.top, 6).padding(.bottom, 9)
+      }
+      .padding(.horizontal, edge)
+      .frame(maxWidth: 1080).frame(maxWidth: .infinity)
+      .toolbar {
+        if #available(iOS 27.1, *), rail {
+          sideMetric("电源", "13.9.1", (value("13.9.1") ?? 0) > 0 ? mint : muted)
+          ToolbarSpacer(.flexible, placement: .bottomBar)
+          sideMetric("车内", "7.2.1", ice)
+          ToolbarSpacer(.flexible, placement: .bottomBar)
+          sideMetric("车外", "7.2.2", gold)
         }
       }
-    }.tint(.white).foregroundStyle(.white).transaction { $0.animation = nil }
+    }
+    .background(Color.black.ignoresSafeArea())
+    .navigationBarTitleDisplayMode(.inline).toolbarBackground(.hidden, for: .navigationBar)
+    .toolbar {
+      ToolbarItem(placement: .topBarLeading) {
+        Button {
+          player.refreshVehicle()
+        } label: {
+          Label("刷新车辆状态", systemImage: "arrow.clockwise")
+        }.disabled(!player.online)
+      }
+      ToolbarItem(placement: .topBarTrailing) {
+        Button {
+          pairing = true
+        } label: {
+          Label("连接与自动化", systemImage: "gearshape")
+        }
+      }
+    }
+  }
+  @available(iOS 27.1, *)
+  private func sideMetric(_ name: String, _ iid: String, _ color: Color) -> some ToolbarContent {
+    ToolbarItem(placement: .bottomBar) {
+      Button {
+        details.toggle()
+      } label: {
+        VStack(spacing: 5) {
+          Text(name).font(.system(size: 12, weight: .medium)).foregroundStyle(muted)
+          Text(text(iid)).font(.system(size: 17, weight: .semibold, design: .rounded))
+            .foregroundStyle(color).monospacedDigit().lineLimit(1).minimumScaleFactor(0.65)
+        }.frame(width: 46, height: 48).contentShape(Rectangle())
+      }.buttonStyle(.plain)
+        .accessibilityLabel(name + text(iid)).accessibilityHint("显示或收起连接与温度趋势")
+    }.sharedBackgroundVisibility(.hidden).axisBehavior(.verticalPreferred)
+  }
+  private var summary: some View {
+    Button {
+      details = true
+    } label: {
+      HStack(spacing: 8) {
+        Image(systemName: "car.fill").foregroundStyle(mint)
+        Text(player.vehicle.name).lineLimit(1)
+        Spacer(minLength: 6)
+        if let date = player.connectedAt {
+          HStack(spacing: 4) {
+            Text(player.preview ? "演示" : "已连接")
+            Text(date, style: .timer).monospacedDigit()
+          }.lineLimit(1).fixedSize(horizontal: true, vertical: false)
+        }
+        Image(systemName: "chevron.down").font(.caption2)
+      }.font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 10)
+        .frame(height: 52).contentShape(Rectangle())
+    }.buttonStyle(.plain)
   }
   private var header: some View {
-    HStack(alignment: .center) {
-      VStack(alignment: .leading, spacing: 5) {
-        Text("随行").font(.system(size: 27, weight: .semibold))
-        Text("车辆 · 座舱 · 音乐").font(.system(size: 10)).foregroundStyle(.gray)
-      }
+    HStack(spacing: 9) {
+      Image("RoadMark").resizable().scaledToFit().frame(width: 31, height: 31)
+        .accessibilityHidden(true)
+      Text("随行").font(.system(size: 24, weight: .semibold)).tracking(1)
       Spacer()
-      VStack(alignment: .trailing, spacing: 6) {
-        HStack(spacing: 5) {
-          Circle().fill(active ? mint : .orange).frame(width: 5, height: 5)
-          Text(player.preview ? "演示模式" : player.online ? "车机直连" : "未连接").font(
-            .system(size: 10, weight: .medium))
-        }
-        TimelineView(.periodic(from: .now, by: 5)) { _ in
-          Text(
-            player.preview
-              ? "DEMO"
-              : player.vehicle.updated.map {
-                (!active ? "上次 " : "同步 ") + $0.formatted(date: .omitted, time: .shortened)
-              } ?? "等待数据"
-          )
-          .font(.system(size: 9, design: .monospaced)).foregroundStyle(.gray)
-        }
+      Button {
+        pairing = true
+      } label: {
+        HStack(spacing: 6) {
+          Circle().fill(player.online ? mint : gold).frame(width: 6, height: 6)
+          Text(player.preview ? "演示模式" : player.online ? "车机直连" : "未连接")
+            .font(.system(size: 12, weight: .medium)).foregroundStyle(.white.opacity(0.8))
+        }.frame(height: 36).contentShape(Rectangle())
+      }.buttonStyle(.plain).accessibilityHint("打开连接设置")
+    }.padding(.horizontal, 4)
+  }
+
+  private func panel<C: View>(@ViewBuilder _ content: () -> C) -> some View {
+    content()
+      .padding(.horizontal, 12).padding(.vertical, 14)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      .background(Color(white: 0.067), in: RoundedRectangle(cornerRadius: 19))
+      .overlay(
+        RoundedRectangle(cornerRadius: 19).strokeBorder(.white.opacity(0.07), lineWidth: 0.75))
+  }
+
+  private func module<C: View>(
+    _ text: String, _ icon: String, _ color: Color,
+    @ViewBuilder content: () -> C
+  ) -> some View {
+    panel {
+      VStack(alignment: .leading, spacing: 9) {
+        title(text, icon, color)
+        content()
       }
     }
-  }
-  private func module<C: View>(@ViewBuilder _ content: () -> C) -> some View {
-    VStack(alignment: .leading, spacing: 9) {
-      content()
-      Spacer(minLength: 0)
-    }
-    .frame(maxWidth: .infinity, alignment: .leading).frame(height: 156).contentShape(Rectangle())
-    .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.09)).frame(height: 0.5) }
   }
   private func title(_ text: String, _ icon: String, _ color: Color) -> some View {
-    HStack(spacing: 5) {
+    HStack(spacing: 6) {
       Image(systemName: icon).foregroundStyle(color)
       Text(text).foregroundStyle(.white.opacity(0.85))
-      Spacer(minLength: 0)
-    }
-    .font(.system(size: 11, weight: .medium)).lineLimit(1)
+    }.font(.system(size: 13, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8).frame(
+      height: 16)
   }
   private func value(_ iid: String) -> Double? { player.vehicle.readings[iid]?.value }
   private func text(_ iid: String) -> String {
@@ -112,42 +201,78 @@ struct VehicleHome: View {
     else { return "—" }
     return metric.display(v)
   }
-  private func number(_ iid: String) -> String {
-    value(iid)?.formatted(.number.precision(.fractionLength(0...1))) ?? "—"
+  private func metric(_ name: String, _ symbol: String, _ color: Color, _ iid: String) -> some View
+  {
+    VStack(alignment: .leading, spacing: 5) {
+      title(name, symbol, color)
+      Text(text(iid))
+        .font(.system(size: iid == "13.9.1" ? 21 : 25, weight: .semibold, design: .rounded))
+        .foregroundStyle(iid == "13.9.1" && (value(iid) ?? 0) > 0 ? mint : .white)
+        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7).frame(height: 29)
+    }.frame(maxWidth: .infinity, alignment: .leading)
   }
-  private var vehicle: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      title(player.vehicle.name, "power", mint)
-      Text(text("13.9.1"))
-        .font(.system(size: 28, weight: .medium, design: .rounded))
-        .foregroundStyle(mint).lineLimit(1).minimumScaleFactor(0.7)
-      Text("车辆电源").font(.system(size: 9)).foregroundStyle(.gray)
+  @ViewBuilder private func statusStrip(_ roomy: Bool) -> some View {
+    let strip = panel {
+      HStack(spacing: 12) {
+        metric("电源", "power", mint, "13.9.1")
+        Divider().frame(height: 34)
+        metric("车内", "thermometer.medium", ice, "7.2.1")
+        Divider().frame(height: 34)
+        metric("车外", "cloud.sun.fill", gold, "7.2.2")
+        if !roomy {
+          Image(systemName: details ? "chevron.up" : "chevron.down")
+            .font(.system(size: 11, weight: .bold)).foregroundStyle(muted)
+        }
+      }.padding(.horizontal, 3)
+    }
+    if roomy {
+      strip
+    } else {
+      Button {
+        details.toggle()
+      } label: {
+        strip
+      }.buttonStyle(.plain)
+        .accessibilityHint("显示或收起连接与温度趋势")
     }
   }
-  private var temperature: some View {
-    VStack(alignment: .leading, spacing: 5) {
-      title("车内温度", "thermometer.medium", .cyan)
-      HStack(alignment: .firstTextBaseline, spacing: 3) {
-        Text(number("7.2.1")).font(.system(size: 28, weight: .medium, design: .rounded))
-          .monospacedDigit()
-        Text("°C").font(.system(size: 10)).foregroundStyle(.gray)
-        Spacer(minLength: 0)
-        Text("外 " + text("7.2.2")).font(.system(size: 10)).foregroundStyle(.cyan)
+  private var connectionDetails: some View {
+    panel {
+      HStack(spacing: 16) {
+        VStack(alignment: .leading, spacing: 6) {
+          title(player.vehicle.name, "car.fill", mint)
+          TimelineView(.periodic(from: .now, by: 1)) { timeline in
+            let seconds =
+              player.connectedAt.map { max(0, Int(timeline.date.timeIntervalSince($0))) } ?? 0
+            Text(String(format: "%02d:%02d", seconds / 60, seconds % 60))
+              .font(.system(size: 23, weight: .medium, design: .rounded)).monospacedDigit()
+          }
+          let count = player.vehicle.readings.values.filter { $0.value != nil }.count
+          Text("已同步 \(count) / \(VehicleState.metrics.count) 项").font(.caption2).foregroundStyle(
+            muted)
+        }.frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 6) {
+          title("车内温度趋势", "waveform.path.ecg", ice)
+          let history = player.vehicle.history["7.2.1"] ?? []
+          if history.compactMap(\.value).count >= 2 {
+            HistoryGraph(samples: history, color: ice).frame(height: 46)
+          } else {
+            Text(active ? "等待下一次采样" : "暂无数据").font(.caption).foregroundStyle(muted).frame(
+              height: 46)
+          }
+        }.frame(maxWidth: .infinity, alignment: .leading)
       }
-      HistoryGraph(samples: player.vehicle.history["7.2.1"] ?? [], color: .cyan).frame(height: 35)
-      historyCaption("7.2.1")
     }
   }
   private var climate: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      title("空调与风量", "fan", gold)
+    VStack(spacing: 6) {
       InlineVehicleStepper(
-        player: player, control: VehicleControl.climate[0], suffix: "°", color: gold)
+        player: player, control: VehicleControl.climate[0], suffix: "°", color: ice)
       InlineVehicleStepper(
-        player: player, control: VehicleControl.climate[1], caption: "风量", color: gold)
-      HStack(spacing: 5) {
-        toggle("AC", control: VehicleControl.climate[2], color: gold)
-        toggle("AUTO", control: VehicleControl.climate[3], color: gold)
+        player: player, control: VehicleControl.climate[1], suffix: " 挡", color: ice)
+      HStack(spacing: 6) {
+        toggle("AC", control: VehicleControl.climate[2], color: ice)
+        toggle("AUTO", control: VehicleControl.climate[3], color: ice)
       }
     }
   }
@@ -157,133 +282,87 @@ struct VehicleHome: View {
       player.setVehicle(control, value: current == 1 ? 0 : 1)
     } label: {
       HStack(spacing: 4) {
-        Circle().fill(current == 1 ? color : .gray).frame(width: 4, height: 4)
-        Text(label).font(.system(size: 9, weight: .medium))
+        Circle().fill(current == 1 ? color : .gray).frame(width: 5, height: 5)
+        Text(label).font(.system(size: 11, weight: .semibold))
       }
-      .frame(maxWidth: .infinity).frame(height: 27).background(
-        current == 1 ? color.opacity(0.16) : .white.opacity(0.055),
-        in: RoundedRectangle(cornerRadius: 7))
+      .frame(maxWidth: .infinity).frame(height: 40)
+      .background(
+        current == 1 ? color.opacity(0.16) : .white.opacity(0.06),
+        in: RoundedRectangle(cornerRadius: 10))
     }.buttonStyle(.plain).disabled(!player.canSetVehicle(control)).accessibilityLabel(
       control.title + (current == 1 ? "已开启" : "已关闭"))
   }
-  private var audio: some View {
-    VStack(alignment: .leading, spacing: 7) {
-      title("媒体音量", "speaker.wave.2", .purple)
-      InlineVolumeControl(player: player)
-    }
-  }
-  private var seats: some View {
-    VStack(alignment: .leading, spacing: 7) {
-      title("后排座椅", "person.2", mint)
-      HStack(spacing: 9) {
-        ForEach(Array(["6.4.2", "6.5.2", "6.6.2"].enumerated()), id: \.offset) { index, iid in
-          VStack(spacing: 5) {
-            let v = value(iid)
-            ZStack {
-              RoundedRectangle(cornerRadius: 10).fill(
-                v == 1 ? mint.opacity(0.18) : .white.opacity(0.055))
-              Image(systemName: v == 1 ? "person.fill" : "person").font(.system(size: 18))
-                .foregroundStyle(v == 1 ? mint : .gray.opacity(0.5))
-            }.frame(height: 44)
-            Text(["左", "中", "右"][index] + " " + text(iid)).font(.system(size: 8)).foregroundStyle(
-              v == 1 ? mint : .gray)
-          }.frame(maxWidth: .infinity)
+  private var media: some View {
+    VStack(spacing: 6) {
+      InlineVolumeControl(player: player, color: mint).frame(height: 94)
+      HStack(spacing: 5) {
+        ForEach(Array(["list.bullet", "repeat.1", "shuffle"].enumerated()), id: \.offset) {
+          i, icon in
+          let control = VehicleControl.audio[1]
+          let selected = player.controlDisplayValue(control) == Double(i)
+          Button {
+            player.setVehicle(control, value: Double(i))
+          } label: {
+            Image(systemName: icon).font(.system(size: 14, weight: .semibold))
+              .frame(maxWidth: .infinity).frame(height: 40)
+              .foregroundStyle(selected ? mint : muted)
+              .background(
+                selected ? mint.opacity(0.16) : .white.opacity(0.06),
+                in: RoundedRectangle(cornerRadius: 10))
+          }.buttonStyle(.plain).disabled(!player.canSetVehicle(control))
+            .accessibilityLabel(["顺序播放", "单曲循环", "随机播放"][i])
+            .accessibilityAddTraits(selected ? .isSelected : [])
         }
       }
+    }
+  }
+  private func seats(_ wide: Bool) -> some View {
+    VStack(spacing: 6) {
       HStack(spacing: 5) {
+        ForEach(Array(["6.4.2", "6.5.2", "6.6.2"].enumerated()), id: \.offset) { index, iid in
+          let occupied = value(iid) == 1
+          VStack(spacing: 5) {
+            Image(systemName: occupied ? "person.fill" : "person")
+              .font(.system(size: 17)).foregroundStyle(occupied ? gold : .gray)
+            Text(text(iid)).font(.system(size: 10)).foregroundStyle(occupied ? gold : muted)
+          }.frame(maxWidth: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(["左", "中", "右"][index] + "侧" + text(iid))
+        }
+      }.frame(height: wide ? 94 : 57)
+      HStack(spacing: 6) {
         heater("左", control: VehicleControl.seats[0])
         heater("右", control: VehicleControl.seats[1])
       }
     }
   }
   private func heater(_ label: String, control: VehicleControl) -> some View {
-    Button {
-      if let v = player.controlDisplayValue(control) {
-        player.setVehicle(control, value: Double((Int(v) + 1) % 4))
-      }
+    let current = player.controlDisplayValue(control)
+    let on = (current ?? 0) > 0
+    let heat = current.map { $0 == 0 ? "关" : String(Int($0)) + "挡" } ?? "—"
+    return Button {
+      if let current { player.setVehicle(control, value: Double((Int(current) + 1) % 4)) }
     } label: {
-      Text(label + " " + heat(control.id)).font(.system(size: 9)).frame(maxWidth: .infinity).frame(
-        height: 27
-      )
-      .foregroundStyle(.orange).background(
-        .orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 7))
-    }.buttonStyle(.plain).disabled(!player.canSetVehicle(control)).accessibilityLabel(
-      control.title + heat(control.id) + "，轻点切换挡位")
-  }
-  private func heat(_ iid: String) -> String {
-    value(iid).map { $0 == 0 ? "关" : String(Int($0)) + "挡" } ?? "—"
-  }
-  private var ventilation: some View {
-    VStack(alignment: .leading, spacing: 10) {
-      title("通风状态", "wind", .orange)
-      Text(text("7.4.2")).font(.system(size: 19, weight: .medium)).lineLimit(1).minimumScaleFactor(
-        0.7)
       HStack(spacing: 3) {
-        ForEach(0..<16, id: \.self) { i in
-          Capsule().fill(
-            (value("7.4.1") ?? 0) > 0
-              ? Color.orange.opacity(0.2 + Double(i % 4) * 0.16) : .gray.opacity(0.16)
-          ).frame(height: 13)
-        }
-      }
-      toggle("后排空调", control: VehicleControl.climate[4], color: .orange)
-      Text("前挡 " + text("7.7.5")).font(.system(size: 9)).foregroundStyle(.gray)
-    }
+        Image(systemName: "heat.waves")
+        Text(label + heat)
+      }.font(.system(size: 11, weight: .medium)).lineLimit(1).minimumScaleFactor(0.8)
+        .frame(maxWidth: .infinity).frame(height: 40)
+        .foregroundStyle(on ? gold : muted)
+        .background(
+          on ? gold.opacity(0.14) : .white.opacity(0.06), in: RoundedRectangle(cornerRadius: 10))
+    }.buttonStyle(.plain).disabled(!player.canSetVehicle(control))
+      .accessibilityLabel(control.title + heat + "，轻点切换挡位")
   }
-  private var session: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      title("本次连接", "dot.radiowaves.left.and.right", .green)
-      TimelineView(.periodic(from: .now, by: 1)) { timeline in
-        let seconds =
-          player.connectedAt.map { max(0, Int(timeline.date.timeIntervalSince($0))) } ?? 0
-        Text(String(format: "%02d:%02d", seconds / 60, seconds % 60)).font(
-          .system(size: 27, weight: .medium, design: .monospaced)
-        ).monospacedDigit()
-      }
-      let count = player.vehicle.readings.values.filter { $0.value != nil }.count
-      TickMeter(
-        fraction: Double(count) / Double(VehicleState.metrics.count), color: .green, count: 22
-      ).frame(height: 13)
-      HStack {
-        Text("有效状态 " + String(count))
-        Spacer()
-        Text(player.preview ? "DEMO" : active ? "LOCAL" : "离线")
-      }.font(.system(size: 9, design: .monospaced)).foregroundStyle(.gray)
+  private func ventilation(_ wide: Bool) -> some View {
+    VStack(alignment: .leading, spacing: 6) {
+      VStack(alignment: .leading, spacing: 5) {
+        Text(text("7.4.2")).font(.system(size: 17, weight: .medium)).lineLimit(1)
+          .minimumScaleFactor(0.75)
+        Text("前挡除雾  " + text("7.7.5")).font(.system(size: 11)).foregroundStyle(muted)
+      }.frame(height: wide ? 94 : 57)
+      toggle("后排空调", control: VehicleControl.climate[4], color: ice)
     }
-  }
-  private var playback: some View {
-    VStack(alignment: .leading, spacing: 9) {
-      title("播放模式", "repeat", .pink)
-      HStack(spacing: 6) {
-        ForEach(Array(["list.bullet", "repeat.1", "shuffle"].enumerated()), id: \.offset) {
-          i, icon in
-          Button {
-            player.setVehicle(VehicleControl.audio[1], value: Double(i))
-          } label: {
-            Image(systemName: icon).font(.system(size: 15)).frame(maxWidth: .infinity).frame(
-              height: 39
-            )
-            .foregroundStyle(
-              player.controlDisplayValue(VehicleControl.audio[1]) == Double(i)
-                ? Color.black : .white.opacity(0.45)
-            )
-            .background(
-              player.controlDisplayValue(VehicleControl.audio[1]) == Double(i)
-                ? Color.pink : .white.opacity(0.06),
-              in: RoundedRectangle(cornerRadius: 10))
-          }.buttonStyle(.plain).disabled(!player.canSetVehicle(VehicleControl.audio[1]))
-            .accessibilityLabel(["顺序播放", "单曲循环", "随机播放"][i])
-        }
-      }
-      Text(text("14.1.12")).font(.system(size: 10)).foregroundStyle(.gray)
-    }
-  }
-  private func historyCaption(_ iid: String) -> some View {
-    HStack {
-      Text("本次连接趋势")
-      Spacer(minLength: 2)
-      Text(String(player.vehicle.history[iid]?.compactMap(\.value).count ?? 0) + " 点")
-    }.font(.system(size: 8, design: .monospaced)).foregroundStyle(.gray)
   }
   private var miniPlayer: some View {
     VStack(spacing: 0) {
@@ -321,15 +400,15 @@ struct VehicleHome: View {
         GeometryReader { g in
           Rectangle().fill(
             LinearGradient(
-              colors: [Color.purple, Color.cyan], startPoint: .leading, endPoint: .trailing)
+              colors: [mint, ice], startPoint: .leading, endPoint: .trailing)
           )
           .frame(
             width: g.size.width * min(1, max(0, player.clock.now() / max(1, player.clock.duration)))
           )
-        }.frame(height: 2).background(Color.cyan.opacity(0.08)).padding(.horizontal, 15)
+        }.frame(height: 2).background(.white.opacity(0.08)).padding(.horizontal, 15)
       }.padding(.bottom, 5)
     }.background(
-      Color(white: 0.065).opacity(0.97),
+      Color(white: 0.11),
       in: RoundedRectangle(cornerRadius: 17)
     )
     .overlay(
@@ -338,24 +417,10 @@ struct VehicleHome: View {
           colors: [.white.opacity(0.14), .white.opacity(0.05)], startPoint: .topLeading,
           endPoint: .bottomTrailing))
     )
-    .shadow(color: .black.opacity(0.65), radius: 18, y: 7).buttonStyle(.plain)
+    .buttonStyle(.plain)
   }
 }
 
-private struct TickMeter: View {
-  let fraction: Double?
-  let color: Color
-  let count: Int
-  var body: some View {
-    HStack(spacing: 2) {
-      ForEach(0..<count, id: \.self) { i in
-        Capsule().fill(
-          fraction != nil && Double(i) / Double(count) < (fraction ?? 0)
-            ? color : color.opacity(0.16))
-      }
-    }.accessibilityHidden(true)
-  }
-}
 private struct HistoryGraph: View {
   let samples: [VehicleState.Sample]
   let color: Color
@@ -403,10 +468,6 @@ private struct HistoryGraph: View {
             Path(ellipseIn: CGRect(x: p.x - 2, y: p.y - 2, width: 4, height: 4)),
             with: .color(.white))
         }
-      }
-      if samples.compactMap(\.value).count < 2 {
-        Text("正在积累数据").font(.system(size: 8)).foregroundStyle(.gray).frame(
-          maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
       }
     }.accessibilityLabel("本次连接的温度采样趋势")
   }

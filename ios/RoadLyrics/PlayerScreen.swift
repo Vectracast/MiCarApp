@@ -96,24 +96,17 @@ struct NowPlaying: View {
   }
   private var landing: some View {
     VStack(spacing: 18) {
-      Image(systemName: "waveform").font(.system(size: 54, weight: .thin))
+      Image("RoadMark").resizable().scaledToFit().frame(width: 68, height: 68)
       Text(player.profile == nil ? "随行歌词" : player.pausedRetry ? "等待车机授权" : "正在连接车机").font(
         .largeTitle.bold())
       Text(player.searching || player.profile == nil ? player.discoveryStatus : player.state)
         .font(.body).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.75))
-      Label("客户端身份已固定 · " + CarClientIdentity.packageName, systemImage: "checkmark.seal")
-        .font(.footnote).foregroundStyle(.white.opacity(0.84))
-      if let endpoint = player.found {
-        Text(endpoint.host + "  ·  SHA-256 " + String(endpoint.fingerprint.prefix(10)) + "…").font(
-          .footnote.monospaced()
-        ).opacity(0.74)
-      }
       HStack {
         Button(player.found == nil ? "直连设置" : "查看指纹与授权") { pairing = true }.padding(.horizontal, 24)
           .frame(height: 48).background(
             .white, in: Capsule()
           ).foregroundStyle(.black)
-        Button("本地演示") { player.demo() }.padding(.horizontal, 24).frame(height: 48).background(
+        Button("重新连接") { player.reconnect() }.padding(.horizontal, 24).frame(height: 48).background(
           .white.opacity(0.14), in: Capsule())
       }
     }.padding(24)
