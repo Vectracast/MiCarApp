@@ -136,17 +136,7 @@ struct Pairing: View {
 }
 
 private struct PairingContent: View {
-  private static let repository = URL(string: "https://github.com/Vectracast/MiCarApp")!
-  private static let appVersion: String = {
-    let bundle = Bundle.main
-    let version =
-      bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
-    guard let build = bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String else {
-      return version
-    }
-    return "\(version)（Build \(build)）"
-  }()
-
+  @State private var updates = ReleaseCheck()
   @ObservedObject var player: Player
   @Environment(\.hasVerticalToolbar) private var sideBar
   @State private var manual = false
@@ -210,12 +200,12 @@ private struct PairingContent: View {
           if !problem.isEmpty { Text(problem).foregroundStyle(.orange) }
         }
         Section("关于随行歌词") {
-          LabeledContent("版本号", value: Self.appVersion)
-          Link(destination: Self.repository) {
+          ReleaseUpdateRow(check: updates)
+          Link(destination: GitHubReleases.repository) {
             HStack {
               VStack(alignment: .leading, spacing: 5) {
                 Text("GitHub").foregroundStyle(.primary)
-                Text(verbatim: Self.repository.absoluteString)
+                Text(verbatim: GitHubReleases.repository.absoluteString)
                   .font(.footnote).lineLimit(2).minimumScaleFactor(0.85)
               }
               Spacer(minLength: 6)
@@ -224,7 +214,7 @@ private struct PairingContent: View {
           }
           .contextMenu {
             Button("复制 GitHub 地址", systemImage: "doc.on.doc") {
-              UIPasteboard.general.string = Self.repository.absoluteString
+              UIPasteboard.general.string = GitHubReleases.repository.absoluteString
             }
           }
         }
@@ -254,6 +244,7 @@ private struct PairingContent: View {
             ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } }
           }
         }
+        .modifier(ReleaseCheckPresenter(check: updates))
         .onChange(of: player.searching) { _, searching in
           if searching && sideBar { withAnimation { proxy.scrollTo("discovery", anchor: .center) } }
         }

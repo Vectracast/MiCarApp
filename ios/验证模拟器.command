@@ -4,6 +4,8 @@ cd "$(dirname "$0")"
 mkdir -p build
 swiftc RoadLyrics/Timing.swift RoadLyrics/Wire.swift RoadLyrics/VehicleState.swift RoadLyrics/VehicleControl.swift Tests/main.swift -o build/check
 build/check
+swiftc RoadLyrics/GitHubReleases.swift Tests/ReleaseChecks.swift -o build/release-checks
+build/release-checks
 SIM=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
 devices=json.load(sys.stdin)["devices"]
 print(next((p["udid"] for k,items in devices.items() for p in items if "iOS" in k and p["name"]=="车载歌词 • iPhone Duo"),""))')

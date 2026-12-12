@@ -2,11 +2,19 @@
 
 为没有 HUD 的 SU7 Pro 增加一张音乐与歌词卡片。iPhone 直接连接车机，音乐显示是主要用途，车辆状态与调节为附带实验功能。[项目介绍与免责](../README.md#说明与免责)。
 
-[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.4)
+[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.5)
 
 Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后安装，尚未在真实 iPhone 上安装验证。
 
 在「连接设置」底部的「关于随行歌词」中可查看应用版本与构建号。点按 GitHub 地址打开仓库，长按可复制地址。iPhone Duo 使用竖向导航栏时，搜索、重连、导入和手动配置入口位于侧栏。移除配对仍需确认。
+
+## 检查更新
+
+从 Build 5 起，打开「连接设置」时会自动检查一次，只有发现新版才弹窗。点「查看更新」可打开对应的发布页，选「稍后」后可以在版本号旁点「查看新版」。下载的 IPA 需要自行签名安装。
+
+在「关于随行歌词」里点「检查更新」可以手动查询。检查失败时可重试。如果车机热点无法访问 GitHub，请在停车后切换到可上网的网络再试。检查使用公开的 [GitHub Releases 列表接口](https://docs.github.com/en/rest/releases/releases#list-releases)，无需登录，不发送车机地址、证书或歌曲信息。
+
+发布预览版时，保留 `Info.plist` 中的 `ReleaseChannel=preview`，标签使用 `v主版本.次版本.修订号-preview.构建号`。例如 1.0（Build 5）对应 `v1.0.0-preview.5`。发布正式版时移除该字段，使用 `v1.0.0` 这样的正式标签。预览版会检查两类发布，同版本下正式版优先。正式版只检查正式发布。
 
 ## 当前连接方式
 
