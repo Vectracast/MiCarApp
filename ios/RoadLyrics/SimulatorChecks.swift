@@ -34,6 +34,10 @@
           profile?.host == "127.0.0.1" && online && !preview && trackID == "demo-road"
             && queue.count == 3 && artwork != nil && !lyrics.isEmpty && clock.playing
         }
+        try await wait("首页车辆状态读取和订阅") {
+          vehicle.readings["7.2.1"]?.value == 23 && vehicle.readings["7.2.3"]?.value == 24
+            && vehicle.readings["7.4.1"]?.value == 3
+        }
         let local = profile
         func test(_ body: () -> Void) throws {
           guard online, profile?.host == "127.0.0.1", profile?.port == local?.port,

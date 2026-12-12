@@ -5,24 +5,42 @@ import UniformTypeIdentifiers
   @StateObject var player = Player()
   @Environment(\.scenePhase) var scene
   @State private var pairing = false
+  @State private var musicOpen = false
+  @State private var musicPairing = false
+  @State private var started = false
   var body: some Scene {
     WindowGroup {
-      NowPlaying(player: player, pairing: $pairing)
+      VehicleHome(player: player, pairing: $pairing, musicOpen: $musicOpen)
         .preferredColorScheme(.dark)
         .onReceive(NotificationCenter.default.publisher(for: .showCarLyrics)) { _ in
+          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
           pairing = false
+          musicOpen = true
           if player.preview { player.reconnect() } else { player.open() }
         }
         .onOpenURL { url in
           guard url.scheme == "roadlyrics", url.host == "lyrics" else { return }
+          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
           pairing = false
+          musicOpen = true
           if player.preview { player.reconnect() } else { player.open() }
         }
         .sheet(isPresented: $pairing) { Pairing(player: player) }
+        .fullScreenCover(isPresented: $musicOpen) {
+          NowPlaying(player: player, pairing: $musicPairing) { musicOpen = false }
+            .preferredColorScheme(.dark)
+            .sheet(isPresented: $musicPairing) { Pairing(player: player) }
+        }
         .onAppear {
+          guard !started else { return }
+          started = true
+          let requested = UserDefaults.standard.bool(forKey: "openLyricsOnLaunch")
+          UserDefaults.standard.removeObject(forKey: "openLyricsOnLaunch")
+          if requested { musicOpen = true }
           #if DEBUG && targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("-previewLyrics") {
               player.demo()
+              musicOpen = requested || ProcessInfo.processInfo.arguments.contains("-previewPlayer")
               return
             }
             if ProcessInfo.processInfo.arguments.contains("-importTest") {

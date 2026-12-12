@@ -17,6 +17,7 @@ private struct HingeReader: ViewModifier {
 struct NowPlaying: View {
   @ObservedObject var player: Player
   @Binding var pairing: Bool
+  var close: () -> Void = {}
   @AppStorage("largeLyrics") private var bigger = false
   @State private var half = false
   @State private var closed: Bool?
@@ -133,18 +134,9 @@ struct NowPlaying: View {
       .toolbar {
         ToolbarItem(placement: .topBarLeading) {
           Button {
-            if portrait {
-              flip(1 - page)
-            } else if screen == .wide {
-              special = true
-            } else {
-              queueOpen = true
-            }
+            close()
           } label: {
-            Label(
-              portrait ? (page == 1 ? "切换到封面" : "切换到歌词") : (screen == .wide ? "星空歌词" : "播放列表"),
-              systemImage: portrait
-                ? "chevron.down" : (screen == .wide ? "sparkles" : "list.bullet"))
+            Label("收起播放器", systemImage: "chevron.down")
           }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -181,11 +173,7 @@ struct NowPlaying: View {
               } label: {
                 Label("歌词字号", systemImage: "textformat.size")
               }
-              Button {
-                player.toggleLike()
-              } label: {
-                Label("本机收藏", systemImage: player.liked ? "heart.fill" : "heart")
-              }
+
             }
             if portrait {
               Button {
@@ -234,7 +222,7 @@ struct NowPlaying: View {
         .contentShape(Rectangle()).onTapGesture { flip(1) }
         .accessibilityAddTraits(.isButton).accessibilityLabel("显示歌词")
         VStack(spacing: large ? 19 : 12) {
-          heading(large ? 27 : 23, withArt: false, showLike: large)
+          heading(large ? 27 : 23, withArt: false)
           if large {
             TimelineView(.periodic(from: .now, by: 0.2)) { _ in
               Button {
@@ -284,7 +272,7 @@ struct NowPlaying: View {
         transport(full: false).padding(.horizontal, small ? 10 : 65)
       }.frame(width: g.size.width * 0.53)
       VStack(alignment: .leading, spacing: 12) {
-        heading(small ? 19 : 25, withArt: false, showLike: false)
+        heading(small ? 19 : 25, withArt: false)
         lyrics(screen)
         Scrubber(player: player)
       }.padding(.top, small ? 6 : 40)
@@ -300,6 +288,9 @@ struct NowPlaying: View {
           .frame(width: g.size.width * 0.40, alignment: .leading)
         lyrics(.portrait, half: true).padding(.trailing, 25)
       }.frame(height: seam - 14).clipped()
+        .overlay(alignment: .topLeading) {
+          round("chevron.down", "收起播放器") { close() }.padding(.leading, 16)
+        }
       VStack(spacing: 10) {
         CoverShelf(player: player)
         HStack(spacing: 0) {
@@ -309,7 +300,6 @@ struct NowPlaying: View {
             Text(player.title + "  ·  " + player.artist).font(.subheadline).lineLimit(1).frame(
               maxWidth: .infinity, alignment: .leading)
           }.padding(.leading, 18).contextMenu { Button("连接与自动化") { pairing = true } }
-          like
           transport(full: false, mini: true)
         }.padding(.trailing, 12).frame(maxWidth: max(350, g.size.width * 0.635)).frame(height: 52)
           .background(.white.opacity(0.13), in: Capsule()).overlay(
@@ -325,7 +315,7 @@ struct NowPlaying: View {
       if starControls || voiceOver {
         VStack {
           HStack {
-            round("chevron.left", "退出星空歌词") { special = false }
+            round("chevron.down", "收起播放器") { close() }
             Spacer()
             round("ellipsis", "连接与自动化") { pairing = true }
           }
@@ -338,7 +328,6 @@ struct NowPlaying: View {
               Text(player.artist).font(.subheadline).opacity(0.72).lineLimit(1)
             }
             Spacer()
-            like
             transport(full: false, mini: true)
           }
         }.padding(22).transition(.opacity)
@@ -364,7 +353,7 @@ struct NowPlaying: View {
       ).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
   }
-  private func heading(_ font: CGFloat, withArt: Bool, showLike: Bool = true) -> some View {
+  private func heading(_ font: CGFloat, withArt: Bool) -> some View {
     HStack(spacing: 11) {
       if withArt {
         Button {
@@ -386,18 +375,12 @@ struct NowPlaying: View {
         }.foregroundStyle(.white.opacity(0.72))
       }
       Spacer(minLength: 0)
-      if showLike { like }
     }
   }
   private var share: some View {
     ShareLink(item: player.title + " · " + player.artist) {
       Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
     }.accessibilityLabel("分享歌名").disabled(player.trackID.isEmpty)
-  }
-  private var like: some View {
-    icon(player.liked ? "heart.fill" : "heart", player.liked ? "取消本机收藏" : "本机收藏") {
-      player.toggleLike()
-    }.foregroundStyle(player.liked ? Color.pink : Color.white.opacity(0.76))
   }
   private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {
     Button(action: action) {
@@ -461,9 +444,6 @@ struct NowPlaying: View {
                 Text(track.artist).font(.caption).foregroundStyle(.secondary)
               }
               Spacer()
-              if player.favorites.contains(track.id) {
-                Image(systemName: "heart.fill").foregroundStyle(.pink)
-              }
               if track.id == player.trackID { Image(systemName: "waveform") }
             }
           }.disabled(!track.playable || player.busy || !player.canControl)

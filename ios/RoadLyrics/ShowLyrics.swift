@@ -13,7 +13,8 @@ struct ShowCarLyrics: AppIntent {
   static var openAppWhenRun: Bool { true }
 
   @MainActor func perform() async throws -> some IntentResult {
-    // A cold launch already opens this view. A warm launch also exits preview or settings.
+    // Persist the destination so a cold launch can open the player after creating the home view.
+    UserDefaults.standard.set(true, forKey: "openLyricsOnLaunch")
     NotificationCenter.default.post(name: .showCarLyrics, object: nil)
     return .result()
   }

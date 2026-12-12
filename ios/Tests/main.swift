@@ -34,3 +34,16 @@ do {
   fatalError("Oversized frame accepted")
 } catch Wire.Failure.invalid {}
 print("17 checks passed: timing, partial lyrics, play clock, layouts and framing")
+
+var vehicle = VehicleState()
+vehicle.accept([["did": "test", "iid": "7.2.1", "code": 200, "value": 23.5]], did: "test")
+precondition(vehicle.readings["7.2.1"]?.value == 23.5)
+vehicle.accept([["did": "different", "iid": "7.2.1", "value": 60]], did: "test")
+precondition(vehicle.readings["7.2.1"]?.value == 23.5)
+vehicle.accept([["did": "test", "iid": "7.2.1", "value": 999]], did: "test")
+precondition(vehicle.readings["7.2.1"]?.value == 23.5)
+vehicle.accept([["did": "test", "iid": "7.2.1", "code": 205, "value": 0]], did: "test")
+precondition(vehicle.readings["7.2.1"]?.value == nil)
+vehicle.accept([["did": "test", "iid": "7.1.5", "value": 0.5]], did: "test")
+precondition(vehicle.readings["7.1.5"] == nil)
+print("5 vehicle checks passed: device scope, values, ranges and error replies")

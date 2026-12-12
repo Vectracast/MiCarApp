@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-swiftc RoadLyrics/Timing.swift RoadLyrics/Wire.swift Tests/main.swift -o build/check
+swiftc RoadLyrics/Timing.swift RoadLyrics/Wire.swift RoadLyrics/VehicleState.swift Tests/main.swift -o build/check
 build/check
 SIM=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
 devices=json.load(sys.stdin)["devices"]

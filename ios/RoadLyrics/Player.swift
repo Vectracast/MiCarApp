@@ -18,12 +18,13 @@ typealias ObjectMap = [String: Any]
   @Published var palette = AlbumPalette()
   @Published var queue = [Track]()
   @Published var thumbnails = [String: UIImage]()
-  @Published var favorites = Set(UserDefaults.standard.stringArray(forKey: "liked") ?? [])
-  var liked: Bool { favorites.contains(trackID) }
-  func toggleLike() {
-    guard !trackID.isEmpty else { return }
-    if liked { favorites.remove(trackID) } else { favorites.insert(trackID) }
-    UserDefaults.standard.set(Array(favorites), forKey: "liked")
+  @Published var vehicle = VehicleState()
+  private var vehicleQuery: Int?
+  private var vehiclePolls = 0
+  func refreshVehicle() {
+    guard online, !preview else { return }
+    vehicleQuery = publish(
+      "get_properties_v3", VehicleState.metrics.map { ["did": did, "iid": $0.id] })
   }
   func loadCovers(around id: String? = nil) {
     guard online, !preview else { return }
@@ -133,6 +134,7 @@ typealias ObjectMap = [String: Any]
     client.start(profile)
   }
   func stop() {
+    if preview { vehicle = VehicleState() }
     browser?.cancel()
     browser = nil
     searching = false
@@ -149,6 +151,8 @@ typealias ObjectMap = [String: Any]
     session = ""
     did = ""
     online = false
+    vehicleQuery = nil
+    vehiclePolls = 0
     busy = false
     controlRequest = nil
     lyricRequest = nil
@@ -263,10 +267,16 @@ typealias ObjectMap = [String: Any]
           backoff = 1
           state = profile?.host == "127.0.0.1" ? "模拟车机" : "车机直连"
           resetSong()
+          vehicle = VehicleState()
+          vehicle.name = map["name"] as? String ?? "我的小米汽车"
+          vehicle.model = map["model"] as? String ?? ""
+          refreshVehicle()
           publish(
             "subscribe_events_v3",
             ["did": id, "iid": ["14.1.7", "14.1.8", "14.1.13", "14.1.16", "14.1.17"]])
-          publish("subscribe_properties_v3", ["did": id, "iid": ["14.1.2"]])
+          publish(
+            "subscribe_properties_v3",
+            ["did": id, "iid": ["14.1.2"] + VehicleState.metrics.map(\.id)])
           action("14.1.5")
           action("14.1.4")
           action("14.1.6")
@@ -275,6 +285,8 @@ typealias ObjectMap = [String: Any]
               do { try await Task.sleep(for: .seconds(15)) } catch { return }
               if self?.trackID.isEmpty == true { self?.action("14.1.5") }
               self?.action("14.1.6")
+              self?.vehiclePolls += 1
+              if self?.vehiclePolls.isMultiple(of: 2) == true { self?.refreshVehicle() }
             }
           }
           return
@@ -285,7 +297,7 @@ typealias ObjectMap = [String: Any]
       for child in items { discover(child, depth: depth + 1) }
     }
   }
-  @discardableResult private func publish(_ method: String, _ params: ObjectMap) -> Int {
+  @discardableResult private func publish(_ method: String, _ params: Any) -> Int {
     sequence += 1
     if let data = try? JSONSerialization.data(withJSONObject: [
       "id": sequence, "method": method, "params": params,
@@ -298,6 +310,10 @@ typealias ObjectMap = [String: Any]
     publish("action_v3", ["did": did, "iid": iid, "in": inputs.map { ["value": $0] }])
   }
   private func accept(_ event: ObjectMap) {
+    if event["id"] as? Int == vehicleQuery, let items = event["result"] as? [ObjectMap] {
+      vehicle.accept(items, did: did)
+      return
+    }
     if let result = event["result"] as? ObjectMap, let id = event["id"] as? Int {
       if id == controlRequest {
         busy = false
@@ -321,6 +337,7 @@ typealias ObjectMap = [String: Any]
     if event["method"] as? String == "properties_changed_v3",
       let items = event["params"] as? [ObjectMap]
     {
+      vehicle.accept(items, did: did)
       for item in items where item["did"] as? String == did && item["iid"] as? String == "14.1.2" {
         clock.update(position: nil, status: item["value"] as? Int)
         UIApplication.shared.isIdleTimerDisabled = online && clock.playing
@@ -470,6 +487,15 @@ typealias ObjectMap = [String: Any]
     preview = true
     canControl = true
     state = "本地演示"
+    vehicle = VehicleState()
+    vehicle.name = "我的小米汽车"
+    vehicle.accept(
+      [
+        ["iid": "7.2.1", "value": 23], ["iid": "7.2.2", "value": 16],
+        ["iid": "7.2.3", "value": 24], ["iid": "7.4.1", "value": 2],
+        ["iid": "13.9.1", "value": 2], ["iid": "7.1.5", "value": 1],
+        ["iid": "7.1.6", "value": 0], ["iid": "14.1.15", "value": 23],
+      ].map { $0.merging(["did": "demo"], uniquingKeysWith: { a, _ in a }) }, did: "demo")
     trackID = "demo-\(demoIndex)"
     let titles = ["沿途有光", "城市入夜", "回家这条路", "风从海上来", "昨日天空", "星光回声", "漫长的夏天"]
     queue = titles.enumerated().map {
