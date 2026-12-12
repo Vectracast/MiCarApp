@@ -116,26 +116,12 @@ struct VehicleHome: View {
     value(iid)?.formatted(.number.precision(.fractionLength(0...1))) ?? "—"
   }
   private var vehicle: some View {
-    VStack(alignment: .leading, spacing: 4) {
-      HStack {
-        Text(player.vehicle.name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
-        Spacer(minLength: 3)
-        Image(systemName: "power").font(.system(size: 10)).foregroundStyle(mint)
-      }
-      Group {
-        if UIImage(named: "DashboardCar") != nil {
-          Image("DashboardCar").resizable().scaledToFit().accessibilityLabel("车辆示意图")
-        } else {
-          Image(systemName: "car.side.fill").resizable().scaledToFit().foregroundStyle(
-            .white.opacity(0.75)
-          ).padding(.horizontal, 12)
-        }
-      }.frame(height: 72).frame(maxWidth: .infinity)
-      HStack {
-        Text(text("13.9.1")).foregroundStyle(mint)
-        Spacer()
-        Text("车辆示意").foregroundStyle(.gray)
-      }.font(.system(size: 9))
+    VStack(alignment: .leading, spacing: 10) {
+      title(player.vehicle.name, "power", mint)
+      Text(text("13.9.1"))
+        .font(.system(size: 28, weight: .medium, design: .rounded))
+        .foregroundStyle(mint).lineLimit(1).minimumScaleFactor(0.7)
+      Text("车辆电源").font(.system(size: 9)).foregroundStyle(.gray)
     }
   }
   private var temperature: some View {
