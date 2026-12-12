@@ -4,6 +4,7 @@ import UIKit
 struct Track: Identifiable, Equatable {
   let id: String, title: String, artist: String
   var playable = true
+  var coverURL: URL? = nil
 }
 typealias ObjectMap = [String: Any]
 
@@ -19,6 +20,105 @@ typealias ObjectMap = [String: Any]
   @Published var queue = [Track]()
   @Published var thumbnails = [String: UIImage]()
   @Published var vehicle = VehicleState()
+  @Published var vehicleWritePending = false
+  @Published var vehicleMessage = ""
+  @Published private(set) var vehicleTargets = [String: Double]()
+  private var vehicleConfirmedAt = [String: Date]()
+  private var vehicleSyncTimeouts = [String: Task<Void, Never>]()
+  private var queuedVehicle = [String: Double]()
+  private var vehicleOrder = [String]()
+  private var activeVehicleSetting: (id: String, value: Double)?
+  func controlDisplayValue(_ control: VehicleControl) -> Double? {
+    vehicleTargets[control.id] ?? vehicle.readings[control.id]?.value
+  }
+  @Published var connectedAt: Date?
+  private var vehicleWrite: Int?
+  private var vehicleWriteTimeout: Task<Void, Never>?
+  func canSetVehicle(_ control: VehicleControl) -> Bool {
+    guard let reading = vehicle.readings[control.id],
+      let value = reading.value,
+      control.id == "14.1.15" ? control.range.contains(value) : control.accepts(value)
+    else { return false }
+    return preview || (online && Date().timeIntervalSince(reading.received) < 65)
+  }
+  func setVehicle(_ control: VehicleControl, value: Double) {
+    guard VehicleControl.all.contains(where: { $0.id == control.id && $0.accepts(value) }),
+      control.accepts(value),
+      canSetVehicle(control)
+    else { return }
+    vehicleMessage = ""
+    if preview {
+      vehicle.accept([["did": "demo", "iid": control.id, "value": value]], did: "demo")
+      vehicleMessage = "演示设置已更新"
+      return
+    }
+    guard value != controlDisplayValue(control) else { return }
+    vehicleSyncTimeouts.removeValue(forKey: control.id)?.cancel()
+    vehicleConfirmedAt[control.id] = nil
+    vehicleTargets[control.id] = value
+    queuedVehicle[control.id] = value
+    if !vehicleOrder.contains(control.id) { vehicleOrder.append(control.id) }
+    sendNextVehicleSetting()
+  }
+  private func sendNextVehicleSetting() {
+    guard !vehicleWritePending, online, !vehicleOrder.isEmpty else { return }
+    let key = vehicleOrder.removeFirst()
+    guard let value = queuedVehicle.removeValue(forKey: key),
+      let control = VehicleControl.all.first(where: { $0.id == key }), canSetVehicle(control)
+    else {
+      vehicleTargets[key] = nil
+      sendNextVehicleSetting()
+      return
+    }
+    activeVehicleSetting = (key, value)
+    vehicleWritePending = true
+    vehicleWrite = publish("set_properties_v3", [["did": did, "iid": key, "value": value]])
+    vehicleWriteTimeout = Task { [weak self] in
+      do { try await Task.sleep(for: .seconds(6)) } catch { return }
+      self?.completeVehicleSetting(false, message: "车机未确认此次设置，未重复发送")
+    }
+  }
+  private func completeVehicleSetting(_ success: Bool, message: String) {
+    vehicleWriteTimeout?.cancel()
+    if let active = activeVehicleSetting {
+      if !success {
+        queuedVehicle[active.id] = nil
+        vehicleOrder.removeAll { $0 == active.id }
+        clearVehicleTarget(active.id)
+      } else if vehicleTargets[active.id] == active.value, queuedVehicle[active.id] == nil {
+        let confirmed = Date()
+        vehicleConfirmedAt[active.id] = confirmed
+        vehicleSyncTimeouts[active.id] = Task { [weak self] in
+          do { try await Task.sleep(for: .seconds(6)) } catch { return }
+          guard let self, self.vehicleConfirmedAt[active.id] == confirmed else { return }
+          self.clearVehicleTarget(active.id)
+          self.vehicleMessage = "设置已确认，状态回读未更新"
+        }
+      }
+    }
+    activeVehicleSetting = nil
+    vehicleWrite = nil
+    vehicleWritePending = false
+    vehicleMessage = message
+    refreshVehicle()
+    sendNextVehicleSetting()
+    reconcileVehicleTargets()
+  }
+  private func clearVehicleTarget(_ key: String) {
+    vehicleSyncTimeouts.removeValue(forKey: key)?.cancel()
+    vehicleConfirmedAt[key] = nil
+    vehicleTargets[key] = nil
+  }
+  private func reconcileVehicleTargets() {
+    for key in Array(vehicleTargets.keys)
+    where queuedVehicle[key] == nil && activeVehicleSetting?.id != key {
+      guard let confirmed = vehicleConfirmedAt[key], let reading = vehicle.readings[key],
+        reading.received >= confirmed, reading.value != nil
+      else { continue }
+      // The car may quantize a requested value. Its fresh readback is authoritative.
+      clearVehicleTarget(key)
+    }
+  }
   private var vehicleQuery: Int?
   private var vehiclePolls = 0
   func refreshVehicle() {
@@ -26,16 +126,37 @@ typealias ObjectMap = [String: Any]
     vehicleQuery = publish(
       "get_properties_v3", VehicleState.metrics.map { ["did": did, "iid": $0.id] })
   }
-  func loadCovers(around id: String? = nil) {
-    guard online, !preview else { return }
-    let n = queue.firstIndex { $0.id == (id ?? trackID) } ?? 0
-    for track in queue[max(0, n - 3)..<min(n + 4, queue.count)]
-    where track.id != trackID && thumbnails[track.id] == nil && !requested.contains(track.id) {
-      requested.insert(track.id)
-      link?.send(11, session, Wire.int(1, 1) + Wire.string(7, track.id))
+  private lazy var coverLoader: PlaylistCovers = {
+    let store = PlaylistCovers()
+    store.requestBitmap = { [weak self] id in
+      guard let self, self.online else { return nil }
+      return self.link?.send(11, self.session, Wire.int(1, 1) + Wire.string(7, id))
     }
+    store.onImage = { [weak self] id, image in
+      guard let self, self.online, self.queue.contains(where: { $0.id == id }) else { return }
+      self.cacheCover(id, image)
+    }
+    return store
+  }()
+  private func cacheCover(_ id: String, _ image: UIImage) {
+    if thumbnails.count >= 48, thumbnails[id] == nil,
+      let key = thumbnails.keys.first(where: { $0 != trackID })
+    {
+      thumbnails[key] = nil
+    }
+    thumbnails[id] = image
   }
-  private var requested = Set<String>()
+  func loadCovers(around id: String? = nil) {
+    guard online, !preview, !queue.isEmpty else { return }
+    let index = queue.firstIndex { $0.id == (id ?? trackID) } ?? 0
+    let indices = Array(max(0, index - 3)..<min(index + 4, queue.count)).sorted {
+      abs($0 - index) < abs($1 - index)
+    }
+    coverLoader.enqueue(
+      indices.map { queue[$0] }.filter {
+        thumbnails[$0.id] == nil && ($0.id != trackID || artwork == nil)
+      })
+  }
   private var awaitingDevice: Task<Void, Never>?
   @Published var lyrics = [Verse]()
   @Published var clock = PlayClock()
@@ -145,13 +266,24 @@ typealias ObjectMap = [String: Any]
     awaitingDevice?.cancel()
     queue = []
     thumbnails = [:]
-    requested = []
+    coverLoader.reset()
     link?.close()
     link = nil
     session = ""
     did = ""
     online = false
     vehicleQuery = nil
+    connectedAt = nil
+    vehicleWriteTimeout?.cancel()
+    vehicleWrite = nil
+    vehicleWritePending = false
+    activeVehicleSetting = nil
+    queuedVehicle.removeAll()
+    vehicleOrder.removeAll()
+    vehicleTargets.removeAll()
+    vehicleConfirmedAt.removeAll()
+    vehicleSyncTimeouts.values.forEach { $0.cancel() }
+    vehicleSyncTimeouts.removeAll()
     vehiclePolls = 0
     busy = false
     controlRequest = nil
@@ -234,20 +366,14 @@ typealias ObjectMap = [String: Any]
         accept(data)
       }
     case 12:
-      if body.ints[1] == 200, let data = body.blobs[9], data.count <= 8_388_608,
+      let key = body.string(7)
+      if key == trackID, body.ints[1] == 200, let data = body.blobs[9], data.count <= 8_388_608,
         let image = UIImage(data: data)
       {
-        let key = body.string(7)
-        if key == trackID {
-          artwork = image
-        } else if requested.contains(key), queue.contains(where: { $0.id == key }) {
-          if thumbnails.count >= 20, let first = thumbnails.keys.first {
-            thumbnails[first] = nil
-            requested.remove(first)
-          }
-          thumbnails[key] = image.preparingThumbnail(of: CGSize(width: 450, height: 450))
-        }
+        artwork = image
+        cacheCover(key, image)
       }
+      coverLoader.receive(id: msg.ints[1], key: key, code: body.ints[1], data: body.blobs[9])
     default: break
     }
   }
@@ -264,6 +390,7 @@ typealias ObjectMap = [String: Any]
           did = id
           awaitingDevice?.cancel()
           online = true
+          connectedAt = Date()
           backoff = 1
           state = profile?.host == "127.0.0.1" ? "模拟车机" : "车机直连"
           resetSong()
@@ -310,8 +437,18 @@ typealias ObjectMap = [String: Any]
     publish("action_v3", ["did": did, "iid": iid, "in": inputs.map { ["value": $0] }])
   }
   private func accept(_ event: ObjectMap) {
+    if let id = event["id"] as? Int, id == vehicleWrite {
+      let items = event["result"] as? [ObjectMap]
+      let success =
+        items?.count == 1 && items?.first?["did"] as? String == did
+        && items?.first?["iid"] as? String == activeVehicleSetting?.id
+        && items?.first?["code"] as? Int == 200
+      completeVehicleSetting(success, message: success ? "车机已确认，正在同步状态" : "车机未执行此次设置")
+      return
+    }
     if event["id"] as? Int == vehicleQuery, let items = event["result"] as? [ObjectMap] {
       vehicle.accept(items, did: did)
+      reconcileVehicleTargets()
       return
     }
     if let result = event["result"] as? ObjectMap, let id = event["id"] as? Int {
@@ -338,6 +475,7 @@ typealias ObjectMap = [String: Any]
       let items = event["params"] as? [ObjectMap]
     {
       vehicle.accept(items, did: did)
+      reconcileVehicleTargets()
       for item in items where item["did"] as? String == did && item["iid"] as? String == "14.1.2" {
         clock.update(position: nil, status: item["value"] as? Int)
         UIApplication.shared.isIdleTimerDisabled = online && clock.playing
@@ -357,8 +495,10 @@ typealias ObjectMap = [String: Any]
       guard let d = detail, let id = d["id"] as? String, !id.isEmpty else { return }
       let changed = id != trackID
       if changed {
+        if let artwork, !trackID.isEmpty { cacheCover(trackID, artwork) }
         resetSong()
         trackID = id
+        artwork = thumbnails[id]
       }
       title = d["name"] as? String ?? "未知歌曲"
       artist = d["author"] as? String ?? ""
@@ -391,8 +531,10 @@ typealias ObjectMap = [String: Any]
         }
         return Track(
           id: id, title: item["name"] as? String ?? "未知歌曲", artist: item["author"] as? String ?? "",
-          playable: item["playable"] as? Bool != false)
+          playable: item["playable"] as? Bool != false,
+          coverURL: PlaylistCovers.imageURL(item["coverUrl"]))
       }
+      loadCovers()
     case "14.1.13":
       if let id = arg(2) as? String, !id.isEmpty, id != trackID {
         action("14.1.5")
@@ -487,15 +629,22 @@ typealias ObjectMap = [String: Any]
     preview = true
     canControl = true
     state = "本地演示"
+    connectedAt = Date()
     vehicle = VehicleState()
     vehicle.name = "我的小米汽车"
-    vehicle.accept(
-      [
-        ["iid": "7.2.1", "value": 23], ["iid": "7.2.2", "value": 16],
-        ["iid": "7.2.3", "value": 24], ["iid": "7.4.1", "value": 2],
-        ["iid": "13.9.1", "value": 2], ["iid": "7.1.5", "value": 1],
-        ["iid": "7.1.6", "value": 0], ["iid": "14.1.15", "value": 23],
-      ].map { $0.merging(["did": "demo"], uniquingKeysWith: { a, _ in a }) }, did: "demo")
+    let demoValues: [ObjectMap] = [
+      ["iid": "7.2.1", "value": 23], ["iid": "7.2.2", "value": 16],
+      ["iid": "7.2.3", "value": 24], ["iid": "7.4.1", "value": 2],
+      ["iid": "13.9.1", "value": 2], ["iid": "7.1.5", "value": 1],
+      ["iid": "7.1.6", "value": 0], ["iid": "14.1.15", "value": 23],
+      ["iid": "7.1.10", "value": 0], ["iid": "7.4.2", "value": 3], ["iid": "7.7.5", "value": 0],
+      ["iid": "6.4.2", "value": 1], ["iid": "6.5.2", "value": 0], ["iid": "6.6.2", "value": 0],
+      ["iid": "6.4.1", "value": 1], ["iid": "6.6.1", "value": 0], ["iid": "14.1.12", "value": 0],
+    ]
+    let demoReadings = demoValues.map {
+      $0.merging(["did": "demo"], uniquingKeysWith: { a, _ in a })
+    }
+    vehicle.accept(demoReadings, did: "demo")
     trackID = "demo-\(demoIndex)"
     let titles = ["沿途有光", "城市入夜", "回家这条路", "风从海上来", "昨日天空", "星光回声", "漫长的夏天"]
     queue = titles.enumerated().map {

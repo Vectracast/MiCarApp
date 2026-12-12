@@ -164,7 +164,7 @@ struct Profile: Codable {
       }
     }
   }
-  func send(_ type: Int, _ caller: String, _ data: Data) {
+  @discardableResult func send(_ type: Int, _ caller: String, _ data: Data) -> Int {
     if type == 1 { sentIdentity = true }
     let id = serial
     serial = (id + 1) % 255
@@ -173,6 +173,7 @@ struct Profile: Codable {
       completion: .contentProcessed { [weak self] error in
         if error != nil { Task { @MainActor [weak self] in self?.fail("发送失败") } }
       })
+    return id
   }
   func fail(_ text: String, invalidAuthorizationReply: Bool = false) {
     guard socket != nil else { return }

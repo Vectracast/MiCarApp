@@ -22,6 +22,7 @@ async function run(denyAuth) {
   const frames = [];
   const mock = await startMockVehicle({
     music:true, expectedClient:protocolPackage, expectedSignature, denyAuth,
+    normalizeVolume: value => value === 22 ? 21 : value,
     observeFrame(type, body) {
       if (checking && (type === T.AUTH || type === T.SUB_DEV)) frames.push(Buffer.from(body));
     },

@@ -11,7 +11,9 @@
 <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>roadlyrics</string></array></dict></array>
 <key>NSBonjourServices</key><array><string>_mis._tcp</string></array>
 <key>NSLocalNetworkUsageDescription</key><string>连接已配对的车载音乐服务，同步歌词、封面和播放进度。</string>
-<key>UILaunchScreen</key><dict/>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
+<key>UIUserInterfaceStyle</key><string>Dark</string>
+<key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchBackground</string></dict>
 <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
 <key>UISupportedInterfaceOrientations</key><array>
 <string>UIInterfaceOrientationPortrait</string>

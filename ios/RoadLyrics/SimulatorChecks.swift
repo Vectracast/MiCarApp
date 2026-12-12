@@ -34,6 +34,15 @@
           profile?.host == "127.0.0.1" && online && !preview && trackID == "demo-road"
             && queue.count == 3 && artwork != nil && !lyrics.isEmpty && clock.playing
         }
+        try await wait("播放列表封面加载") {
+          !queue.isEmpty && queue.allSatisfy { thumbnails[$0.id] != nil }
+        }
+        precondition(
+          PlaylistCovers.imageURL("http://example.com:80/a.png?size=360")?.absoluteString
+            == "http://example.com:80/a.png?size=360")
+        precondition(PlaylistCovers.imageURL("file:///a.png") == nil)
+        precondition(PlaylistCovers.imageURL("https://user:pass@example.com/a.png") == nil)
+        precondition(PlaylistCovers.imageURL("https://example.com/a.png") != nil)
         try await wait("首页车辆状态读取和订阅") {
           vehicle.readings["7.2.1"]?.value == 23 && vehicle.readings["7.2.3"]?.value == 24
             && vehicle.readings["7.4.1"]?.value == 3
@@ -45,6 +54,40 @@
             trackID.hasPrefix("demo-")
           else { throw Wire.Failure.invalid }
           body()
+        }
+        for (iid, value) in [
+          ("7.2.3", 25.5), ("7.4.1", 4), ("7.1.5", 0), ("7.1.6", 1), ("7.1.10", 1), ("14.1.15", 31),
+          ("14.1.12", 2), ("6.4.1", 2), ("6.6.1", 1),
+        ] {
+          guard let control = VehicleControl.all.first(where: { $0.id == iid }) else {
+            throw Wire.Failure.invalid
+          }
+          try await wait("可调节 " + iid) { canSetVehicle(control) }
+          try test { setVehicle(control, value: value) }
+          try await wait("设置确认 " + iid) {
+            !vehicleWritePending && vehicle.readings[iid]?.value == value
+          }
+        }
+        if let volume = VehicleControl.audio.first {
+          try test {
+            setVehicle(volume, value: 32)
+            precondition(canSetVehicle(VehicleControl.climate[0]))
+            setVehicle(volume, value: 33)
+            setVehicle(volume, value: 34)
+            setVehicle(volume, value: 35)
+          }
+          try await wait("连续调节合并与控件稳定") {
+            !vehicleWritePending && vehicleTargets.isEmpty
+              && vehicle.readings[volume.id]?.value == 35
+          }
+        }
+        if let volume = VehicleControl.audio.first {
+          try test { setVehicle(volume, value: 22) }
+          try await wait("音量取整后按车机回读结束等待") {
+            !vehicleWritePending && vehicleTargets[volume.id] == nil
+              && vehicle.readings[volume.id]?.value == 21
+              && controlDisplayValue(volume) == 21
+          }
         }
         try test { perform(.toggle) }
         try await wait("暂停") { !clock.playing }

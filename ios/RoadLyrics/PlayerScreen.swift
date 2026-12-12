@@ -139,12 +139,6 @@ struct NowPlaying: View {
             Label("收起播放器", systemImage: "chevron.down")
           }
         }
-        ToolbarItem(placement: .topBarTrailing) {
-          ShareLink(item: player.title + " · " + player.artist) {
-            Label("分享歌名", systemImage: "square.and.arrow.up")
-          }
-          .disabled(player.trackID.isEmpty)
-        }
         if portrait {
           ToolbarItem(placement: .principal) {
             Button {
@@ -161,19 +155,10 @@ struct NowPlaying: View {
         }
         if screen != .portrait {
           ToolbarItemGroup(placement: .bottomBar) {
-            if screen == .compact && page == 1 {
-              Button {
-                queueOpen = true
-              } label: {
-                Label("播放列表", systemImage: "list.bullet")
-              }
-            } else {
-              Button {
-                bigger.toggle()
-              } label: {
-                Label("歌词字号", systemImage: "textformat.size")
-              }
-
+            Button {
+              bigger.toggle()
+            } label: {
+              Label("歌词字号", systemImage: "textformat.size")
             }
             if portrait {
               Button {
@@ -183,9 +168,9 @@ struct NowPlaying: View {
               }
             }
             Button {
-              pairing = true
+              queueOpen = true
             } label: {
-              Label("连接与自动化", systemImage: "ellipsis")
+              Label("播放列表", systemImage: "list.bullet")
             }
           }
         }
@@ -235,13 +220,10 @@ struct NowPlaying: View {
             HStack {
               icon("quote.bubble", "歌词") { flip(1) }
               Spacer()
-              share
-              Spacer()
-              icon("ellipsis", "连接与自动化") { pairing = true }
             }.opacity(0.75)
           }
           Scrubber(player: player)
-          transport(full: true, sizeButton: large)
+          transport(full: true, sizeButton: large, queueButton: large)
         }.padding(.horizontal, space).padding(.bottom, large ? 27 : 10)
       }.tag(0)
       VStack(alignment: .leading, spacing: large ? 14 : 20) {
@@ -250,9 +232,8 @@ struct NowPlaying: View {
         HStack(spacing: 12) {
           playCircle
           icon("textformat.size", "歌词字号") { bigger.toggle() }
-          if large { icon("list.bullet", "播放列表") { queueOpen = true } }
           Spacer()
-          if large { icon("ellipsis", "连接与自动化") { pairing = true } }
+          if large { icon("list.bullet", "播放列表") { queueOpen = true } }
         }
       }.padding(.top, large ? 24 : 10).padding(.bottom, 10).padding(.horizontal, space).tag(1)
     }.tabViewStyle(.page(indexDisplayMode: .never))
@@ -299,7 +280,7 @@ struct NowPlaying: View {
           } label: {
             Text(player.title + "  ·  " + player.artist).font(.subheadline).lineLimit(1).frame(
               maxWidth: .infinity, alignment: .leading)
-          }.padding(.leading, 18).contextMenu { Button("连接与自动化") { pairing = true } }
+          }.padding(.leading, 18)
           transport(full: false, mini: true)
         }.padding(.trailing, 12).frame(maxWidth: max(350, g.size.width * 0.635)).frame(height: 52)
           .background(.white.opacity(0.13), in: Capsule()).overlay(
@@ -317,7 +298,7 @@ struct NowPlaying: View {
           HStack {
             round("chevron.down", "收起播放器") { close() }
             Spacer()
-            round("ellipsis", "连接与自动化") { pairing = true }
+            round("list.bullet", "播放列表") { queueOpen = true }
           }
           Spacer()
           HStack(spacing: 10) {
@@ -377,11 +358,6 @@ struct NowPlaying: View {
       Spacer(minLength: 0)
     }
   }
-  private var share: some View {
-    ShareLink(item: player.title + " · " + player.artist) {
-      Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
-    }.accessibilityLabel("分享歌名").disabled(player.trackID.isEmpty)
-  }
   private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {
     Button(action: action) {
       Image(systemName: name).font(.system(size: 19)).frame(width: 44, height: 44).contentShape(
@@ -398,7 +374,9 @@ struct NowPlaying: View {
     }
     .disabled(!player.canControl || player.busy)
   }
-  private func transport(full: Bool, mini: Bool = false, sizeButton: Bool = true) -> some View {
+  private func transport(
+    full: Bool, mini: Bool = false, sizeButton: Bool = true, queueButton: Bool = true
+  ) -> some View {
     HStack(spacing: 0) {
       if full && sizeButton {
         icon("textformat.size", "歌词字号") { bigger.toggle() }
@@ -419,7 +397,7 @@ struct NowPlaying: View {
         }.accessibilityLabel(n == 0 ? "上一首" : n == 2 ? "下一首" : player.clock.playing ? "暂停" : "播放")
           .disabled(!player.canControl || player.busy)
       }
-      if full {
+      if full && queueButton {
         Spacer(minLength: 0)
         icon("list.bullet", "播放列表") { queueOpen = true }
       }
@@ -440,13 +418,18 @@ struct NowPlaying: View {
                 title: track.title
               ).frame(width: 46, height: 46).clipShape(RoundedRectangle(cornerRadius: 6))
               VStack(alignment: .leading) {
-                Text(track.title).font(.headline)
+                Text(track.title).font(.headline).foregroundStyle(.primary)
                 Text(track.artist).font(.caption).foregroundStyle(.secondary)
               }
               Spacer()
               if track.id == player.trackID { Image(systemName: "waveform") }
             }
-          }.disabled(!track.playable || player.busy || !player.canControl)
+          }.buttonStyle(.plain).onAppear { player.loadCovers(around: track.id) }
+            .disabled(!track.playable || player.busy || !player.canControl)
+            .accessibilityLabel(track.title + "，" + track.artist)
+            .accessibilityValue(
+              (track.id == player.trackID && player.artwork != nil)
+                || player.thumbnails[track.id] != nil ? "封面已加载" : "封面加载中")
         }
       }.navigationTitle("播放列表").navigationBarTitleDisplayMode(.inline).toolbar {
         Button("完成") { queueOpen = false }

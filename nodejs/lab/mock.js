@@ -25,13 +25,13 @@ export const mockDdf = {
   ] }],
 };
 
-export async function startMockVehicle({ music = false, expectedClient, expectedSignature = 'demo-signature', observeFrame, denyAuth = false } = {}) {
+export async function startMockVehicle({ music = false, expectedClient, expectedSignature = 'demo-signature', observeFrame, denyAuth = false, normalizeVolume = value => value } = {}) {
   const temp = await mkdtemp(join(tmpdir(), 'xiaomi-lab-demo-'));
   try {
     execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', join(temp, 'key.pem'), '-out', join(temp, 'cert.pem'), '-days', '1', '-subj', '/CN=XiaomiProtocolLabDemo'], { stdio: 'ignore', timeout: 10000 });
     const key = await readFile(join(temp, 'key.pem')), cert = await readFile(join(temp, 'cert.pem'));
     const ddf = Buffer.from(JSON.stringify(music ? {...mockDdf,modules:[...mockDdf.modules,...musicModules]} : mockDdf)), md5 = ddfMd5(ddf), sockets = new Set();
-    const values = { '7.1.1': 1, '7.2.1': 23, '7.2.3': 24, '7.2.4': 25, '7.4.1': 3 };
+    const values = { '7.1.1': 1, '7.2.1': 23, '7.2.3': 24, '7.2.4': 25, '7.4.1': 3, ...(music ? {'7.2.2':16,'7.1.5':1,'7.1.6':0,'7.1.10':0,'7.4.2':3,'7.7.5':0,'13.9.1':2,'14.1.15':23,'14.1.12':0,'6.4.2':1,'6.5.2':0,'6.6.2':0,'6.4.1':0,'6.6.1':0} : {}) };
     const device = { did: mockDid, name: '本地模拟车机', model: 'micar.car.demo', pid: 'demo', vid: 'demo', status: 1, ddfVersion: 'demo-1', protocol: 'spec_v3' };
     const server = tls.createServer({ key, cert, minVersion: 'TLSv1.2', maxVersion: 'TLSv1.2' }, socket => {
       sockets.add(socket); const parser = new FrameDecoder(); let authorized = false;
@@ -51,7 +51,12 @@ export async function startMockVehicle({ music = false, expectedClient, expected
         if (iid.startsWith('7.2.') && (value < 18 || value > 32 || value * 2 % 1)) return -4013;
         if (iid === '7.4.1' && (value < 0 || value > 8 || !Number.isInteger(value))) return -4013;
         if (iid === '7.1.1' && ![0, 1].includes(value)) return -4013;
-        values[iid] = value; return 200;
+        if (['7.1.5','7.1.6','7.1.10'].includes(iid) && ![0,1].includes(value))return -4013;
+        if (iid==='14.1.15' && (!Number.isInteger(value)||value<0||value>100))return -4013;
+        if (iid==='14.1.12' && ![0,1,2].includes(value))return -4013;
+        if (['6.4.1','6.6.1'].includes(iid) && ![0,1,2,3].includes(value))return -4013;
+        if (['7.2.2','6.4.2','6.5.2','6.6.2','13.9.1','7.7.5','7.4.2'].includes(iid))return -4011;
+        values[iid] = iid === '14.1.15' ? normalizeVolume(value) : value; return 200;
       };
       socket.on('data', chunk => {
         try {

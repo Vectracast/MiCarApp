@@ -47,3 +47,21 @@ precondition(vehicle.readings["7.2.1"]?.value == nil)
 vehicle.accept([["did": "test", "iid": "7.1.5", "value": 0.5]], did: "test")
 precondition(vehicle.readings["7.1.5"] == nil)
 print("5 vehicle checks passed: device scope, values, ranges and error replies")
+
+let sampleStart = Date(timeIntervalSince1970: 100000)
+var trend = VehicleState()
+for n in 0..<65 {
+  trend.accept(
+    [["did": "test", "iid": "7.2.1", "value": Double(20 + n % 5)]], did: "test",
+    at: sampleStart.addingTimeInterval(Double(n * 30)))
+}
+precondition((trend.history["7.2.1"]?.count ?? 0) <= 61)
+trend.accept(
+  [["did": "test", "iid": "7.2.1", "code": 205]], did: "test",
+  at: sampleStart.addingTimeInterval(2000))
+precondition(trend.history["7.2.1"]?.last?.value == nil)
+precondition(VehicleControl.climate[0].accepts(24.5))
+precondition(!VehicleControl.climate[0].accepts(24.2))
+precondition(!VehicleControl.climate[0].accepts(40))
+precondition(!VehicleControl.audio[0].accepts(-1))
+print("6 dashboard checks passed: bounded history, gaps and control ranges")
