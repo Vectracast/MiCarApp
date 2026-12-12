@@ -6,6 +6,8 @@
 
 iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车机播放，手机负责显示和播放控制。
 
+[下载最新正式版](https://github.com/Vectracast/MiCarApp/releases/latest) · [查看所有版本](https://github.com/Vectracast/MiCarApp/releases)
+
 ## 软件截图
 
 以下为当前版本在 iPhone Duo 模拟器中的截图，使用本地演示歌曲、示例歌词和封面，不含真实车辆信息。
@@ -35,7 +37,7 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 
 ## 使用方式
 
-源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.6) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
+可从 [GitHub Releases](https://github.com/Vectracast/MiCarApp/releases/latest) 下载正式版 IPA 和 SHA-256 校验文件。IPA 适用于 iOS 17 及以上版本，需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
 
 **从 Build 5 或更早版本迁移**　Build 6 起，iOS 的 Bundle ID 改为 `io.github.vectracast.micarapp`。按新 ID 安装时，系统会保留旧版，新版需要重新配对或导入配置。如果已有快捷指令自动化，请重新选择新版 App 的操作。
 
