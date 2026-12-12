@@ -6,7 +6,7 @@
 <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
 <key>CFBundleDisplayName</key><string>随行歌词</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
-<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleVersion</key><string>6</string>
 <key>ReleaseChannel</key><string>preview</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>roadlyrics</string></array></dict></array>

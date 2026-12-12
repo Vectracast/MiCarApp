@@ -2,13 +2,18 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { writeFile, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { startMockVehicle } from '../../nodejs/lab/mock.js';
 import { ProxyClient } from '../../nodejs/src/client.js';
 import { ProxyType as T } from '../../nodejs/src/codec.js';
 
-const [, , simulator, mode] = process.argv;
-const app = 'local.roadlyrics.player';
+const [, , simulator, mode, bundleID] = process.argv;
+// Standalone runs use the same built product as the simulator launcher.
+const plist = new URL('../build/Build/Products/Debug-iphonesimulator/RoadLyrics.app/Info.plist', import.meta.url);
+const app = bundleID ?? execFileSync('plutil', [
+  '-extract', 'CFBundleIdentifier', 'raw', fileURLToPath(plist),
+], {encoding:'utf8'}).trim();
 const sim = (...args) => execFileSync('xcrun', ['simctl', ...args], {encoding:'utf8'}).trim();
 const folder = join(sim('get_app_container', simulator, app, 'data'), 'Documents');
 const profile = join(folder, 'demo.roadlyrics');
