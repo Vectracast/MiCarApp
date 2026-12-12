@@ -98,6 +98,23 @@ struct SungText: UIViewRepresentable {
   }
 }
 
+extension View {
+  @ViewBuilder
+  fileprivate func onLyricScroll(_ browse: @escaping () -> Void) -> some View {
+    if #available(iOS 18, *) {
+      // Observe the vertical scroll view without competing with the horizontal pager.
+      onScrollPhaseChange { _, phase in
+        if phase == .interacting { browse() }
+      }
+    } else {
+      simultaneousGesture(
+        DragGesture(minimumDistance: 24, coordinateSpace: .global).onChanged { drag in
+          if abs(drag.translation.height) > abs(drag.translation.width) { browse() }
+        })
+    }
+  }
+}
+
 struct LyricsView: View {
   @ObservedObject var player: Player
   let screen: Screen
@@ -131,7 +148,7 @@ struct LyricsView: View {
     GeometryReader { geo in
       ScrollViewReader { proxy in
         let inset = timed ? geo.size.height * 0.78 : 16
-        ScrollView {
+        ScrollView(.vertical) {
           LazyVStack(alignment: centered ? .center : .leading, spacing: 0) {
             ForEach(player.lyrics.indices, id: \.self) { i in
               let line = player.lyrics[i]
@@ -158,6 +175,7 @@ struct LyricsView: View {
             }
           }.padding(.vertical, inset)
         }
+        .onLyricScroll { if timed && following { following = false } }
         .scrollIndicators(.hidden)
         .mask(
           LinearGradient(
@@ -169,9 +187,6 @@ struct LyricsView: View {
                 .init(color: .clear, location: 0), .init(color: .white, location: 0.13),
                 .init(color: .white, location: 0.87), .init(color: .clear, location: 1),
               ], startPoint: .top, endPoint: .bottom))
-        )
-        .simultaneousGesture(
-          DragGesture(minimumDistance: 12).onChanged { _ in if timed { following = false } }
         )
         .overlay(alignment: .bottomTrailing) {
           if !following {

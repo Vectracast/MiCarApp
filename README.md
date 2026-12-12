@@ -21,6 +21,7 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 ## 音乐卡片能做什么
 
 - 同步车机当前歌曲、歌手、专辑封面、播放进度和播放列表。
+- 竖屏时，在歌词上右滑看封面，在封面上左滑回到歌词。也可以点分页指示切换。
 - 歌词跟随播放进度滚动，当前行从左向右逐字高亮；只有行时间时按句长估算，歌词来源不提供时间时仅展示文本。
 - 播放、暂停、上一首、下一首、列表选曲和进度定位；首页音量可直接拖动调节。
 - 根据封面配色，适配横屏、竖屏，以及 iPhone Duo 的折叠、展开和半折叠布局。
@@ -30,7 +31,7 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 
 ## 使用方式
 
-源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.1) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
+源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.2) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
 
 1. 在 Mac 上用 Xcode 打开 [RoadLyrics.xcodeproj](ios/RoadLyrics.xcodeproj)。真机安装需自行配置开发者签名；目前验证以模拟器为主。
 2. 让 iPhone 加入车机热点，允许 App 访问本地网络。

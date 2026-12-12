@@ -35,6 +35,25 @@ do {
 } catch Wire.Failure.invalid {}
 print("17 checks passed: timing, partial lyrics, play clock, layouts and framing")
 
+for width: CGFloat in [390, 626] {
+  for page in PlayerPage.allCases {
+    let sign: CGFloat = page == .lyrics ? 1 : -1
+    func swipe(_ x: CGFloat, _ y: CGFloat, projected: CGFloat) -> Bool {
+      page.shouldFlip(
+        for: CGSize(width: sign * x, height: y), predictedX: sign * projected, width: width)
+    }
+    precondition(swipe(120, 10, projected: 120))
+    precondition(swipe(40, 5, projected: 260))
+    precondition(!swipe(-120, 0, projected: -260))
+    precondition(!swipe(120, 160, projected: 260))
+    precondition(!swipe(22, 0, projected: 260))
+    precondition(!swipe(40, 0, projected: -260))
+    precondition(
+      page.offset(for: CGSize(width: sign * 900, height: 0), width: width) == sign * width)
+  }
+}
+print("Player swipe checks passed for both pages at compact and expanded widths")
+
 var vehicle = VehicleState()
 vehicle.accept([["did": "test", "iid": "7.2.1", "code": 200, "value": 23.5]], did: "test")
 precondition(vehicle.readings["7.2.1"]?.value == 23.5)

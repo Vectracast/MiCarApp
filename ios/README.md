@@ -2,7 +2,7 @@
 
 为没有 HUD 的 SU7 Pro 增加一张音乐与歌词卡片。iPhone 直接连接车机，音乐显示是主要用途，车辆状态与调节为附带实验功能。[项目介绍与免责](../README.md#说明与免责)。
 
-[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.1)
+[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.2)
 
 Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后安装，尚未在真实 iPhone 上安装验证。
 
@@ -59,7 +59,9 @@ App 自动发现局域网内的 `_mis._tcp` 服务，读取并显示车机地址
 
 展开横屏显示封面、歌词和进度；竖屏可切换封面页与歌词页；半折叠内屏展示唱片及唱片盒；折叠外屏横向展示星空歌词，轻点显示控制栏。
 
-竖屏左右滑动切换歌词与封面。歌词页上下拖动可以浏览，点「回到当前句」恢复跟随。普通歌词页有逐字时间时按字填色，只有行时间时按句长估算，纯文本仅展示。开启「减少动态效果」后整句高亮。半折叠时轻点胶囊里的歌名打开播放列表。半折叠上下分屏适用于折痕水平的内屏竖向姿态。
+竖屏时，在歌词上右滑看封面，在封面上左滑回到歌词。折叠竖屏的分页点和歌曲信息共用一行，点分页点也能切换。上下拖动可浏览歌词，点「回到当前句」恢复跟随。拖动进度条只调整播放位置。
+
+普通歌词页有逐字时间时按字填色，只有行时间时按句长估算，纯文本仅展示。开启「减少动态效果」后整句高亮。半折叠时轻点胶囊里的歌名打开播放列表。半折叠上下分屏适用于折痕水平的内屏竖向姿态。
 
 Duo 使用 [Apple 铰链状态接口](https://developer.apple.com/documentation/swiftui/view/onhingechange%28isenabled%3A_%3A%29) 和[系统工具栏布局](https://developer.apple.com/iphone-duo/prepare/)。折叠竖屏、展开横屏时工具栏与系统状态区在同一侧，时钟、网络和电量由系统绘制。展开竖屏使用顶部工具栏。
 

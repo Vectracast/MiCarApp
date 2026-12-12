@@ -126,3 +126,22 @@ enum Screen: String {
     self = width > height ? (inner ? .landscape : .wide) : (inner ? .portrait : .compact)
   }
 }
+
+enum PlayerPage: Hashable, CaseIterable {
+  case cover, lyrics
+
+  var other: Self { self == .lyrics ? .cover : .lyrics }
+  private var direction: CGFloat { self == .lyrics ? 1 : -1 }
+
+  func offset(for drag: CGSize, width: CGFloat) -> CGFloat? {
+    guard abs(drag.width) > abs(drag.height) * 1.25 else { return nil }
+    return direction * min(width, max(0, direction * drag.width))
+  }
+
+  func shouldFlip(for drag: CGSize, predictedX: CGFloat, width: CGFloat) -> Bool {
+    guard let offset = offset(for: drag, width: width) else { return false }
+    let distance = abs(offset)
+    return distance > min(width * 0.22, 90)
+      || (distance > 28 && direction * predictedX > width * 0.35)
+  }
+}

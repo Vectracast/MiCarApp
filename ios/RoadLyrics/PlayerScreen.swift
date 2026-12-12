@@ -21,7 +21,8 @@ struct NowPlaying: View {
   @AppStorage("largeLyrics") private var bigger = false
   @State private var half = false
   @State private var closed: Bool?
-  @State private var page = 1
+  @State private var page = PlayerPage.lyrics
+  @GestureState private var pageDrag: CGFloat?
   @State private var queueOpen = false
   @State private var starControls = false
   @State private var hiddenTimer: Task<Void, Never>?
@@ -70,7 +71,7 @@ struct NowPlaying: View {
         special = true
       }
       .onChange(of: player.returnToSong) { _, _ in
-        page = 1
+        page = .lyrics
         queueOpen = false
         special = true
       }
@@ -82,7 +83,7 @@ struct NowPlaying: View {
           guard args.contains("-previewLyrics"), args.contains("-layoutTour") else { return }
           do {
             try await Task.sleep(for: .seconds(5))
-            flip(0)
+            flip(.cover)
             try await Task.sleep(for: .seconds(6))
             let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
               .first
@@ -139,19 +140,8 @@ struct NowPlaying: View {
             Label("收起播放器", systemImage: "chevron.down")
           }
         }
-        if portrait {
-          ToolbarItem(placement: .principal) {
-            Button {
-              flip(1 - page)
-            } label: {
-              HStack(spacing: 5) {
-                ForEach(0..<2, id: \.self) { i in
-                  Capsule().fill(.white.opacity(page == i ? 0.9 : 0.33)).frame(
-                    width: page == i ? 11 : 4, height: 4)
-                }
-              }.frame(width: 52, height: 40)
-            }.accessibilityLabel("切换页面")
-          }
+        if screen == .portrait {
+          ToolbarItem(placement: .principal) { pageIndicator }
         }
         if screen != .portrait {
           ToolbarItemGroup(placement: .bottomBar) {
@@ -162,9 +152,9 @@ struct NowPlaying: View {
             }
             if portrait {
               Button {
-                flip(1 - page)
+                flip(page.other)
               } label: {
-                Label("切换歌词", systemImage: page == 1 ? "square.stack" : "quote.bubble")
+                Label("切换歌词", systemImage: page == .lyrics ? "square.stack" : "quote.bubble")
               }
             }
             Button {
@@ -177,68 +167,109 @@ struct NowPlaying: View {
       }
     }.tint(.white)
   }
+  private var pageIndicator: some View {
+    Button {
+      flip(page.other)
+    } label: {
+      HStack(spacing: 5) {
+        ForEach(PlayerPage.allCases, id: \.self) { item in
+          Capsule().fill(.white.opacity(page == item ? 0.9 : 0.33))
+            .frame(width: page == item ? 11 : 4, height: 4)
+        }
+      }.frame(width: 44, height: 44).contentShape(Rectangle())
+    }.accessibilityLabel("切换页面").accessibilityValue(page == .lyrics ? "歌词" : "封面")
+  }
   private func vertical(_ screen: Screen, _ g: GeometryProxy) -> some View {
     let large = screen == .portrait
     let space: CGFloat = large ? min(62, g.size.width * 0.09) : 24
-    return TabView(selection: $page) {
-      VStack(spacing: large ? 14 : 9) {
-        GeometryReader { box in
-          let side = max(box.size.width, box.size.height)
-          Artwork(image: player.artwork)
-            .frame(width: side, height: side)
-            .position(x: box.size.width / 2, y: box.size.height / 2)
-        }
-        .clipped()
-        .mask(
-          LinearGradient(
-            stops: [
-              .init(color: .white, location: 0), .init(color: .white, location: 0.76),
-              .init(color: large ? .white : .clear, location: 1),
-            ], startPoint: .leading, endPoint: .trailing)
-        )
-        .mask(
-          LinearGradient(
-            stops: [
-              .init(color: .clear, location: 0), .init(color: .white, location: 0.2),
-              .init(color: .white, location: 0.69), .init(color: .clear, location: 1),
-            ], startPoint: .top, endPoint: .bottom)
-        )
-        .ignoresSafeArea(edges: .top)
-        .contentShape(Rectangle()).onTapGesture { flip(1) }
-        .accessibilityAddTraits(.isButton).accessibilityLabel("显示歌词")
-        VStack(spacing: large ? 19 : 12) {
-          heading(large ? 27 : 23, withArt: false)
-          if large {
-            TimelineView(.periodic(from: .now, by: 0.2)) { _ in
-              Button {
-                flip(1)
-              } label: {
-                Text(player.currentVerse?.text ?? "查看歌词").lineLimit(1).frame(
-                  maxWidth: .infinity, alignment: .leading)
-              }
-            }
-            HStack {
-              icon("quote.bubble", "歌词") { flip(1) }
-              Spacer()
-            }.opacity(0.75)
-          }
-          Scrubber(player: player)
-          transport(full: true, sizeButton: large, queueButton: large)
-        }.padding(.horizontal, space).padding(.bottom, large ? 27 : 10)
-      }.tag(0)
-      VStack(alignment: .leading, spacing: large ? 14 : 20) {
-        heading(large ? 26 : 22, withArt: !large)
-        lyrics(screen)
-        HStack(spacing: 12) {
-          playCircle
-          icon("textformat.size", "歌词字号") { bigger.toggle() }
-          Spacer()
-          if large { icon("list.bullet", "播放列表") { queueOpen = true } }
-        }
-      }.padding(.top, large ? 24 : 10).padding(.bottom, 10).padding(.horizontal, space).tag(1)
-    }.tabViewStyle(.page(indexDisplayMode: .never))
+    let width = g.size.width
+    let x = (page == .lyrics ? -width : 0) + (pageDrag ?? 0)
+    return ZStack {
+      coverPage(large: large, space: space, width: width)
+        .offset(x: x).allowsHitTesting(page == .cover).accessibilityHidden(page != .cover)
+      lyricsPage(screen, large: large, space: space)
+        .contentShape(Rectangle())
+        .simultaneousGesture(pageSwipe(width))
+        .offset(x: x + width).allowsHitTesting(page == .lyrics).accessibilityHidden(page != .lyrics)
+    }
+    .frame(width: width, height: g.size.height).clipped()
+    .animation(reduced || pageDrag != nil ? nil : .snappy(duration: 0.28), value: x)
   }
-  private func flip(_ target: Int) {
+  private func pageSwipe(_ width: CGFloat) -> some Gesture {
+    DragGesture(minimumDistance: 12, coordinateSpace: .global)
+      .updating($pageDrag) { drag, offset, _ in
+        offset = page.offset(for: drag.translation, width: width)
+      }
+      .onEnded { drag in
+        if page.shouldFlip(
+          for: drag.translation, predictedX: drag.predictedEndTranslation.width, width: width)
+        {
+          flip(page.other)
+        }
+      }
+  }
+  private func coverPage(large: Bool, space: CGFloat, width: CGFloat) -> some View {
+    VStack(spacing: large ? 14 : 9) {
+      GeometryReader { box in
+        let side = max(box.size.width, box.size.height)
+        Artwork(image: player.artwork)
+          .frame(width: side, height: side)
+          .position(x: box.size.width / 2, y: box.size.height / 2)
+      }
+      .clipped()
+      .mask(
+        LinearGradient(
+          stops: [
+            .init(color: .white, location: 0), .init(color: .white, location: 0.76),
+            .init(color: large ? .white : .clear, location: 1),
+          ], startPoint: .leading, endPoint: .trailing)
+      )
+      .mask(
+        LinearGradient(
+          stops: [
+            .init(color: .clear, location: 0), .init(color: .white, location: 0.2),
+            .init(color: .white, location: 0.69), .init(color: .clear, location: 1),
+          ], startPoint: .top, endPoint: .bottom)
+      )
+      .ignoresSafeArea(edges: .top)
+      .contentShape(Rectangle()).onTapGesture { flip(.lyrics) }
+      .simultaneousGesture(pageSwipe(width))
+      .accessibilityAddTraits(.isButton).accessibilityLabel("显示歌词")
+      VStack(spacing: large ? 19 : 12) {
+        heading(large ? 27 : 23, withArt: false, showPages: !large)
+          .simultaneousGesture(pageSwipe(width))
+        if large {
+          TimelineView(.periodic(from: .now, by: 0.2)) { _ in
+            Button {
+              flip(.lyrics)
+            } label: {
+              Text(player.currentVerse?.text ?? "查看歌词").lineLimit(1).frame(
+                maxWidth: .infinity, alignment: .leading)
+            }
+          }
+          HStack {
+            icon("quote.bubble", "歌词") { flip(.lyrics) }
+            Spacer()
+          }.opacity(0.75)
+        }
+        Scrubber(player: player)
+        transport(full: true, sizeButton: large, queueButton: large)
+      }.padding(.horizontal, space).padding(.bottom, large ? 27 : 10)
+    }
+  }
+  private func lyricsPage(_ screen: Screen, large: Bool, space: CGFloat) -> some View {
+    VStack(alignment: .leading, spacing: 12) {
+      heading(large ? 26 : 22, withArt: !large, showPages: !large)
+      lyrics(screen)
+      HStack(spacing: 12) {
+        playCircle
+        if large { icon("textformat.size", "歌词字号") { bigger.toggle() } }
+        Spacer()
+        if large { icon("list.bullet", "播放列表") { queueOpen = true } }
+      }
+    }.padding(.top, large ? 24 : 10).padding(.bottom, 10).padding(.horizontal, space)
+  }
+  private func flip(_ target: PlayerPage) {
     withAnimation(reduced ? nil : .easeInOut(duration: 0.28)) { page = target }
   }
   private func horizontal(_ screen: Screen, _ g: GeometryProxy) -> some View {
@@ -334,11 +365,11 @@ struct NowPlaying: View {
       ).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
   }
-  private func heading(_ font: CGFloat, withArt: Bool) -> some View {
+  private func heading(_ font: CGFloat, withArt: Bool, showPages: Bool = false) -> some View {
     HStack(spacing: 11) {
       if withArt {
         Button {
-          flip(0)
+          flip(.cover)
         } label: {
           Artwork(image: player.artwork).frame(width: 58, height: 58).clipShape(
             RoundedRectangle(cornerRadius: 7))
@@ -356,6 +387,7 @@ struct NowPlaying: View {
         }.foregroundStyle(.white.opacity(0.72))
       }
       Spacer(minLength: 0)
+      if showPages { pageIndicator }
     }
   }
   private func icon(_ name: String, _ label: String, _ action: @escaping () -> Void) -> some View {
