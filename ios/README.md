@@ -2,9 +2,11 @@
 
 为没有 HUD 的 SU7 Pro 增加一张音乐与歌词卡片。iPhone 直接连接车机，音乐显示是主要用途，车辆状态与调节为附带实验功能。[项目介绍与免责](../README.md#说明与免责)。
 
-[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.3)
+[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.4)
 
 Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后安装，尚未在真实 iPhone 上安装验证。
+
+在「连接设置」底部的「关于随行歌词」中可查看应用版本与构建号。点按 GitHub 地址打开仓库，长按可复制地址。iPhone Duo 使用竖向导航栏时，搜索、重连、导入和手动配置入口位于侧栏。移除配对仍需确认。
 
 ## 当前连接方式
 

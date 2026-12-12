@@ -1,12 +1,5 @@
 import SwiftUI
 
-extension EnvironmentValues {
-  fileprivate var hasVehicleSideBar: Bool {
-    if #available(iOS 27.1, *) { return toolbarVerticalEdge != nil }
-    return false
-  }
-}
-
 struct VehicleHome: View {
   @ObservedObject var player: Player
   @Binding var pairing: Bool
@@ -19,7 +12,7 @@ struct VehicleHome: View {
 }
 
 private struct VehicleDashboard: View {
-  @Environment(\.hasVehicleSideBar) private var sideBar
+  @Environment(\.hasVerticalToolbar) private var sideBar
   @ObservedObject var player: Player
   @Binding var pairing: Bool
   @Binding var musicOpen: Bool
@@ -111,7 +104,7 @@ private struct VehicleDashboard: View {
         Button {
           pairing = true
         } label: {
-          Label("连接与自动化", systemImage: "gearshape")
+          Label("连接设置", systemImage: "gearshape")
         }
       }
     }
