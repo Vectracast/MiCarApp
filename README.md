@@ -30,7 +30,7 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 
 ## 使用方式
 
-目前提供源码和模拟器演示，没有发布 App Store 或可直接安装的 IPA。
+源码、模拟器演示和 [未签名 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.1) 均已提供。IPA 需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
 
 1. 在 Mac 上用 Xcode 打开 [RoadLyrics.xcodeproj](ios/RoadLyrics.xcodeproj)。真机安装需自行配置开发者签名；目前验证以模拟器为主。
 2. 让 iPhone 加入车机热点，允许 App 访问本地网络。

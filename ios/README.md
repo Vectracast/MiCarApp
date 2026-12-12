@@ -2,7 +2,9 @@
 
 为没有 HUD 的 SU7 Pro 增加一张音乐与歌词卡片。iPhone 直接连接车机，音乐显示是主要用途，车辆状态与调节为附带实验功能。[项目介绍与免责](../README.md#说明与免责)。
 
-[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)
+[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载 IPA 预览版](https://github.com/Vectracast/MiCarApp/releases/tag/v1.0.0-preview.1)
+
+Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后安装，尚未在真实 iPhone 上安装验证。
 
 ## 当前连接方式
 
