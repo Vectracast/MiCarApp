@@ -2,7 +2,7 @@
 
 为没有 HUD 的 SU7 Pro 增加一张音乐与歌词卡片。iPhone 直接连接车机，音乐显示是主要用途，车辆状态与调节为附带实验功能。[项目介绍与免责](../README.md#说明与免责)。
 
-[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载最新正式版 IPA](https://github.com/Vectracast/MiCarApp/releases/latest)
+[打开 Xcode 工程](RoadLyrics.xcodeproj)　[启动模拟器演示](验证模拟器.command)　[下载最新正式版 IPA](https://github.com/JasonShips/MiCarApp/releases/latest)
 
 Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后安装，尚未在真实 iPhone 上安装验证。
 
@@ -10,9 +10,11 @@ Releases 中的 IPA 为未签名真机 arm64 Release 包，需要重新签名后
 
 ## iOS 安装标识
 
-从 Build 6 起，Debug 和 Release 统一使用 `io.github.vectracast.micarapp`。它由 `io.github` 和 GitHub 上的 `Vectracast/MiCarApp` 转成小写后组成。标识固定在 Xcode 工程中，模拟器脚本从构建产物读取实际值。
+项目仓库已迁至 [JasonShips/MiCarApp](https://github.com/JasonShips/MiCarApp)。为兼容从 Build 6 起安装的版本，Debug 和 Release 继续使用 `io.github.vectracast.micarapp`。模拟器脚本从构建产物读取实际标识。
 
-按新 ID 安装后，新旧版使用各自的数据目录。请在新版中重新配对或导入已有的直连配置，并将快捷指令自动化中的「显示车载歌词」重新指向新版。两版都能响应 `roadlyrics://lyrics`，同时安装时建议直接在对应 App 中打开歌词页。
+从 v1.0.0 升级到 v1.0.1 时，请沿用原签名团队和安装时使用的 Bundle ID，直接覆盖安装以保留配对数据。请勿先卸载旧版。
+
+如果从 Build 5 或更早版本迁移，使用新 ID 安装后，新旧版会使用各自的数据目录。请在新版中重新配对或导入已有的直连配置，并将快捷指令自动化中的「显示车载歌词」重新指向新版。两版都能响应 `roadlyrics://lyrics`，同时安装时建议直接在对应 App 中打开歌词页。
 
 ## 检查更新
 

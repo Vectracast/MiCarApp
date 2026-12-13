@@ -71,7 +71,7 @@ enum UpdateError: LocalizedError {
 }
 
 enum GitHubReleases {
-  static let project = "Vectracast/MiCarApp"
+  static let project = "JasonShips/MiCarApp"
   static let repository = URL(string: "https://github.com/\(project)")!
 
   static func check(installed: ReleaseVersion? = ReleaseVersion.installed) async throws

@@ -19,7 +19,7 @@ struct ReleaseChecks {
       let url = request.url!
       precondition(
         url.absoluteString
-          == "https://api.github.com/repos/Vectracast/MiCarApp/releases?per_page=100&page=\(page + 1)"
+          == "https://api.github.com/repos/JasonShips/MiCarApp/releases?per_page=100&page=\(page + 1)"
       )
       let body = "[" + pages[page].joined(separator: ",") + "]"
       page += 1
@@ -52,7 +52,7 @@ struct ReleaseChecks {
         ],
       ])
     precondition(
-      result?.url.absoluteString == "https://github.com/Vectracast/MiCarApp/releases/tag/\(latest)")
+      result?.url.absoluteString == "https://github.com/JasonShips/MiCarApp/releases/tag/\(latest)")
     precondition(ReleaseVersion("v1.0.0-preview.5") == ReleaseVersion(build))
     precondition(ReleaseVersion("v1.10.0")! > ReleaseVersion("v1.9.1")!)
     let current = try await check(build, pages: [[release("v1.0.0-preview.5")]])

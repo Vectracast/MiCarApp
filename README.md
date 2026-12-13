@@ -6,7 +6,7 @@
 
 iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车机播放，手机负责显示和播放控制。
 
-[下载最新正式版](https://github.com/Vectracast/MiCarApp/releases/latest) · [查看所有版本](https://github.com/Vectracast/MiCarApp/releases)
+[下载最新正式版](https://github.com/JasonShips/MiCarApp/releases/latest) · [查看所有版本](https://github.com/JasonShips/MiCarApp/releases)
 
 ## 软件截图
 
@@ -37,11 +37,13 @@ iPhone 通过 Wi-Fi 直接连接车机，不需要 Mac 转接。音乐仍由车�
 
 ## 使用方式
 
-可从 [GitHub Releases](https://github.com/Vectracast/MiCarApp/releases/latest) 下载正式版 IPA 和 SHA-256 校验文件。IPA 适用于 iOS 17 及以上版本，需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
+可从 [GitHub Releases](https://github.com/JasonShips/MiCarApp/releases/latest) 下载正式版 IPA 和 SHA-256 校验文件。IPA 适用于 iOS 17 及以上版本，需要使用自己的证书和描述文件重新签名后安装，目前没有 App Store 版本。
+
+**从 v1.0.0 升级到 v1.0.1**　仓库更名后，App 的 Bundle ID 保持不变。为保留配对数据，请沿用原签名团队和安装时使用的 Bundle ID，直接覆盖安装，勿先卸载。
 
 **从 Build 5 或更早版本迁移**　Build 6 起，iOS 的 Bundle ID 改为 `io.github.vectracast.micarapp`。按新 ID 安装时，系统会保留旧版，新版需要重新配对或导入配置。如果已有快捷指令自动化，请重新选择新版 App 的操作。
 
-从 Build 5 起，打开「连接设置」时，App 会自动检查 [GitHub Releases](https://github.com/Vectracast/MiCarApp/releases)。也可以在「关于随行歌词」里点版本号旁的「检查更新」。发现新版后，点「查看更新」即可打开对应的发布页。
+从 Build 5 起，打开「连接设置」时，App 会自动检查 [GitHub Releases](https://github.com/JasonShips/MiCarApp/releases)。也可以在「关于随行歌词」里点版本号旁的「检查更新」。发现新版后，点「查看更新」即可打开对应的发布页。
 
 1. 在 Mac 上用 Xcode 打开 [RoadLyrics.xcodeproj](ios/RoadLyrics.xcodeproj)。真机安装需自行配置开发者签名；目前验证以模拟器为主。
 2. 让 iPhone 加入车机热点，允许 App 访问本地网络。
